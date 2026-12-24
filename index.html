@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>store@prakashian — Used data-center GPUs</title>
-<meta name="description" content="store@prakashian: used NVIDIA Tesla and data-center GPUs, SXM2-to-PCIe adapters, and EPS power cables in India. Order via Call or WhatsApp +91 7061792767.">
+<title>SHUKLA@STORE — Used data-center GPUs</title>
+<meta name="description" content="SHUKLA@STORE: used NVIDIA Tesla and data-center GPUs, SXM2-to-PCIe adapters, and EPS power cables in India. Order via Call or WhatsApp +91 7061792767.">
 <meta name="theme-color" content="#2d0f52">
 <link rel="canonical" href="https://shuklastore.github.io/">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="store@prakashian">
-<meta property="og:title" content="store@prakashian — Used data-center GPUs">
+<meta property="og:site_name" content="SHUKLA@STORE">
+<meta property="og:title" content="SHUKLA@STORE — Used data-center GPUs">
 <meta property="og:description" content="Used NVIDIA Tesla and data-center GPUs, SXM2-to-PCIe adapters, and EPS power cables in India. Order on WhatsApp.">
 <meta property="og:url" content="https://shuklastore.github.io/">
 <meta property="og:image" content="https://shuklastore.github.io/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="store@prakashian — Used data-center GPUs">
+<meta name="twitter:title" content="SHUKLA@STORE — Used data-center GPUs">
 <meta name="twitter:description" content="Used NVIDIA Tesla and data-center GPUs, SXM2-to-PCIe adapters, and EPS power cables in India.">
 <meta name="twitter:image" content="https://shuklastore.github.io/assets/og-card.png">
 <style>
@@ -99,7 +99,10 @@ html {
   scroll-behavior: smooth;
   scrollbar-color: #9e6fda #220a40;
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
 }
+body.modal-open { overflow: hidden; }
+body.modal-open .platter-disc { animation-play-state: paused !important; }
 html, body { margin: 0; width: 100%; }
 body {
   font-family: var(--font-body);
@@ -285,8 +288,8 @@ a { color: inherit; text-underline-offset: 3px; }
 }
 .rays {
   position: absolute; inset: -30px; z-index: 0; pointer-events: none;
-  background: repeating-conic-gradient(from 170deg at 30% 52%, rgba(255, 255, 255, .10) 0 6deg, transparent 6deg 19deg);
-  filter: blur(2px); opacity: .62;
+  background: repeating-conic-gradient(from 170deg at 30% 52%, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, .09) 2deg 5deg, rgba(255, 255, 255, 0) 7deg 19deg);
+  opacity: .68;
 }
 .dots {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
@@ -340,6 +343,33 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   width: clamp(270px, 26vw, 356px);
   aspect-ratio: 1 / 1;
   display: grid; place-items: center;
+  border: 0; background: none; padding: 0;
+  cursor: pointer; border-radius: 50%;
+  transition: transform .16s ease;
+}
+.record::before {
+  content: ""; position: absolute; inset: 0;
+  border-radius: 50%; pointer-events: none;
+  box-shadow: 0 18px 34px rgba(13, 2, 32, .58);
+}
+.record:hover { transform: scale(1.018); }
+.record:active { transform: scale(.99); }
+.platter-state {
+  position: absolute; right: 8%; bottom: 8%; z-index: 4;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(var(--yellow-hi), var(--yellow-deep));
+  border: 2.5px solid #fff7c2;
+  box-shadow: 0 3px 0 var(--orange-shadow), 0 8px 16px rgba(13, 2, 32, .45);
+  color: var(--ink-brown);
+  transition: transform .14s ease, filter .14s ease;
+}
+.record:hover .platter-state { filter: brightness(1.06); transform: scale(1.06); }
+.record.is-playing .platter-state {
+  background: linear-gradient(var(--lime-hi), var(--lime));
+  border-color: #f6ffc8;
+  box-shadow: 0 3px 0 var(--lime-shadow), 0 8px 16px rgba(13, 2, 32, .45);
+  color: var(--lime-ink);
 }
 .platter-disc {
   position: absolute; inset: 0;
@@ -363,10 +393,14 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
       #be8aff 94.5% 99%,
       #4a1d82 99.5% 100%
     );
-  box-shadow:
-    inset 0 0 0 3px rgba(255, 255, 255, .22),
-    0 18px 34px rgba(13, 2, 32, .58);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .22);
   pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  contain: layout paint;
+  animation: platter-spin 14s linear infinite;
+  animation-play-state: paused;
 }
 .platter-disc::before {
   content: ""; position: absolute; inset: 7%; border-radius: 50%;
@@ -388,7 +422,8 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   box-shadow: 0 0 0 2px #240a45;
   z-index: 1;
 }
-.platter-disc.is-spinning { animation: platter-spin .85s cubic-bezier(.22, .85, .32, 1); }
+.record.is-playing .platter-disc { animation-play-state: running; }
+.platter-disc.is-spinning { animation: platter-spin .85s cubic-bezier(.22, .85, .32, 1) running; }
 
 .gpu-feature-wrap {
   position: relative; z-index: 2;
@@ -398,6 +433,7 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   display: flex; align-items: center; justify-content: center;
   margin-left: 4%;
   pointer-events: none;
+  transform: translateZ(0);
 }
 .gpu-feature {
   width: 100%; height: 100%;
@@ -444,6 +480,17 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   margin: 0 0 8px; font-weight: 800; font-size: 12.5px;
   line-height: 1.3; color: #1f3a05;
 }
+.ticket .now-track {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin: 0 0 8px; padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(45, 15, 82, .11);
+  color: #214004;
+  font-size: 10.5px; font-weight: 900; line-height: 1.3;
+  max-width: 100%;
+}
+.ticket .now-track .note-dot { color: #351063; font-size: 11px; }
+.ticket .now-track.is-paused { opacity: .72; }
 .ticket .guarantee-badge {
   display: inline-flex; align-items: center; gap: 5px;
   margin: 0 0 8px; padding: 3px 9px;
@@ -537,6 +584,7 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   padding: 6px 8px 24px 4px;
   scrollbar-color: #b493da #f2e8d5;
   scrollbar-width: thin;
+  contain: layout style;
 }
 .rows::-webkit-scrollbar { width: 8px; }
 .rows::-webkit-scrollbar-track { background: #f2e8d5; border-radius: 999px; }
@@ -697,8 +745,6 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   text-align: center; font-weight: 800; font-size: 11.5px;
   color: var(--purple-muted); padding-top: 10px;
 }
-.fine a { color: #3f1c6b; font-weight: 900; text-decoration: none; border-bottom: 1.5px solid rgba(63, 28, 107, .35); }
-.fine a:hover { border-bottom-color: #3f1c6b; }
 .fine-legend { display: inline-flex; align-items: center; gap: 10px; }
 .dot-chip { display: inline-flex; align-items: center; gap: 4px; }
 .dot-chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
@@ -709,6 +755,7 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   position: absolute; left: 0; right: 0; bottom: 0;
   height: 60px; display: flex; align-items: flex-end; gap: 8px;
   padding: 0 28px 8px; z-index: 1; opacity: .5; pointer-events: none;
+  contain: strict;
 }
 .eq span {
   flex: 1; height: var(--h);
@@ -717,7 +764,10 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   opacity: calc(.28 + var(--h) / 140);
   transform-origin: 50% 100%;
 }
-.eq.is-dancing span { animation: eq-bounce .58s cubic-bezier(.3, .9, .35, 1) calc(var(--i, 0) * 18ms) 2 alternate; }
+.eq.is-dancing span {
+  will-change: transform;
+  animation: eq-bounce .58s cubic-bezier(.3, .9, .35, 1) calc(var(--i, 0) * 18ms) 2 alternate;
+}
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -737,7 +787,7 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   display: inline-flex; align-items: center; gap: 11px;
   text-decoration: none; color: var(--lime-ink);
 }
-.footer-brand-lockup svg { width: 42px; height: 42px; flex: none; filter: drop-shadow(0 2px 0 rgba(30, 58, 4, .3)); }
+.footer-brand-lockup img { width: 42px; height: 42px; flex: none; display: block; filter: drop-shadow(0 2px 0 rgba(30, 58, 4, .3)); }
 .footer-brand {
   font-family: var(--font-display); font-weight: 800;
   font-size: 28px; line-height: 1; color: var(--lime-ink);
@@ -751,14 +801,6 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   font-size: 12px; font-weight: 900; letter-spacing: .12em;
   text-transform: uppercase; color: #1b3803;
 }
-.footer-links { display: grid; gap: 8px; }
-.footer-links a {
-  font-weight: 900; font-size: 14.5px; text-decoration: none;
-  color: #193203; width: fit-content;
-  border-bottom: 2px solid rgba(25, 50, 3, .38);
-  padding: 2px 0;
-}
-.footer-links a:hover { border-bottom-color: #193203; }
 .footer-contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .footer-legal {
   grid-column: 1 / -1;
@@ -771,9 +813,10 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
 /* ---------- Basket drawer, backdrop, toast ---------- */
 .drawer-backdrop {
   position: fixed; inset: 0; z-index: 60;
-  background: rgba(15, 3, 32, .68);
-  backdrop-filter: blur(3px);
-  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  background: rgba(15, 3, 32, .78);
+  opacity: 0; pointer-events: none;
+  will-change: opacity;
+  transition: opacity .18s ease;
 }
 .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
 .drawer {
@@ -783,12 +826,14 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   background: linear-gradient(var(--cream-hi), #fff4dc);
   color: var(--purple-ink);
   border-left: 4px solid var(--purple-rim);
-  box-shadow: -16px 0 40px rgba(12, 2, 31, .6);
-  transform: translateX(105%);
-  transition: transform .26s cubic-bezier(.2, .85, .25, 1);
+  box-shadow: -12px 0 28px rgba(12, 2, 31, .48);
+  transform: translate3d(105%, 0, 0);
+  will-change: transform;
+  contain: layout paint;
+  transition: transform .22s cubic-bezier(.22, .85, .28, 1);
   visibility: hidden;
 }
-.drawer.is-open { transform: translateX(0); visibility: visible; }
+.drawer.is-open { transform: translate3d(0, 0, 0); visibility: visible; }
 .drawer-head {
   display: flex; align-items: center; gap: 12px;
   padding: 16px 18px;
@@ -937,6 +982,53 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
 }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- Company policy modal ---------- */
+.policy-backdrop {
+  position: fixed; inset: 0; z-index: 65;
+  background: rgba(15, 3, 32, .8);
+  opacity: 0; pointer-events: none;
+  will-change: opacity;
+  transition: opacity .18s ease;
+}
+.policy-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.policy-modal {
+  position: fixed; left: 50%; top: 50%; z-index: 75;
+  width: min(620px, calc(100vw - 28px));
+  max-height: min(86dvh, 760px);
+  display: flex; flex-direction: column;
+  background: linear-gradient(var(--cream-hi), #fff4dc);
+  color: var(--purple-ink);
+  border: 4px solid var(--purple-rim);
+  border-radius: 24px;
+  box-shadow: 0 10px 0 #1b0636, 0 20px 36px rgba(10, 2, 24, .5);
+  transform: translate3d(-50%, -48%, 0) scale(.97);
+  opacity: 0; visibility: hidden;
+  will-change: transform, opacity;
+  contain: layout paint;
+  transition: transform .2s cubic-bezier(.22, .85, .28, 1), opacity .16s ease, visibility .16s ease;
+  overflow: hidden;
+}
+.policy-modal.is-open { transform: translate3d(-50%, -50%, 0) scale(1); opacity: 1; visibility: visible; }
+.policy-body {
+  padding: 18px 22px 22px; overflow-y: auto;
+  scrollbar-color: #b493da #f2e8d5; scrollbar-width: thin;
+}
+.policy-body section { padding: 12px 0; border-bottom: 2px dashed #e2d1b5; }
+.policy-body section:first-child { padding-top: 2px; }
+.policy-body section:last-child { border-bottom: 0; padding-bottom: 2px; }
+.policy-body h3 {
+  margin: 0 0 6px; font-family: var(--font-display);
+  font-size: 20px; font-weight: 800; line-height: 1.15; color: var(--purple-title);
+}
+.policy-body p, .policy-body li {
+  margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; font-weight: 700; color: #47325c;
+}
+.policy-body p:last-child { margin-bottom: 0; }
+.policy-body ul { margin: 4px 0 0; padding-left: 18px; }
+.policy-body .credits-list { columns: 1; font-size: 12.5px; line-height: 1.45; }
+.policy-body .credits-list li { font-size: 12px; margin-bottom: 4px; color: #543d6b; }
+.policy-modal :focus-visible { outline-color: var(--purple-deep); }
+
 /* ---------- Motion ---------- */
 @keyframes eq-bounce { 0% { transform: scaleY(1); } 100% { transform: scaleY(.3); } }
 @keyframes platter-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -1032,6 +1124,7 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   .row-price.is-ask { font-size: 11px; padding: 2px 8px; }
   .row .plus { grid-area: plus; width: 42px; height: 42px; }
   .footer-in { grid-template-columns: 1fr 1fr; gap: 26px; }
+  .footer-spacer { display: none; }
   .eq { height: 44px; padding: 0 12px 6px; gap: 5px; }
 }
 @media (max-width: 640px) {
@@ -1063,7 +1156,8 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   html { scroll-behavior: auto; }
   .eq.is-dancing span,
   .platter-disc.is-spinning,
-  .ticket.is-bumped { animation: none; }
+  .record.is-playing .platter-disc,
+  .ticket.is-bumped { animation: none !important; }
   .drawer, .drawer-backdrop, .toast, .row, .btn, .basket, .brand-btn, .ticket .add {
     transition-duration: .05s !important;
   }
@@ -1075,22 +1169,11 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
 
 <header class="topbar">
   <div class="topbar-in">
-    <button class="brand-btn" id="homeBtn" type="button" aria-label="store@prakashian home: clear search and return to top" title="Return to top &amp; clear search">
-      <svg class="brand-mark" viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
-        <rect x="2" y="2" width="44" height="44" rx="12" fill="#2d0f52" stroke="#1b0734" stroke-width="2"/>
-        <rect x="5" y="5" width="38" height="38" rx="9" fill="none" stroke="#a66fe8" stroke-width="1.4" stroke-opacity=".5"/>
-        <circle cx="24" cy="21" r="12.2" fill="#ffd23f"/>
-        <circle cx="24" cy="21" r="9.1" fill="#2d0f52"/>
-        <circle cx="24" cy="21" r="6.6" fill="none" stroke="#a9e52c" stroke-width="2" stroke-linecap="round" stroke-dasharray="14.2 6.53" transform="rotate(-35 24 21)"/>
-        <path d="M22.4 17.5a.6.6 0 0 1 .9-.52l5.7 3.5a.6.6 0 0 1 0 1.04l-5.7 3.5a.6.6 0 0 1-.9-.52z" fill="#a9e52c"/>
-        <rect x="12.5" y="36.5" width="3.5" height="4.2" rx="1.1" fill="#a9e52c"/>
-        <rect x="19" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
-        <rect x="25" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
-        <rect x="31" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
-      </svg>
+    <button class="brand-btn" id="policyBtn" type="button" aria-haspopup="dialog" aria-controls="policyModal" aria-label="SHUKLA@STORE — open company policy" title="View company policy">
+      <img class="brand-mark" src="assets/favicon.svg" width="46" height="46" alt="" aria-hidden="true">
       <span class="brand-text">
-        <span class="brand-name">store@prakashian</span>
-        <span class="brand-sub">GPU field guide &amp; shop</span>
+        <span class="brand-name">SHUKLA@STORE</span>
+        <span class="brand-sub">Data-center GPUs · Policy</span>
       </span>
     </button>
 
@@ -1122,22 +1205,29 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
         <p class="subcopy">Used data-center GPUs for homelabs, AI, and transcoding across India. Tap a card, check the ticket, add it to your basket.</p>
       </div>
       <div class="platter-wrap">
-        <div class="record">
-          <div class="platter-disc" id="platterDisc" aria-hidden="true"><span class="platter-notch"></span></div>
-          <div class="gpu-feature-wrap" id="gpuFeatureWrap">
-            <img class="gpu-feature" id="gpuFeature" src="assets/plates/real-p40.png" alt="NVIDIA Tesla P40 24GB data-center GPU" width="520" height="290">
-          </div>
-        </div>
+        <button class="record" id="platterBtn" type="button" aria-pressed="false" aria-label="Play music: Raga Kiravani · Veena">
+          <span class="platter-disc" id="platterDisc" aria-hidden="true"><span class="platter-notch"></span></span>
+          <span class="gpu-feature-wrap is-studio" id="gpuFeatureWrap" data-bg="dark">
+            <img class="gpu-feature" id="gpuFeature" src="assets/plates/real-l4.png" alt="Photo of an NVIDIA L4 low-profile data-center GPU" width="520" height="290">
+          </span>
+          <span class="platter-state" id="platterState" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M4.5 2.5l9 5.5-9 5.5z"/></svg>
+          </span>
+        </button>
         <div class="ticket" id="ticket" aria-live="polite">
           <small>Now on the platter</small>
-          <strong id="ticketName">Tesla P40</strong>
-          <p id="ticketSpec">24 GB GDDR5 · 3840 CUDA cores</p>
+          <strong id="ticketName">NVIDIA L4</strong>
+          <p id="ticketSpec">24 GB GDDR6 · 7424 CUDA cores</p>
+          <div class="now-track is-paused" id="nowTrack">
+            <span class="note-dot" aria-hidden="true">♪</span>
+            <span id="trackLabel">Raga Kiravani · Veena</span>
+          </div>
           <div class="guarantee-badge">
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
             75% money-back guarantee · 1 year
           </div>
-          <div class="price" id="ticketPrice">₹57,640</div>
-          <button class="add" id="ticketAdd" type="button" data-add="p40">Add to basket</button>
+          <div class="price" id="ticketPrice">₹7,93,960</div>
+          <button class="add" id="ticketAdd" type="button" data-add="l4">Add to basket</button>
         </div>
       </div>
     </section>
@@ -1208,12 +1298,12 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
             </div>
             <div class="row" data-id="p100" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P100, 16 GB HBM2, 250 W, EPS&#8209;12V cable, ₹40,648">
               <span class="no">9</span>
-              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p100.png" width="68" height="42" alt="" loading="lazy"></span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p40.png" width="68" height="42" alt="" loading="lazy"></span>
               <div class="meta"><b>Tesla P100</b><span>16 GB HBM2 · 250 W · EPS&#8209;12V</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹40,648</div>
               <button class="plus" type="button" data-add="p100" aria-label="Add Tesla P100 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
-            <div class="row on" data-id="p40" data-power="eps" role="button" tabindex="0" aria-pressed="true" aria-label="Tesla P40, 24 GB GDDR5, 250 W, EPS&#8209;12V cable, ₹57,640 — selected">
+            <div class="row" data-id="p40" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P40, 24 GB GDDR5, 250 W, EPS&#8209;12V cable, ₹57,640">
               <span class="no">10</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p40.png" width="68" height="42" alt="" loading="lazy"></span>
               <div class="meta"><b>Tesla P40</b><span>24 GB GDDR5 · 250 W · EPS&#8209;12V</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
@@ -1248,7 +1338,7 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
               <div class="row-price">₹1,59,592</div>
               <button class="plus" type="button" data-add="v100_32" aria-label="Add Tesla V100 32GB to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
-            <div class="row" data-id="l4" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA L4, 24 GB GDDR6, 72 W, ₹7,93,960">
+            <div class="row on" data-id="l4" role="button" tabindex="0" aria-pressed="true" aria-label="NVIDIA L4, 24 GB GDDR6, 72 W, ₹7,93,960 — selected">
               <span class="no">15</span>
               <span class="tl-plate-wrap is-studio" data-bg="dark"><img class="tl-plate" src="assets/plates/thumb-l4.png" width="68" height="42" alt="" loading="lazy"></span>
               <div class="meta"><b>NVIDIA L4</b><span>24 GB GDDR6 · 72 W</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
@@ -1301,7 +1391,6 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
             <span class="dot-chip eps"><i aria-hidden="true"></i>Needs EPS&#8209;12V</span>
             <span class="dot-chip sxm"><i aria-hidden="true"></i>Needs SXM2 kit</span>
           </span>
-          <span><a href="tel:+917061792767">+91 7061792767</a> · <a href="https://wa.me/917061792767" target="_blank" rel="noopener noreferrer">WhatsApp</a></span>
         </div>
       </div>
     </aside>
@@ -1315,30 +1404,12 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   <div class="footer-in">
     <div>
       <a class="footer-brand-lockup" href="#top">
-        <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
-          <rect x="2" y="2" width="44" height="44" rx="12" fill="#2d0f52" stroke="#1b0734" stroke-width="2"/>
-          <rect x="5" y="5" width="38" height="38" rx="9" fill="none" stroke="#a66fe8" stroke-width="1.4" stroke-opacity=".5"/>
-          <circle cx="24" cy="21" r="12.2" fill="#ffd23f"/>
-          <circle cx="24" cy="21" r="9.1" fill="#2d0f52"/>
-          <circle cx="24" cy="21" r="6.6" fill="none" stroke="#a9e52c" stroke-width="2" stroke-linecap="round" stroke-dasharray="14.2 6.53" transform="rotate(-35 24 21)"/>
-          <path d="M22.4 17.5a.6.6 0 0 1 .9-.52l5.7 3.5a.6.6 0 0 1 0 1.04l-5.7 3.5a.6.6 0 0 1-.9-.52z" fill="#a9e52c"/>
-          <rect x="12.5" y="36.5" width="3.5" height="4.2" rx="1.1" fill="#a9e52c"/>
-          <rect x="19" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
-          <rect x="25" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
-          <rect x="31" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
-        </svg>
-        <span class="footer-brand">store@prakashian</span>
+        <img src="assets/favicon.svg" width="42" height="42" alt="" aria-hidden="true">
+        <span class="footer-brand">SHUKLA@STORE</span>
       </a>
       <p>Used NVIDIA data-center GPUs, SXM2-to-PCIe adapters, and EPS power cables — ready to order across India.</p>
     </div>
-    <div>
-      <h3>Find your track</h3>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="#top">Back to the platter</a>
-        <a href="tel:+917061792767">Call: +91 7061792767</a>
-        <a href="https://wa.me/917061792767" target="_blank" rel="noopener noreferrer">WhatsApp: +91 7061792767</a>
-      </nav>
-    </div>
+    <div class="footer-spacer" aria-hidden="true"></div>
     <div>
       <h3>Order &amp; contact</h3>
       <p>Call or message us on WhatsApp to confirm availability and complete your order.</p>
@@ -1354,7 +1425,7 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
       </div>
     </div>
     <div class="footer-legal">
-      <span>© 2026 store@prakashian · GPU field guide &amp; shop</span>
+      <span>© 2026 SHUKLA@STORE · Used data-center GPUs</span>
       <span>All prices in INR · shuklastore.github.io</span>
     </div>
   </div>
@@ -1372,7 +1443,7 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   <div class="drawer-body" id="drawerBody"></div>
   <div class="drawer-foot" id="drawerFoot">
     <div class="subtotal"><span>Subtotal</span><strong id="drawerTotal">₹0</strong></div>
-    <p class="fine-note">Prices in INR (incl. 18% GST &amp; ₹1,000 delivery). Send your itemized basket on WhatsApp or call us to confirm availability and payment.</p>
+    <p class="fine-note">Buyer must ship the GPU and share an unpacking video first. It will then be tested, and 75% will be refunded if the chips are present and the proper power cable was used.</p>
     <button class="btn btn-wa-primary" id="checkoutBtn" type="button">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       Send order on WhatsApp
@@ -1386,6 +1457,56 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
     </div>
   </div>
 </aside>
+<div class="policy-backdrop" id="policyBackdrop" aria-hidden="true"></div>
+<section class="policy-modal" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="policyTitle">Company Policy</h2>
+    <span>SHUKLA@STORE</span>
+    <button class="drawer-close" id="policyClose" type="button" aria-label="Close company policy">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </div>
+  <div class="policy-body">
+    <section>
+      <h3>75% Money-Back Guarantee (1 Year)</h3>
+      <p>Every product listed on SHUKLA@STORE is covered by a 1-year, 75% money-back guarantee. To claim a refund:</p>
+      <ul>
+        <li>Share a clear, continuous unpacking video taken when you first received the GPU.</li>
+        <li>Contact us on WhatsApp or phone to confirm the return, then ship the GPU back securely.</li>
+        <li>Once received, the unit is bench-tested. A 75% refund is issued if all chips are present/intact and the proper power cable was used.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Condition, Cooling &amp; Power Cables</h3>
+      <p>GPUs sold here are pre-owned data-center accelerators tested prior to dispatch. Most models use passive server cooling and require proper chassis airflow. Buyers must use the right power setup — EPS&#8209;12V Y-cable for EPS&#8209;12V cards, or an SXM2-to-PCIe carrier board for SXM2 modules. Damage caused by incompatible cables or missing components voids the refund guarantee.</p>
+    </section>
+    <section>
+      <h3>Pricing, Orders &amp; Shipping</h3>
+      <p>Listed prices are displayed in INR. Final stock availability, dispatch timelines, and payment instructions are confirmed via Call or WhatsApp at <a href="tel:+917061792767">+91 7061792767</a>.</p>
+    </section>
+    <section>
+      <h3>Privacy &amp; Local Storage</h3>
+      <p>We do not use user accounts, ad trackers, or third-party analytics cookies. Your basket is stored only in your browser’s local storage and is sent to us only when you choose to share it via WhatsApp.</p>
+    </section>
+    <section>
+      <h3>Audio Credits (Open License)</h3>
+      <p>All background loops are sourced from Wikimedia Commons under open licenses:</p>
+      <ul class="credits-list">
+        <li>Raga Kiravani Alapana — L Ramakrishnan (CC0)</li>
+        <li>Sitar sample — Sanath311 (CC BY-SA 3.0)</li>
+        <li>Bass Bansuri in E — Wikimedia Commons (Public Domain)</li>
+        <li>Carnatic Flute — Bansuri.arvind (CC BY-SA 3.0)</li>
+        <li>Bach Double Violin Concerto, Largo — Advent Chamber Orchestra (CC BY-SA 2.0)</li>
+        <li>Bach Violin Concerto in E major, Adagio — Advent Chamber Orchestra (CC BY-SA 2.0)</li>
+        <li>Bach Cello Suite No. 1, Prelude — Chris / Fopseh (CC0)</li>
+        <li>Satie Gymnopédie No. 1 — Robin Alciatore (Public Domain)</li>
+        <li>Debussy Clair de lune — Wikimedia Commons (Public Domain)</li>
+        <li>Romance Anónimo (Guitar) — Jim Greeninger (CC0)</li>
+        <li>Debussy Danse Sacrée (Harp) — US Marine Chamber Orchestra (Public Domain)</li>
+      </ul>
+    </section>
+  </div>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1393,39 +1514,67 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   'use strict';
 
   var WA_PHONE = '917061792767';
-  var SVG_PLUS = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>';
   var SVG_CHAT = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
 
   var SVG_CALL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 
+  var SVG_PLAY = '<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.5l9 5.5-9 5.5z"/></svg>';
+  var SVG_PAUSE = '<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="1"/></svg>';
+
+  var TRACKS = {
+    kiravani:  { label: 'Raga Kiravani · Veena',    src: 'assets/audio/kiravani.mp3' },
+    sitar:     { label: 'Classical Sitar',          src: 'assets/audio/sitar.mp3' },
+    bansuri:   { label: 'Bass Bansuri · E',         src: 'assets/audio/bansuri.mp3' },
+    flute:     { label: 'Carnatic Flute',           src: 'assets/audio/carnatic-flute.mp3' },
+    violin2:   { label: 'Bach Double Violin · Largo', src: 'assets/audio/violin-double.mp3' },
+    violinE:   { label: 'Bach Violin · Adagio',     src: 'assets/audio/violin-emaj.mp3' },
+    cello:     { label: 'Bach Cello · Prelude',     src: 'assets/audio/cello.mp3' },
+    satie:     { label: 'Satie · Gymnopédie No. 1', src: 'assets/audio/gymnopedie.mp3' },
+    debussy:   { label: 'Debussy · Clair de lune',  src: 'assets/audio/clair-de-lune.mp3' },
+    guitar:    { label: 'Romance Anónimo · Guitar', src: 'assets/audio/guitar.mp3' },
+    harp:      { label: 'Debussy · Harp',           src: 'assets/audio/harp.mp3' }
+  };
+
   var PRODUCTS = {
-    m60:        { id: 'm60',        name: 'Tesla M60',            ebayUsd: 110,  price: 13460.8,  short: '16 GB GDDR5 · 300 W',  ticketSpec: '16 GB GDDR5 · 4096 CUDA cores · EPS‑12V', img: 'assets/plates/real-m60.png',      alt: 'Photo of an NVIDIA Tesla M60 data-center GPU', fit: 'homelab tinkering dual gpu maxwell media eps' },
-    k80:        { id: 'k80',        name: 'Tesla K80',            ebayUsd: 200,  price: 23656,    short: '24 GB GDDR5 · 300 W',  ticketSpec: '24 GB GDDR5 · 4992 CUDA cores · EPS‑12V', img: 'assets/plates/real-k80.png',      alt: 'Photo of an NVIDIA Tesla K80 data-center GPU', fit: 'kepler learning legacy cuda dual gpu eps' },
-    p4:         { id: 'p4',         name: 'Tesla P4',             ebayUsd: 120,  price: 14593.6,  short: '8 GB GDDR5 · 75 W',    ticketSpec: '8 GB GDDR5 · 2560 CUDA cores',            img: 'assets/plates/real-p4.png',       alt: 'Photo of an NVIDIA Tesla P4 low-profile data-center GPU', fit: 'low power transcoding plex jellyfin inference low-profile pascal' },
-    p40:        { id: 'p40',        name: 'Tesla P40',            ebayUsd: 500,  price: 57640,    short: '24 GB GDDR5 · 250 W',  ticketSpec: '24 GB GDDR5 · 3840 CUDA cores · EPS‑12V', img: 'assets/plates/real-p40.png',      alt: 'Photo of an NVIDIA Tesla P40 data-center GPU', fit: 'ai inference llm 24 gb pascal workhorse memory eps' },
-    p100:       { id: 'p100',       name: 'Tesla P100',           ebayUsd: 350,  price: 40648,    short: '16 GB HBM2 · 250 W',   ticketSpec: '16 GB HBM2 · 3584 CUDA cores · EPS‑12V',  img: 'assets/plates/real-p100.png',     alt: 'Photo of an NVIDIA Tesla P100 HBM2 data-center GPU', fit: 'hbm2 bandwidth compute pascal ai memory eps' },
-    t4:         { id: 't4',         name: 'Tesla T4',             ebayUsd: 700,  price: 80296,    short: '16 GB GDDR6 · 70 W',   ticketSpec: '16 GB GDDR6 · 2560 CUDA cores',           img: 'assets/plates/real-t4.png',       alt: 'Photo of an NVIDIA Tesla T4 low-profile data-center GPU', fit: 'low power low-profile transcoding small server inference turing tensor', studio: 'dark' },
-    k40:        { id: 'k40',        name: 'Tesla K40',            ebayUsd: 300,  price: 34984,    short: '12 GB GDDR5 · 245 W',  ticketSpec: '12 GB GDDR5 · 2880 CUDA cores',           img: 'assets/plates/real-k40.png',      alt: 'Photo of an NVIDIA Tesla K40 data-center GPU', fit: 'kepler budget cuda learning legacy' },
-    m40:        { id: 'm40',        name: 'Tesla M40 24GB',       ebayUsd: 120,  price: 14593.6,  short: '24 GB GDDR5 · 250 W',  ticketSpec: '24 GB GDDR5 · 3072 CUDA cores · EPS‑12V', img: 'assets/plates/real-m40.png',      alt: 'Photo of an NVIDIA Tesla M40 24GB data-center GPU', fit: 'maxwell 24 gb llm homelab budget eps' },
-    p6:         { id: 'p6',         name: 'Tesla P6',             ebayUsd: 400,  price: 46312,    short: '16 GB GDDR5 · 90 W',   ticketSpec: '16 GB GDDR5 · 2048 CUDA cores · MXM 3.1', img: 'assets/plates/real-p6.png',       alt: 'Photo of an NVIDIA Tesla P6 MXM 3.1 blade GPU', fit: 'pascal blade server vdi low power 90w mxm' },
-    v100_16:    { id: 'v100_16',    name: 'Tesla V100 16GB',      ebayUsd: 500,  price: 57640,    short: '16 GB HBM2 · 250 W',   ticketSpec: '16 GB HBM2 · 5120 CUDA cores · EPS‑12V',  img: 'assets/plates/real-v100.png',     alt: 'NVIDIA Tesla V100 16GB HBM2 data-center GPU', fit: 'volta hbm2 tensor ai training inference eps' },
-    v100_32:    { id: 'v100_32',    name: 'Tesla V100 32GB',      ebayUsd: 1400, price: 159592,   short: '32 GB HBM2 · 250 W',   ticketSpec: '32 GB HBM2 · 5120 CUDA cores · EPS‑12V',  img: 'assets/plates/real-v100.png',     alt: 'NVIDIA Tesla V100 32GB HBM2 data-center GPU', fit: 'volta hbm2 32gb tensor ai training llm hpc eps' },
-    a10:        { id: 'a10',        name: 'NVIDIA A10',           ebayUsd: 5000, price: 567400,   short: '24 GB GDDR6 · 150 W',  ticketSpec: '24 GB GDDR6 · 9216 CUDA cores',           img: 'assets/plates/real-a10.png',      alt: 'Photo of an NVIDIA A10 24GB data-center GPU', fit: 'ampere 24 gb virtual workstation graphics ai inference', studio: 'light' },
-    l4:         { id: 'l4',         name: 'NVIDIA L4',            ebayUsd: 7000, price: 793960,   short: '24 GB GDDR6 · 72 W',   ticketSpec: '24 GB GDDR6 · 7424 CUDA cores',           img: 'assets/plates/real-l4.png',       alt: 'Photo of an NVIDIA L4 low-profile data-center GPU', fit: 'ada lovelace 24 gb low power low-profile ai video', studio: 'dark' },
-    a40:        { id: 'a40',        name: 'NVIDIA A40',           ebayUsd: 7500, price: 850600,   short: '48 GB GDDR6 · 300 W',  ticketSpec: '48 GB GDDR6 · 10752 CUDA cores · EPS‑12V',img: 'assets/plates/real-a40.png',      alt: 'Photo of an NVIDIA A40 48GB data-center GPU', fit: 'ampere 48 gb rendering simulation llm ai eps', studio: 'light' },
-    a100:       { id: 'a100',       name: 'NVIDIA A100 40GB',     ebayUsd: 5500, price: 624040,   short: '40 GB HBM2 · 250 W',   ticketSpec: '40 GB HBM2 · 6912 CUDA cores · EPS‑12V',  img: 'assets/plates/real-a100.png',     alt: 'NVIDIA A100 40GB HBM2 data-center GPU', fit: 'ampere hbm2 40 gb enterprise ai training hpc eps' },
-    p100_sxm:   { id: 'p100_sxm',   name: 'Tesla P100 SXM2 16GB', ebayUsd: null, price: null,     short: 'SXM2 · 16 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 16 GB HBM2 · 3584 CUDA cores', img: 'assets/plates/real-p100_sxm.png', alt: 'NVIDIA Tesla P100 SXM2 16GB mezzanine GPU module', fit: 'sxm2 p100 hbm2 adapter' },
-    v100_sxm16: { id: 'v100_sxm16', name: 'Tesla V100 SXM2 16GB', ebayUsd: null, price: null,     short: 'SXM2 · 16 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 16 GB HBM2 · 5120 CUDA cores', img: 'assets/plates/real-v100_sxm.png', alt: 'NVIDIA Tesla V100 SXM2 16GB mezzanine GPU module', fit: 'sxm2 v100 volta hbm2 adapter' },
-    v100_sxm32: { id: 'v100_sxm32', name: 'Tesla V100 SXM2 32GB', ebayUsd: null, price: null,     short: 'SXM2 · 32 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 32 GB HBM2 · 5120 CUDA cores', img: 'assets/plates/real-v100_sxm.png', alt: 'NVIDIA Tesla V100 SXM2 32GB mezzanine GPU module', fit: 'sxm2 v100 volta 32gb hbm2 llm adapter' },
-    sxm_pcie:   { id: 'sxm_pcie',   name: 'SXM2 to PCIe Adapter', ebayUsd: 180,  price: 21390.4,  short: 'Carrier board + heatsink kit', ticketSpec: 'Converts SXM2 P100/V100 to PCIe x16', img: 'assets/plates/real-sxm_pcie.png', alt: 'SXM2 to PCIe adapter board kit', fit: 'sxm2 pcie adapter converter board kit' },
-    ycable:     { id: 'ycable',     name: 'NVIDIA EPS Y-Cable',   ebayUsd: 20,   price: 3265.6,   short: 'SKU 0300-0571-0000',   ticketSpec: 'Dual 8-pin PCIe → single 8-pin EPS',     img: 'assets/plates/real-ycable.png',   alt: 'NVIDIA dual PCIe to single EPS Y-cable', fit: 'nvidia y cable eps pcie power adapter dual 8-pin' }
+    m60:        { id: 'm60',        name: 'Tesla M60',            price: 13460.8,  short: '16 GB GDDR5 · 300 W',  ticketSpec: '16 GB GDDR5 · 4096 CUDA cores · EPS‑12V', img: 'assets/plates/real-m60.png',      alt: 'Photo of an NVIDIA Tesla M60 data-center GPU', fit: 'homelab tinkering dual gpu maxwell media eps', track: 'satie' },
+    k80:        { id: 'k80',        name: 'Tesla K80',            price: 23656,    short: '24 GB GDDR5 · 300 W',  ticketSpec: '24 GB GDDR5 · 4992 CUDA cores · EPS‑12V', img: 'assets/plates/real-k80.png',      alt: 'Photo of an NVIDIA Tesla K80 data-center GPU', fit: 'kepler learning legacy cuda dual gpu eps', track: 'guitar' },
+    p4:         { id: 'p4',         name: 'Tesla P4',             price: 14593.6,  short: '8 GB GDDR5 · 75 W',    ticketSpec: '8 GB GDDR5 · 2560 CUDA cores',            img: 'assets/plates/real-p4.png',       alt: 'Photo of an NVIDIA Tesla P4 low-profile data-center GPU', fit: 'low power transcoding plex jellyfin inference low-profile pascal', track: 'flute' },
+    p40:        { id: 'p40',        name: 'Tesla P40',            price: 57640,    short: '24 GB GDDR5 · 250 W',  ticketSpec: '24 GB GDDR5 · 3840 CUDA cores · EPS‑12V', img: 'assets/plates/real-p40.png',      alt: 'Photo of an NVIDIA Tesla P40 data-center GPU', fit: 'ai inference llm 24 gb pascal workhorse memory eps', track: 'sitar' },
+    p100:       { id: 'p100',       name: 'Tesla P100',           price: 40648,    short: '16 GB HBM2 · 250 W',   ticketSpec: '16 GB HBM2 · 3584 CUDA cores · EPS‑12V',  img: 'assets/plates/real-p40.png',      alt: 'Photo of an NVIDIA Tesla P100 HBM2 data-center GPU', fit: 'hbm2 bandwidth compute pascal ai memory eps', track: 'cello' },
+    t4:         { id: 't4',         name: 'Tesla T4',             price: 80296,    short: '16 GB GDDR6 · 70 W',   ticketSpec: '16 GB GDDR6 · 2560 CUDA cores',           img: 'assets/plates/real-t4.png',       alt: 'Photo of an NVIDIA Tesla T4 low-profile data-center GPU', fit: 'low power low-profile transcoding small server inference turing tensor', studio: 'dark', track: 'bansuri' },
+    k40:        { id: 'k40',        name: 'Tesla K40',            price: 34984,    short: '12 GB GDDR5 · 245 W',  ticketSpec: '12 GB GDDR5 · 2880 CUDA cores',           img: 'assets/plates/real-k40.png',      alt: 'Photo of an NVIDIA Tesla K40 data-center GPU', fit: 'kepler budget cuda learning legacy', track: 'guitar' },
+    m40:        { id: 'm40',        name: 'Tesla M40 24GB',       price: 14593.6,  short: '24 GB GDDR5 · 250 W',  ticketSpec: '24 GB GDDR5 · 3072 CUDA cores · EPS‑12V', img: 'assets/plates/real-m40.png',      alt: 'Photo of an NVIDIA Tesla M40 24GB data-center GPU', fit: 'maxwell 24 gb llm homelab budget eps', track: 'satie' },
+    p6:         { id: 'p6',         name: 'Tesla P6',             price: 46312,    short: '16 GB GDDR5 · 90 W',   ticketSpec: '16 GB GDDR5 · 2048 CUDA cores · MXM 3.1', img: 'assets/plates/real-p6.png',       alt: 'Photo of an NVIDIA Tesla P6 MXM 3.1 blade GPU', fit: 'pascal blade server vdi low power 90w mxm', track: 'flute' },
+    v100_16:    { id: 'v100_16',    name: 'Tesla V100 16GB',      price: 57640,    short: '16 GB HBM2 · 250 W',   ticketSpec: '16 GB HBM2 · 5120 CUDA cores · EPS‑12V',  img: 'assets/plates/real-v100.png',     alt: 'NVIDIA Tesla V100 16GB HBM2 data-center GPU', fit: 'volta hbm2 tensor ai training inference eps', track: 'debussy' },
+    v100_32:    { id: 'v100_32',    name: 'Tesla V100 32GB',      price: 159592,   short: '32 GB HBM2 · 250 W',   ticketSpec: '32 GB HBM2 · 5120 CUDA cores · EPS‑12V',  img: 'assets/plates/real-v100.png',     alt: 'NVIDIA Tesla V100 32GB HBM2 data-center GPU', fit: 'volta hbm2 32gb tensor ai training llm hpc eps', track: 'violin2' },
+    a10:        { id: 'a10',        name: 'NVIDIA A10',           price: 567400,   short: '24 GB GDDR6 · 150 W',  ticketSpec: '24 GB GDDR6 · 9216 CUDA cores',           img: 'assets/plates/real-a10.png',      alt: 'Photo of an NVIDIA A10 24GB data-center GPU', fit: 'ampere 24 gb virtual workstation graphics ai inference', studio: 'light', track: 'harp' },
+    l4:         { id: 'l4',         name: 'NVIDIA L4',            price: 793960,   short: '24 GB GDDR6 · 72 W',   ticketSpec: '24 GB GDDR6 · 7424 CUDA cores',           img: 'assets/plates/real-l4.png',       alt: 'Photo of an NVIDIA L4 low-profile data-center GPU', fit: 'ada lovelace 24 gb low power low-profile ai video', studio: 'dark', track: 'kiravani' },
+    a40:        { id: 'a40',        name: 'NVIDIA A40',           price: 850600,   short: '48 GB GDDR6 · 300 W',  ticketSpec: '48 GB GDDR6 · 10752 CUDA cores · EPS‑12V',img: 'assets/plates/real-a40.png',      alt: 'Photo of an NVIDIA A40 48GB data-center GPU', fit: 'ampere 48 gb rendering simulation llm ai eps', studio: 'light', track: 'violinE' },
+    a100:       { id: 'a100',       name: 'NVIDIA A100 40GB',     price: 624040,   short: '40 GB HBM2 · 250 W',   ticketSpec: '40 GB HBM2 · 6912 CUDA cores · EPS‑12V',  img: 'assets/plates/real-a100.png',     alt: 'NVIDIA A100 40GB HBM2 data-center GPU', fit: 'ampere hbm2 40 gb enterprise ai training hpc eps', track: 'violin2' },
+    p100_sxm:   { id: 'p100_sxm',   name: 'Tesla P100 SXM2 16GB', price: null,     short: 'SXM2 · 16 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 16 GB HBM2 · 3584 CUDA cores', img: 'assets/plates/real-p100_sxm.png', alt: 'NVIDIA Tesla P100 SXM2 16GB mezzanine GPU module', fit: 'sxm2 p100 hbm2 adapter', track: 'cello' },
+    v100_sxm16: { id: 'v100_sxm16', name: 'Tesla V100 SXM2 16GB', price: null,     short: 'SXM2 · 16 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 16 GB HBM2 · 5120 CUDA cores', img: 'assets/plates/real-v100_sxm.png', alt: 'NVIDIA Tesla V100 SXM2 16GB mezzanine GPU module', fit: 'sxm2 v100 volta hbm2 adapter', track: 'violinE' },
+    v100_sxm32: { id: 'v100_sxm32', name: 'Tesla V100 SXM2 32GB', price: null,     short: 'SXM2 · 32 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 32 GB HBM2 · 5120 CUDA cores', img: 'assets/plates/real-v100_sxm.png', alt: 'NVIDIA Tesla V100 SXM2 32GB mezzanine GPU module', fit: 'sxm2 v100 volta 32gb hbm2 llm adapter', track: 'kiravani' },
+    sxm_pcie:   { id: 'sxm_pcie',   name: 'SXM2 to PCIe Adapter', price: 21390.4,  short: 'Carrier board + heatsink kit', ticketSpec: 'Converts SXM2 P100/V100 to PCIe x16', img: 'assets/plates/real-sxm_pcie.png', alt: 'SXM2 to PCIe adapter board kit', fit: 'sxm2 pcie adapter converter board kit', track: 'bansuri' },
+    ycable:     { id: 'ycable',     name: 'NVIDIA EPS Y-Cable',   price: 3265.6,   short: 'SKU 0300-0571-0000',   ticketSpec: 'Dual 8-pin PCIe → single 8-pin EPS',     img: 'assets/plates/real-ycable.png',   alt: 'NVIDIA dual PCIe to single EPS Y-cable', fit: 'nvidia y cable eps pcie power adapter dual 8-pin', track: 'sitar' }
   };
 
   var TOTAL_ITEMS = Object.keys(PRODUCTS).length;
-  var STORAGE_KEY = 'store-prakashian-basket-v1';
+  var STORAGE_KEY = 'shukla-store-basket-v1';
   var cart = loadCart();
-  var selectedId = 'p40';
+  var selectedId = 'l4';
   var query = '';
+  var audio = new Audio();
+  audio.loop = true;
+  audio.volume = 0.22;
+  audio.preload = 'metadata';
+  var currentTrackKey = '';
+  var pendingTrackKey = '';
+  var loadedSrcKey = '';
+  var trackTimer = 0;
+  var fadeRaf = 0;
+  var userPaused = false;
+  var audioPlaying = false;
+  var autoplayBlocked = false;
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -1437,15 +1586,16 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
     ticket: $('#ticket'), ticketName: $('#ticketName'), ticketSpec: $('#ticketSpec'),
     ticketPrice: $('#ticketPrice'), ticketAdd: $('#ticketAdd'),
     gpuFeatureWrap: $('#gpuFeatureWrap'), gpuFeature: $('#gpuFeature'),
-    platterDisc: $('#platterDisc'), eq: $('#eq'),
+    platterBtn: $('#platterBtn'), platterDisc: $('#platterDisc'), platterState: $('#platterState'),
+    nowTrack: $('#nowTrack'), trackLabel: $('#trackLabel'), eq: $('#eq'),
     basketBtn: $('#basketBtn'), basketCount: $('#basketCount'),
     drawer: $('#drawer'), backdrop: $('#drawerBackdrop'),
     drawerBody: $('#drawerBody'), drawerFoot: $('#drawerFoot'),
     drawerCount: $('#drawerCount'), drawerTotal: $('#drawerTotal'),
     drawerClose: $('#drawerClose'), checkoutBtn: $('#checkoutBtn'), clearCartBtn: $('#clearCartBtn'),
+    policyBtn: $('#policyBtn'), policyModal: $('#policyModal'), policyBackdrop: $('#policyBackdrop'), policyClose: $('#policyClose'),
     toast: $('#toast'),
-    searchInput: $('#searchInput'), searchClear: $('#searchClear'), searchForm: $('#searchForm'),
-    homeBtn: $('#homeBtn')
+    searchInput: $('#searchInput'), searchClear: $('#searchClear'), searchForm: $('#searchForm')
   };
 
   var lastFocus = null;
@@ -1511,18 +1661,91 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   function spinPlatter() {
     els.ticket.classList.remove('is-bumped');
     els.platterDisc.classList.remove('is-spinning');
-    void els.ticket.offsetWidth;
-    els.ticket.classList.add('is-bumped');
-    els.platterDisc.classList.add('is-spinning');
+    window.requestAnimationFrame(function () {
+      els.ticket.classList.add('is-bumped');
+      els.platterDisc.classList.add('is-spinning');
+    });
     window.clearTimeout(spinTimer);
     spinTimer = window.setTimeout(function () { els.platterDisc.classList.remove('is-spinning'); }, 900);
+  }
+
+  function syncPlatterUI() {
+    var tr = TRACKS[currentTrackKey];
+    var label = tr ? tr.label : '';
+    if (els.trackLabel) els.trackLabel.textContent = label;
+    if (els.nowTrack) els.nowTrack.classList.toggle('is-paused', !audioPlaying);
+    if (els.platterBtn) {
+      els.platterBtn.classList.toggle('is-playing', audioPlaying);
+      els.platterBtn.setAttribute('aria-pressed', audioPlaying ? 'true' : 'false');
+      els.platterBtn.setAttribute('aria-label', (audioPlaying ? 'Pause' : 'Play') + ' music: ' + label);
+    }
+    if (els.platterState) els.platterState.innerHTML = audioPlaying ? SVG_PAUSE : SVG_PLAY;
+  }
+
+  function attemptPlay() {
+    var tr = TRACKS[pendingTrackKey || currentTrackKey];
+    if (tr && loadedSrcKey !== (pendingTrackKey || currentTrackKey)) {
+      loadedSrcKey = pendingTrackKey || currentTrackKey;
+      audio.src = tr.src;
+    }
+    var p = audio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(function () {
+        autoplayBlocked = false;
+        audioPlaying = true;
+        syncPlatterUI();
+      }).catch(function () {
+        autoplayBlocked = true;
+        audioPlaying = false;
+        syncPlatterUI();
+      });
+    } else {
+      audioPlaying = !audio.paused;
+      syncPlatterUI();
+    }
+  }
+
+  function setTrack(trackKey, shouldPlay, immediate) {
+    var tr = TRACKS[trackKey];
+    if (!tr) return;
+    currentTrackKey = trackKey;
+    pendingTrackKey = trackKey;
+    syncPlatterUI();
+    window.clearTimeout(trackTimer);
+    if (!shouldPlay || userPaused) return;
+    if (loadedSrcKey === trackKey && !audio.paused) return;
+    if (immediate || autoplayBlocked) {
+      attemptPlay();
+      return;
+    }
+    trackTimer = window.setTimeout(function () {
+      if (pendingTrackKey === trackKey && !userPaused) attemptPlay();
+    }, 110);
+  }
+
+  function toggleAudio() {
+    if (!currentTrackKey) setTrack(PRODUCTS[selectedId].track, false);
+    window.clearTimeout(trackTimer);
+    if (audioPlaying && !audio.paused) {
+      userPaused = true;
+      audio.pause();
+      audioPlaying = false;
+      syncPlatterUI();
+      toast('Audio paused — tap platter to play.');
+    } else {
+      userPaused = false;
+      attemptPlay();
+      var tr = TRACKS[currentTrackKey];
+      if (tr) toast('♪ ' + tr.label);
+    }
   }
 
   function celebrate() {
     spinPlatter();
     els.eq.classList.remove('is-dancing');
-    void els.eq.offsetWidth;
-    els.eq.classList.add('is-dancing');
+    window.requestAnimationFrame(function () {
+      els.eq.classList.add('is-dancing');
+    });
     window.clearTimeout(eqTimer);
     eqTimer = window.setTimeout(function () { els.eq.classList.remove('is-dancing'); }, 1500);
   }
@@ -1530,14 +1753,18 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   function inquireWhatsApp(id) {
     var p = PRODUCTS[id];
     if (!p) return;
-    var msg = 'Hi store@prakashian, please share price & availability for ' + p.name + ' (' + p.short + ').';
+    var msg = 'Hi SHUKLA@STORE, please share price & availability for ' + p.name + ' (' + p.short + ').';
     window.open('https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
   }
 
   function updateScrollFade() {
-    var scroller = els.rowsContainer;
-    var atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 6;
-    els.rowsWrap.classList.toggle('at-bottom', atBottom);
+    if (fadeRaf) return;
+    fadeRaf = window.requestAnimationFrame(function () {
+      fadeRaf = 0;
+      var scroller = els.rowsContainer;
+      var atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 6;
+      els.rowsWrap.classList.toggle('at-bottom', atBottom);
+    });
   }
 
   function selectProduct(id, opts) {
@@ -1588,6 +1815,8 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
     }
     els.gpuFeature.src = p.img;
     els.gpuFeature.alt = p.alt;
+
+    setTrack(p.track, !(opts && opts.noPlay), !!(opts && opts.immediate));
 
     if (changed && !(opts && opts.quiet)) spinPlatter();
     if (opts && opts.announce) toast(p.name + ' is now on the platter.');
@@ -1696,23 +1925,49 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   }
 
   function openBasket(trigger) {
+    closePolicy(true);
     lastFocus = trigger || document.activeElement;
+    document.body.classList.add('modal-open');
     els.drawer.classList.add('is-open');
     els.backdrop.classList.add('is-open');
     els.drawer.setAttribute('aria-hidden', 'false');
     els.backdrop.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    window.setTimeout(function () { els.drawerClose.focus(); }, 30);
+    window.requestAnimationFrame(function () { els.drawerClose.focus({ preventScroll: true }); });
   }
 
-  function closeBasket() {
+  function closeBasket(keepLock) {
     if (!els.drawer.classList.contains('is-open')) return;
     els.drawer.classList.remove('is-open');
     els.backdrop.classList.remove('is-open');
     els.drawer.setAttribute('aria-hidden', 'true');
     els.backdrop.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    if (keepLock !== true) {
+      document.body.classList.remove('modal-open');
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+    }
+  }
+
+  function openPolicy(trigger) {
+    closeBasket(true);
+    lastFocus = trigger || document.activeElement;
+    document.body.classList.add('modal-open');
+    els.policyModal.classList.add('is-open');
+    els.policyBackdrop.classList.add('is-open');
+    els.policyModal.setAttribute('aria-hidden', 'false');
+    els.policyBackdrop.setAttribute('aria-hidden', 'false');
+    window.requestAnimationFrame(function () { els.policyClose.focus({ preventScroll: true }); });
+  }
+
+  function closePolicy(keepLock) {
+    if (!els.policyModal.classList.contains('is-open')) return;
+    els.policyModal.classList.remove('is-open');
+    els.policyBackdrop.classList.remove('is-open');
+    els.policyModal.setAttribute('aria-hidden', 'true');
+    els.policyBackdrop.setAttribute('aria-hidden', 'true');
+    if (keepLock !== true) {
+      document.body.classList.remove('modal-open');
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+    }
   }
 
   function checkout() {
@@ -1723,7 +1978,7 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
     var order = { items: items, subtotal: cartSubtotal(), currency: 'INR' };
     var result = typeof window.initRazorpay === 'function' ? window.initRazorpay(order) : null;
     if (result && result.ready) return;
-    var lines = ['Hi store@prakashian, I would like to order:'];
+    var lines = ['Hi SHUKLA@STORE, I would like to order:'];
     items.forEach(function (it) { lines.push('- ' + it.qty + '× ' + it.name + ' (' + formatINR(it.price * it.qty) + ')'); });
     lines.push('Total: ' + formatINR(order.subtotal) + ' (incl. GST & ₹1,000 delivery)');
     window.open('https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener,noreferrer');
@@ -1767,7 +2022,7 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
     query = '';
     els.searchInput.value = '';
     applyFilters();
-    selectProduct('p40', { quiet: true });
+    selectProduct('l4', { quiet: true });
   }
 
   function compareByPrice(a, b, attr) {
@@ -1879,21 +2134,35 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
     var backBtn = $('[data-close-drawer]') || els.drawerClose;
     if (backBtn) backBtn.focus();
   });
-  els.homeBtn.addEventListener('click', function () {
-    resetAll();
-    closeBasket();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    toast('Back to the platter — search cleared.');
-  });
+  els.platterBtn.addEventListener('click', toggleAudio);
+  audio.addEventListener('play', function () { audioPlaying = true; syncPlatterUI(); });
+  audio.addEventListener('pause', function () { audioPlaying = false; syncPlatterUI(); });
+
+  function unlockOnFirstGesture(ev) {
+    if (!autoplayBlocked || userPaused) return;
+    if (ev.target && ev.target.closest && ev.target.closest('#platterBtn, #rows .row')) return;
+    attemptPlay();
+  }
+  document.addEventListener('pointerdown', unlockOnFirstGesture, { capture: true, passive: true });
+  document.addEventListener('keydown', unlockOnFirstGesture, { capture: true, passive: true });
+
+  els.policyBtn.addEventListener('click', function () { openPolicy(els.policyBtn); });
+  els.policyClose.addEventListener('click', closePolicy);
+  els.policyBackdrop.addEventListener('click', closePolicy);
 
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && els.drawer.classList.contains('is-open')) {
+    var activeModal = els.policyModal.classList.contains('is-open')
+      ? els.policyModal
+      : (els.drawer.classList.contains('is-open') ? els.drawer : null);
+    if (!activeModal) return;
+    if (ev.key === 'Escape') {
       ev.preventDefault();
-      closeBasket();
+      if (activeModal === els.policyModal) closePolicy();
+      else closeBasket();
       return;
     }
-    if (ev.key === 'Tab' && els.drawer.classList.contains('is-open')) {
-      var focusables = $$('button, [href], input, [tabindex]:not([tabindex="-1"])', els.drawer)
+    if (ev.key === 'Tab') {
+      var focusables = $$('button, [href], input, [tabindex]:not([tabindex="-1"])', activeModal)
         .filter(function (el) { return !el.disabled && el.offsetParent !== null; });
       if (!focusables.length) return;
       var first = focusables[0], last = focusables[focusables.length - 1];
@@ -1902,8 +2171,9 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
     }
   });
 
-  window.StorePrakashian = {
+  window.ShuklaStore = {
     products: PRODUCTS,
+    tracks: TRACKS,
     formatINR: formatINR,
     getCart: function () { return Object.assign({}, cart); },
     getSubtotal: cartSubtotal,
@@ -1912,8 +2182,11 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
     removeFromCart: removeFromCart,
     clearCart: clearCart,
     selectProduct: selectProduct,
+    toggleAudio: toggleAudio,
     openBasket: openBasket,
     closeBasket: closeBasket,
+    openPolicy: openPolicy,
+    closePolicy: closePolicy,
     checkout: checkout,
     resetFilters: resetAll
   };
@@ -1922,9 +2195,12 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   };
 
   sortPriceTables();
-  selectProduct(selectedId, { quiet: true });
+  selectProduct(selectedId, { quiet: true, noPlay: true });
   renderCart();
   applyFilters();
+  window.setTimeout(function () {
+    setTrack(PRODUCTS[selectedId].track, true, true);
+  }, 180);
 })();
 </script>
 </body>

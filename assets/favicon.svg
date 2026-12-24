@@ -1,12 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="store@prakashian logo">
-  <rect x="2" y="2" width="44" height="44" rx="12" fill="#2d0f52" stroke="#1b0734" stroke-width="2"/>
-  <rect x="5" y="5" width="38" height="38" rx="9" fill="none" stroke="#a66fe8" stroke-width="1.4" stroke-opacity=".5"/>
-  <circle cx="24" cy="21" r="12.2" fill="#ffd23f"/>
-  <circle cx="24" cy="21" r="9.1" fill="#2d0f52"/>
-  <circle cx="24" cy="21" r="6.6" fill="none" stroke="#a9e52c" stroke-width="2" stroke-linecap="round" stroke-dasharray="14.2 6.53" transform="rotate(-35 24 21)"/>
-  <path d="M22.4 17.5a.6.6 0 0 1 .9-.52l5.7 3.5a.6.6 0 0 1 0 1.04l-5.7 3.5a.6.6 0 0 1-.9-.52z" fill="#a9e52c"/>
-  <rect x="12.5" y="36.5" width="3.5" height="4.2" rx="1.1" fill="#a9e52c"/>
-  <rect x="19" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
-  <rect x="25" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
-  <rect x="31" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="SHUKLA@STORE logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#481c85"/>
+      <stop offset="100%" stop-color="#21083f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffea75"/>
+      <stop offset="100%" stop-color="#ffbc14"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d6f55e"/>
+      <stop offset="100%" stop-color="#89d61b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="11" fill="url(#bg)" stroke="#16052c" stroke-width="2"/>
+  <rect x="4.5" y="4.5" width="39" height="39" rx="8.8" fill="none" stroke="#9b66e3" stroke-width="1.2" stroke-opacity=".42"/>
+  <g fill="#a9e52c">
+    <rect x="6" y="12.5" width="4.5" height="2.4" rx="1.2"/>
+    <rect x="6" y="19.3" width="4.5" height="2.4" rx="1.2"/>
+    <rect x="6" y="26.1" width="4.5" height="2.4" rx="1.2"/>
+    <rect x="37.5" y="12.5" width="4.5" height="2.4" rx="1.2"/>
+    <rect x="37.5" y="19.3" width="4.5" height="2.4" rx="1.2"/>
+    <rect x="37.5" y="26.1" width="4.5" height="2.4" rx="1.2"/>
+  </g>
+  <rect x="10.5" y="7.5" width="27" height="26" rx="5.5" fill="#1e083a" stroke="url(#lime)" stroke-width="2.2"/>
+  <path d="M29.4 14.3h-8.8a3.1 3.1 0 0 0 0 6.2h6.8a3.1 3.1 0 0 1 0 6.2h-8.8" fill="none" stroke="url(#gold)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="10.5" y="37" width="4.2" height="4.5" rx="1.1" fill="url(#lime)"/>
+  <rect x="17.2" y="37" width="5.6" height="4.5" rx="1.1" fill="url(#gold)"/>
+  <rect x="24.5" y="37" width="5.6" height="4.5" rx="1.1" fill="url(#gold)"/>
+  <rect x="31.8" y="37" width="5.7" height="4.5" rx="1.1" fill="url(#gold)"/>
 </svg>
