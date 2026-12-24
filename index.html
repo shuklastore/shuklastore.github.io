@@ -5,7 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>store@prakashian — Used data-center GPUs</title>
 <meta name="description" content="store@prakashian: used NVIDIA Tesla and data-center GPUs, SXM2-to-PCIe adapters, and EPS power cables in India. Order via Call or WhatsApp +91 7061792767.">
-<meta name="theme-color" content="#2f1059">
+<meta name="theme-color" content="#2d0f52">
+<link rel="canonical" href="https://shuklastore.github.io/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="store@prakashian">
+<meta property="og:title" content="store@prakashian — Used data-center GPUs">
+<meta property="og:description" content="Used NVIDIA Tesla and data-center GPUs, SXM2-to-PCIe adapters, and EPS power cables in India. Compare specs side by side and order on WhatsApp.">
+<meta property="og:url" content="https://shuklastore.github.io/">
+<meta property="og:image" content="https://shuklastore.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="store@prakashian — Used data-center GPUs">
+<meta name="twitter:description" content="Used NVIDIA Tesla and data-center GPUs, SXM2-to-PCIe adapters, and EPS power cables in India.">
+<meta name="twitter:image" content="https://shuklastore.github.io/assets/og-card.png">
 <style>
 /* ---------- Self-hosted fonts (no external requests) ---------- */
 @font-face {
@@ -37,9 +52,10 @@
 /* ---------- Tokens ---------- */
 :root {
   --purple-deep: #2d0f52;
+  --purple-rim: #3c166e;
   --purple-ink: #2b154b;
   --purple-title: #351063;
-  --purple-soft: #7d5ba6;
+  --purple-muted: #5e427e;
   --cream: #fff7e3;
   --cream-hi: #fffdf7;
   --cream-edge: #e9dcc3;
@@ -48,735 +64,1698 @@
   --lime-hi: #d6f55e;
   --lime-deep: #74c214;
   --lime-shadow: #4c920a;
+  --lime-ink: #1e3a04;
+  --lime-sub: #234505;
   --yellow: #ffd23f;
   --yellow-hi: #ffe36a;
   --yellow-deep: #ffc21d;
-  --orange-shadow: #c58900;
+  --orange-shadow: #b97c00;
   --ink-brown: #4a2b00;
+  --eps-bg: #fff1f1;
+  --eps-border: #d96b6b;
+  --eps-shadow: #b33838;
+  --eps-ink: #8b1a1a;
+  --eps-sub: #9e211b;
+  --sxm-bg: #eef6ff;
+  --sxm-border: #5593dc;
+  --sxm-shadow: #2762a6;
+  --sxm-ink: #163378;
+  --sxm-sub: #1a4499;
+  --blue-btn-top: #1c76d8;
+  --blue-btn-bot: #0e4fa3;
+  --blue-btn-shadow: #093572;
+  --wa-btn-top: #16833e;
+  --wa-btn-bot: #0f622e;
+  --wa-btn-shadow: #09411d;
   --font-display: "Baloo 2", "Nunito", sans-serif;
   --font-body: "Nunito", "Baloo 2", sans-serif;
   --font-lead: "Carter One", "Baloo 2", sans-serif;
-  --shadow-card: 0 8px 0 #240a45, 0 26px 36px #0d0220aa;
+  --shadow-card: 0 8px 0 #240a45, 0 24px 36px rgba(13, 2, 32, .58);
 }
 
-/* ---------- Reset ---------- */
+/* ---------- Reset & Browser surfaces ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #9e6fda #220a40;
+  scrollbar-width: thin;
+}
 html, body { margin: 0; width: 100%; }
-body { font-family: var(--font-body); color: #fff; background: #2d0f52; overflow-x: hidden; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body {
+  font-family: var(--font-body);
+  color: #fff;
+  background: var(--purple-deep);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--yellow); color: var(--purple-ink); }
 button, input { font: inherit; }
 button { cursor: pointer; }
 img { max-width: 100%; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 8px; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 10px; }
+.topbar :focus-visible,
+.site-footer :focus-visible,
+.tracklist :focus-visible,
+.panel :focus-visible,
+.drawer :focus-visible,
+.ticket :focus-visible { outline-color: var(--purple-deep); }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip-link { position: absolute; left: 16px; top: -60px; z-index: 100; background: #fff; color: var(--purple-ink); font-weight: 900; padding: 10px 16px; border-radius: 999px; transition: top .15s ease; }
+.skip-link {
+  position: absolute; left: 16px; top: -64px; z-index: 120;
+  background: var(--cream-hi); color: var(--purple-ink);
+  font-weight: 900; padding: 10px 18px; border-radius: 999px;
+  border: 3px solid var(--purple-rim); text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+  transition: top .15s ease;
+}
 .skip-link:focus { top: 12px; }
 
-/* ---------- First viewport: Purple Media Stage / Jukebox Tracklist ---------- */
-.hero-viewport { --hz: 1; position: relative; width: 100%; overflow: hidden; background: var(--purple-deep); }
-@media (min-width: 901px) {
-  .hero-viewport { background: radial-gradient(ellipse 75% 85% at calc(50% - 245px * var(--hz)) 50%, #a465dd 0%, #7a3dba 32%, #53248a 62%, #2f1059 100%), #2f1059; }
-  .hero-viewport::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(76px * var(--hz)); z-index: 1; background: linear-gradient(#d6f55e 0%, #a9e52c 42%, #74c214 100%); box-shadow: 0 calc(4px * var(--hz)) 0 #4c920a, 0 calc(12px * var(--hz)) calc(24px * var(--hz)) rgba(0,0,0,.25); }
+/* ---------- Shared Button System ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 20px; border-radius: 999px;
+  background: linear-gradient(var(--yellow-hi), var(--yellow-deep));
+  border: 2px solid #fff7c2;
+  box-shadow: 0 4px 0 var(--orange-shadow), 0 8px 14px rgba(0, 0, 0, .18);
+  color: var(--ink-brown); font-family: var(--font-body);
+  font-weight: 900; font-size: 15px; line-height: 1.2;
+  text-decoration: none; cursor: pointer;
+  transition: filter .12s ease, transform .1s ease, box-shadow .1s ease;
 }
-.stage-frame { width: 1440px; height: 900px; margin: 0 auto; position: relative; z-index: 2; overflow: visible; background: transparent; }
-.rays { position: absolute; inset: -20px; z-index: 0; pointer-events: none; background: repeating-conic-gradient(from 170deg at calc(50% - 245px * var(--hz)) 48%, rgba(255,255,255,.10) 0 6deg, transparent 6deg 19deg); filter: blur(2px); opacity: .65; }
-.dots { position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(#fff 1px, transparent 1.5px); background-size: 58px 58px; opacity: .16; }
-.stage-frame header.topbar { position: relative; z-index: 5; height: 76px; display: flex; align-items: center; gap: 18px; padding: 0 34px;
-  background: linear-gradient(#d6f55e 0%, #a9e52c 42%, #74c214 100%); box-shadow: 0 4px 0 #4c920a, 0 12px 24px rgba(0,0,0,.25); }
-@media (min-width: 901px) {
-  .stage-frame header.topbar { background: transparent; box-shadow: none; }
+.btn:hover { filter: brightness(1.04); }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--orange-shadow), 0 4px 8px rgba(0, 0, 0, .18); }
+.btn:disabled { opacity: .6; cursor: not-allowed; filter: none; transform: none; }
+.btn.is-added {
+  background: linear-gradient(#239a4f, #136b34);
+  border-color: #c8f7d6;
+  box-shadow: 0 4px 0 #0b4420;
+  color: #fff;
 }
-.gel { width: 48px; height: 48px; border-radius: 50%; border: 3px solid rgba(255,255,255,.75); padding: 0; background: radial-gradient(circle at 35% 28%, #fff6 0 18%, transparent 40%), linear-gradient(#9be32a, #4f9c0d); box-shadow: 0 4px 0 #397707, 0 7px 12px #0004; display: grid; place-items: center; color: #fff; font-family: var(--font-body); font-weight: 900; font-size: 20px; line-height: 1; flex: none; }
-.gel:hover { filter: brightness(1.06); }
-.gel:active { transform: translateY(2px); box-shadow: 0 2px 0 #397707, 0 4px 8px #0004; }
-.gel.blue { background: radial-gradient(circle at 35% 28%, #fff6 0 18%, transparent 40%), linear-gradient(#57b9ff, #1464c9); box-shadow: 0 4px 0 #0b428a, 0 7px 12px #0004; }
-.gel.blue:active { box-shadow: 0 2px 0 #0b428a, 0 4px 8px #0004; }
-.brand { font-family: var(--font-display); font-size: 29px; font-weight: 800; line-height: 1; color: #fff; text-shadow: 0 2px 0 #2f6a07; transform: rotate(-2deg); white-space: nowrap; }
-.brand span { display: block; font-family: var(--font-body); font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; margin-top: 4px; text-shadow: none; }
-.search { margin-left: auto; width: 300px; height: 40px; border-radius: 999px; background: #fff; border: 2px solid #5ca913; box-shadow: inset 0 2px 4px #0002; display: flex; align-items: center; padding: 0 6px 0 18px; color: #6b7a5e; font-weight: 700; font-size: 14px; }
-.search input { flex: 1; min-width: 0; border: 0; background: transparent; color: #2f3b24; font-weight: 800; font-size: 14px; outline: none; padding: 0; }
-.search input::placeholder { color: #6b7a5e; opacity: 1; }
+.btn-wa-primary {
+  background: linear-gradient(var(--wa-btn-top), var(--wa-btn-bot));
+  border: 2px solid #b8f1c9;
+  box-shadow: 0 4px 0 var(--wa-btn-shadow), 0 8px 14px rgba(0, 0, 0, .18);
+  color: #fff;
+}
+.btn-wa-primary:active { box-shadow: 0 2px 0 var(--wa-btn-shadow); }
+.btn-call, .btn-wa {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 10px 14px; border-radius: 999px;
+  font-weight: 900; font-size: 13.5px; text-decoration: none;
+  line-height: 1.15; white-space: nowrap; color: #fff;
+  transition: transform .1s ease, filter .12s ease;
+}
+.btn-call {
+  background: linear-gradient(var(--blue-btn-top), var(--blue-btn-bot));
+  border: 2px solid #b6dcff;
+  box-shadow: 0 3px 0 var(--blue-btn-shadow);
+}
+.btn-wa {
+  background: linear-gradient(var(--wa-btn-top), var(--wa-btn-bot));
+  border: 2px solid #b8f1c9;
+  box-shadow: 0 3px 0 var(--wa-btn-shadow);
+}
+.btn-call:hover, .btn-wa:hover { filter: brightness(1.07); }
+.btn-call:active, .btn-wa:active { transform: translateY(2px); }
+.btn-call svg, .btn-wa svg, .btn svg { flex: none; }
+
+/* ---------- Topbar ---------- */
+.topbar {
+  position: relative; z-index: 20; width: 100%;
+  background: linear-gradient(var(--lime-hi) 0%, var(--lime) 48%, var(--lime-deep) 100%);
+  border-bottom: 3px solid var(--purple-rim);
+  box-shadow: 0 4px 0 var(--lime-shadow), 0 12px 26px rgba(0, 0, 0, .26);
+}
+.topbar-in {
+  width: min(1380px, 100% - 48px);
+  margin-inline: auto;
+  min-height: 76px;
+  display: flex; align-items: center; gap: 18px;
+  padding: 10px 0;
+}
+.brand-btn {
+  display: inline-flex; align-items: center; gap: 11px;
+  background: transparent; border: 0; padding: 4px 8px 4px 2px;
+  border-radius: 14px; text-align: left; flex: none;
+  color: var(--lime-ink);
+  transition: transform .14s ease, filter .14s ease;
+}
+.brand-btn:hover { transform: translateY(-1px); filter: brightness(1.03); }
+.brand-btn:active { transform: translateY(1px); }
+.brand-mark {
+  width: 46px; height: 46px; flex: none; display: block;
+  filter: drop-shadow(0 3px 0 rgba(30, 58, 4, .32));
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-name {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.2vw, 27px);
+  font-weight: 800; letter-spacing: -.015em;
+  color: var(--lime-ink);
+  white-space: nowrap;
+}
+.brand-sub {
+  font-family: var(--font-body);
+  font-size: 10.5px; font-weight: 900;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--lime-sub); margin-top: 3px; white-space: nowrap;
+}
+.search {
+  margin-left: auto; width: min(340px, 100%); height: 44px;
+  border-radius: 999px; background: #fff;
+  border: 2.5px solid #488e0a;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .09);
+  display: flex; align-items: center; gap: 4px;
+  padding: 0 5px 0 16px;
+}
+.search input {
+  flex: 1; min-width: 0; border: 0; background: transparent;
+  color: #213016; caret-color: var(--purple-rim);
+  font-weight: 800; font-size: 14px; outline: none; padding: 0;
+}
+.search input::placeholder { color: #536447; opacity: 1; }
 .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
-.search button { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 0; padding: 0; background: linear-gradient(#8fdc26, #4b9c0b); display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 15px; line-height: 1; }
-.search button:hover { filter: brightness(1.07); }
-.search:focus-within { border-color: #2c6e00; box-shadow: 0 0 0 3px #fff8, inset 0 2px 4px #0002; }
-.basket { height: 44px; padding: 0 20px; border-radius: 999px; background: linear-gradient(#ffe36a, #ffc21d); border: 2px solid #fff7bd; box-shadow: 0 3px 0 #c58900, 0 6px 12px #0003; display: flex; align-items: center; gap: 8px; color: #4a2b00; font-weight: 900; font-size: 15px; white-space: nowrap; }
-.basket:hover { filter: brightness(1.03); }
-.basket:active { transform: translateY(2px); box-shadow: 0 1px 0 #c58900, 0 3px 6px #0003; }
-.basket i { width: 22px; height: 22px; border-radius: 50%; background: #4a2b00; color: #ffd23f; font-style: normal; display: grid; place-items: center; font-size: 12px; font-weight: 900; line-height: 1; }
-.stage-frame main.hero-main { position: relative; z-index: 3; height: 824px; display: grid; grid-template-columns: 1.08fr .92fr; }
-.left { position: relative; padding: 46px 12px 88px 64px; }
-h1.headline { font-family: var(--font-lead); font-weight: 400; font-size: 66px; line-height: 1.08; letter-spacing: .005em; color: #ffe05a; text-shadow: 0 5px 0 #35105f, 0 12px 24px #0005; margin: 0 0 10px; max-width: 12ch; }
+.search-clear {
+  flex: none; width: 28px; height: 28px; border-radius: 50%;
+  border: 0; padding: 0; background: #e9f2df; color: #2b4a0d;
+  display: grid; place-items: center;
+  transition: background .12s ease;
+}
+.search-clear:hover { background: #d6e7c3; }
+.search-clear[hidden] { display: none; }
+.search-go {
+  flex: none; width: 32px; height: 32px; border-radius: 50%;
+  border: 0; padding: 0;
+  background: linear-gradient(#4c9a0d, #316c05);
+  display: grid; place-items: center; color: #fff;
+  transition: filter .12s ease;
+}
+.search-go:hover { filter: brightness(1.08); }
+.search:focus-within {
+  border-color: var(--purple-deep);
+  box-shadow: 0 0 0 3px rgba(45, 15, 82, .25), inset 0 2px 4px rgba(0, 0, 0, .08);
+}
+.basket {
+  flex: none; min-height: 44px; padding: 0 18px 0 14px;
+  border-radius: 999px;
+  background: linear-gradient(var(--yellow-hi), var(--yellow-deep));
+  border: 2.5px solid #fff7c2;
+  box-shadow: 0 3px 0 var(--orange-shadow), 0 6px 12px rgba(0, 0, 0, .2);
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--ink-brown); font-weight: 900; font-size: 15px; white-space: nowrap;
+  transition: filter .12s ease, transform .1s ease;
+}
+.basket:hover { filter: brightness(1.04); }
+.basket:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--orange-shadow), 0 3px 6px rgba(0, 0, 0, .2); }
+.basket i {
+  min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px;
+  background: var(--ink-brown); color: var(--yellow);
+  font-style: normal; display: grid; place-items: center;
+  font-size: 12px; font-weight: 900; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- First viewport: Purple Media Stage / Jukebox Tracklist ---------- */
+.hero-viewport {
+  position: relative; width: 100%; overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 82% at 30% 52%, #a465dd 0%, #7a3dba 34%, #53248a 64%, #2f1059 100%),
+    var(--purple-deep);
+}
+.rays {
+  position: absolute; inset: -30px; z-index: 0; pointer-events: none;
+  background: repeating-conic-gradient(from 170deg at 30% 52%, rgba(255, 255, 255, .10) 0 6deg, transparent 6deg 19deg);
+  filter: blur(2px); opacity: .62;
+}
+.dots {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(#fff 1px, transparent 1.5px);
+  background-size: 56px 56px; opacity: .14;
+}
+.hero-main {
+  position: relative; z-index: 3;
+  width: min(1380px, 100% - 48px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  gap: clamp(22px, 3vw, 48px);
+  align-items: center;
+  padding: clamp(28px, 3.8vh, 46px) 0 clamp(64px, 7.5vh, 84px);
+  min-height: min(calc(100svh - 80px), 800px);
+}
+.left {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between;
+  gap: clamp(24px, 4vh, 42px);
+  min-width: 0;
+}
+.hero-copy { max-width: 540px; }
+h1.headline {
+  font-family: var(--font-lead); font-weight: 400;
+  font-size: clamp(44px, 4.7vw, 66px);
+  line-height: 1.06; letter-spacing: .004em;
+  color: #ffe05a;
+  text-shadow: 0 5px 0 #35105f, 0 12px 24px rgba(0, 0, 0, .35);
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
 h1.headline em { font-style: normal; display: block; color: #fff; }
-.left > p.subcopy { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 700; max-width: 36ch; color: #f1e2ff; text-shadow: 0 2px 4px #2b0c55; }
-.platter-wrap { position: absolute; left: 60px; bottom: 40px; display: flex; align-items: center; gap: 0; }
-.record { width: 370px; height: 370px; position: relative; flex: none; }
-.platter-disc { position: absolute; left: -46px; top: -24px; width: 484px; height: 434px; max-width: none; display: block; pointer-events: none; transform-origin: 50% 50%; }
-.platter-disc.is-spinning { animation: platter-spin 1.1s cubic-bezier(.3,.1,.3,1); }
-.gpu-feature { position: absolute; z-index: 2; left: -58px; top: 66px; width: 520px; height: 290px; max-width: none; display: block; pointer-events: none; }
-.ticket { position: relative; z-index: 3; margin-left: -54px; width: 258px; padding: 15px 18px 18px; border-radius: 20px; background: linear-gradient(#e1fa74, #a9e52c); border: 3px solid #f6ffc8; color: #1f3a05; box-shadow: 0 6px 0 #4f8d0c, 0 18px 26px #0005; transform: rotate(2.5deg); }
-.ticket small { font-weight: 900; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; color: #3f6e09; }
-.ticket strong { display: block; font-family: var(--font-display); font-size: 29px; font-weight: 700; line-height: 1.05; margin: 3px 0 2px; }
-.ticket p { margin: 0 0 6px; font-weight: 800; font-size: 12.5px; }
-.ticket .price { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1; color: #263f07; margin-bottom: 10px; }
-.ticket .price sup { font-size: 13px; }
-.ticket .add { display: block; width: 100%; text-align: center; padding: 10px 12px; border-radius: 999px; background: linear-gradient(#ffe56c, #ffbe12); border: 2px solid #fff8c8; box-shadow: 0 4px 0 #b57800; color: #432400; font-weight: 900; font-size: 16px; line-height: 1.2; }
+.subcopy {
+  margin: 0; font-size: clamp(16px, 1.35vw, 18.5px);
+  line-height: 1.48; font-weight: 700;
+  max-width: 38ch; color: #f3e6ff;
+  text-shadow: 0 2px 6px rgba(43, 12, 85, .75);
+}
+
+/* ---------- Pure CSS/SVG Vinyl Platter (0 KB, instant paint) ---------- */
+.platter-wrap {
+  position: relative;
+  display: flex; align-items: center;
+  min-width: 0;
+  padding: 12px 0 6px;
+}
+.record {
+  position: relative; flex: none;
+  width: clamp(270px, 26vw, 356px);
+  aspect-ratio: 1 / 1;
+  display: grid; place-items: center;
+}
+.platter-disc {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(circle at 50% 50%,
+      #592599 0 19%,
+      #220842 19.5% 21%,
+      #7c3ec4 21.5% 22%,
+      #240a44 22.5% 58%,
+      #3b1569 58.5% 59.5%,
+      #210840 60% 63.5%,
+      #6a32ae 64% 65%,
+      #1b0636 65.5% 68%,
+      #361261 68.5% 74%,
+      #240944 74.5% 77%,
+      #8b52cf 77.5% 79%,
+      #1f073c 79.5% 89%,
+      #2e0d56 89.5% 94%,
+      #be8aff 94.5% 99%,
+      #4a1d82 99.5% 100%
+    );
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, .22),
+    0 18px 34px rgba(13, 2, 32, .58);
+  pointer-events: none;
+}
+.platter-disc::before {
+  content: ""; position: absolute; inset: 7%; border-radius: 50%;
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .07) 0 1px, transparent 1px 7px);
+}
+.platter-disc::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 34%; height: 34%; transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #a86ef0 0%, #6f33b8 55%, #46177d 100%);
+  border: 4px solid #f2dcff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+}
+.platter-notch {
+  position: absolute; left: 50%; top: 10%;
+  width: 8px; height: 8px; border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--yellow);
+  box-shadow: 0 0 0 2px #240a45;
+  z-index: 1;
+}
+.platter-disc.is-spinning { animation: platter-spin .85s cubic-bezier(.22, .85, .32, 1); }
+
+.gpu-feature-wrap {
+  position: relative; z-index: 2;
+  width: 112%;
+  max-width: 400px;
+  aspect-ratio: 520 / 290;
+  display: flex; align-items: center; justify-content: center;
+  margin-left: 4%;
+  pointer-events: none;
+}
+.gpu-feature {
+  width: 100%; height: 100%;
+  object-fit: contain; display: block;
+  filter: drop-shadow(0 16px 24px rgba(13, 2, 32, .52));
+}
+.gpu-feature-wrap.is-studio {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, .88);
+  box-shadow: 0 14px 30px rgba(13, 2, 32, .55);
+  background: #dce5f2;
+  width: 104%;
+}
+.gpu-feature-wrap.is-studio[data-bg="dark"] { background: #0b0b0e; border-color: rgba(255, 255, 255, .42); }
+.gpu-feature-wrap.is-studio .gpu-feature {
+  object-fit: cover;
+  filter: none;
+}
+
+.ticket {
+  position: relative; z-index: 3;
+  margin-left: -26px;
+  width: clamp(232px, 21vw, 272px);
+  padding: 15px 18px 18px;
+  border-radius: 20px;
+  background: linear-gradient(#e1fa74, var(--lime));
+  border: 3px solid #f6ffc8;
+  color: var(--lime-ink);
+  box-shadow: 0 6px 0 #4f8d0c, 0 18px 26px rgba(0, 0, 0, .34);
+  transform: rotate(2deg);
+  flex: none;
+}
+.ticket small {
+  display: block; font-weight: 900; text-transform: uppercase;
+  letter-spacing: .1em; font-size: 11px; color: #234704;
+}
+.ticket strong {
+  display: block; font-family: var(--font-display);
+  font-size: clamp(24px, 2vw, 28px); font-weight: 800;
+  line-height: 1.08; margin: 4px 0 3px; color: #162e02;
+}
+.ticket p {
+  margin: 0 0 8px; font-weight: 800; font-size: 12.5px;
+  line-height: 1.3; color: #1f3a05;
+}
+.ticket .price {
+  text-align: left;
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 31px; line-height: 1.05;
+  color: #193203; margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ticket .price.is-unavail {
+  font-size: 21px; line-height: 1.15;
+  color: var(--sxm-ink);
+}
+.ticket .price-sub {
+  display: block; font-family: var(--font-body);
+  font-size: 11.5px; font-weight: 800; color: #1e4280; margin-top: 2px;
+}
+.ticket .add {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; min-height: 44px; text-align: center;
+  padding: 10px 14px; border-radius: 999px;
+  background: linear-gradient(#ffe56c, #ffbe12);
+  border: 2px solid #fff8c8;
+  box-shadow: 0 4px 0 #b57800;
+  color: #432400; font-weight: 900; font-size: 15.5px; line-height: 1.2;
+  transition: filter .12s ease, transform .1s ease;
+}
 .ticket .add:hover { filter: brightness(1.04); }
-.ticket .add:active { transform: translateY(3px); box-shadow: 0 1px 0 #b57800; }
-.right { position: relative; padding: 42px 58px 84px 10px; height: 100%; min-height: 0; overflow: hidden; }
-.tracklist { height: 100%; max-height: 100%; min-height: 0; overflow: hidden; border-radius: 28px; background: linear-gradient(#fffdf7, #fff7e3); border: 4px solid #3c166e; box-shadow: 0 8px 0 #240a45, 0 26px 36px #0d0220aa, inset 0 2px 0 #fff; padding: 24px 22px 18px; color: #2b154b; display: flex; flex-direction: column; position: relative; }
-.tracklist::before { content: ""; position: absolute; left: 22px; right: 22px; top: 76px; height: 4px; border-radius: 4px; background: repeating-linear-gradient(90deg, #ffd23f 0 16px, transparent 16px 24px); }
-.tl-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
-.tl-head h2 { font-family: var(--font-display); font-size: 37px; line-height: .95; margin: 0; letter-spacing: -.02em; color: #351063; }
-.tl-head span { font-weight: 900; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #7d5ba6; padding-bottom: 4px; white-space: nowrap; }
-.rows { display: flex; flex-direction: column; gap: 11px; flex: 1; min-height: 0; overflow-y: auto; padding: 4px 6px 6px 2px; }
+.ticket .add:active { transform: translateY(2px); box-shadow: 0 2px 0 #b57800; }
+.ticket .add.is-inquiry {
+  background: linear-gradient(var(--wa-btn-top), var(--wa-btn-bot));
+  border-color: #c8f7d6;
+  box-shadow: 0 4px 0 var(--wa-btn-shadow);
+  color: #fff;
+  font-size: 14.5px;
+}
+.ticket .add.is-inquiry:active { box-shadow: 0 2px 0 var(--wa-btn-shadow); }
+
+/* ---------- Tracklist ---------- */
+.right { position: relative; min-width: 0; }
+.tracklist {
+  height: clamp(540px, calc(100svh - 170px), 680px);
+  max-height: 680px;
+  border-radius: 28px;
+  background: linear-gradient(var(--cream-hi), var(--cream));
+  border: 4px solid var(--purple-rim);
+  box-shadow: var(--shadow-card), inset 0 2px 0 #fff;
+  padding: 22px 18px 14px;
+  color: var(--purple-ink);
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.tl-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; padding-bottom: 12px; margin-bottom: 10px;
+  border-bottom: 4px dashed var(--yellow);
+}
+.tl-head h2 {
+  font-family: var(--font-display); font-size: clamp(26px, 2.5vw, 35px);
+  font-weight: 800; line-height: 1; margin: 0;
+  letter-spacing: -.02em; color: var(--purple-title);
+}
+.tl-head span {
+  font-weight: 900; font-size: 11.5px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--purple-muted);
+  white-space: nowrap; flex: none;
+}
+.rows-wrap {
+  position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column;
+}
+.rows-wrap::after {
+  content: ""; position: absolute; left: 0; right: 10px; bottom: 0;
+  height: 26px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 247, 227, 0), rgba(255, 247, 227, .95));
+  opacity: 1; transition: opacity .16s ease;
+}
+.rows-wrap.at-bottom::after { opacity: 0; }
+.rows {
+  display: flex; flex-direction: column; gap: 10px;
+  flex: 1; min-height: 0;
+  overflow-y: auto; overflow-x: hidden;
+  padding: 6px 8px 24px 4px;
+  scrollbar-color: #b493da #f2e8d5;
+  scrollbar-width: thin;
+}
 .rows::-webkit-scrollbar { width: 8px; }
 .rows::-webkit-scrollbar-track { background: #f2e8d5; border-radius: 999px; }
-.rows::-webkit-scrollbar-thumb { background: #b999dc; border-radius: 999px; border: 2px solid #f2e8d5; }
-.row { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: #fff; border: 2px solid #e9dcc3; box-shadow: 0 4px 0 #d3c2a1; cursor: pointer; }
-.row:hover { border-color: #d8bf8c; }
-.row.on { background: linear-gradient(#ffe96f, #ffc426); border-color: #fff3b4; box-shadow: 0 5px 0 #b97c00, 0 10px 18px #6b430033; transform: scale(1.02) rotate(-.4deg); }
-.row .no, .row .meta, .row .price, .row .plus { position: relative; z-index: 2; }
-.row .no { width: 26px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 21px; color: #a58a6c; flex: none; }
-.row.on .no { color: #5f3c00; }
-.thumb-slot { display: none; }
-.tl-plate { position: relative; z-index: 1; display: block; pointer-events: none; width: 78px; height: 48px; object-fit: contain; flex: none; }
-.meta { flex: 1; min-width: 0; }
-.meta b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1.05; color: #2a1249; }
-.meta span { display: block; font-weight: 800; font-size: 12px; color: #826d57; white-space: nowrap; }
-.row.on .meta span { color: #5d3d00; }
-.price { text-align: right; font-family: var(--font-display); font-weight: 800; font-size: 22px; color: #2a1249; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.price sup { font-size: 12px; }
-.row .plus { width: 38px; height: 38px; border-radius: 50%; flex: none; padding: 0; background: linear-gradient(#fff6c0, #ffd23f); border: 2px solid #fff; box-shadow: 0 3px 0 #b98500; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 23px; line-height: 1; color: #4a2c00; }
+.rows::-webkit-scrollbar-thumb { background: #b493da; border-radius: 999px; border: 2px solid #f2e8d5; }
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 68px minmax(0, 1fr) auto 40px;
+  align-items: center; gap: 10px;
+  padding: 9px 10px;
+  border-radius: 16px;
+  background: #fff;
+  border: 2px solid var(--cream-edge);
+  box-shadow: 0 3px 0 var(--cream-shadow);
+  cursor: pointer;
+  transition: border-color .12s ease, transform .12s ease, box-shadow .12s ease;
+}
+.row:hover { border-color: #cbb07a; }
+.row .no {
+  text-align: center; font-family: var(--font-display);
+  font-weight: 800; font-size: 18px; color: #6f5640;
+  font-variant-numeric: tabular-nums;
+}
+.tl-plate-wrap {
+  width: 68px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 8px; flex: none;
+}
+.tl-plate-wrap.is-studio {
+  overflow: hidden;
+  border: 1.5px solid #d7cbb3;
+  background: #dde5f1;
+}
+.tl-plate-wrap.is-studio[data-bg="dark"] { background: #0d0d10; border-color: #3f3a48; }
+.tl-plate {
+  display: block; pointer-events: none;
+  width: 68px; height: 42px; object-fit: contain;
+}
+.tl-plate-wrap.is-studio .tl-plate { object-fit: cover; }
+.meta { min-width: 0; }
+.meta b {
+  display: block; font-family: var(--font-display);
+  font-weight: 700; font-size: 18.5px; line-height: 1.1;
+  color: #2a1249;
+}
+.meta span {
+  display: block; font-weight: 800; font-size: 11.5px;
+  line-height: 1.25; color: #614e3a; margin-top: 2px;
+}
+.row-price {
+  text-align: right; font-family: var(--font-display);
+  font-weight: 800; font-size: 19px; line-height: 1.05;
+  color: #2a1249; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.row-price.is-ask {
+  font-family: var(--font-body); font-size: 12px; font-weight: 900;
+  color: var(--sxm-ink);
+  background: #dcebff; border: 1.5px solid #8ab8f2;
+  padding: 4px 8px; border-radius: 999px;
+}
+.row .plus {
+  width: 40px; height: 40px; border-radius: 50%; flex: none; padding: 0;
+  background: linear-gradient(#fff6c0, var(--yellow));
+  border: 2px solid #fff;
+  box-shadow: 0 3px 0 #b98500;
+  display: grid; place-items: center;
+  color: var(--ink-brown);
+  transition: filter .12s ease, transform .1s ease;
+}
 .row .plus:hover { filter: brightness(1.04); }
 .row .plus:active { transform: translateY(2px); box-shadow: 0 1px 0 #b98500; }
-.row.on .plus { background: linear-gradient(#8f4fd6, #51208f); color: #fff; box-shadow: 0 3px 0 #2c0b54; border-color: #cba8f5; }
-.row[data-power="eps"] { background: #ffeaea; border-color: #e06666; box-shadow: 0 4px 0 #c13c3c; }
-.row[data-power="eps"]:hover { border-color: #c81e1e; }
-.row[data-power="eps"] .no, .row[data-power="eps"] .meta b, .row[data-power="eps"] .price { color: #991b1b; }
-.row[data-power="eps"] .meta span { color: #b42318; }
-.row.on[data-power="eps"] { background: linear-gradient(#ffc9c9, #ff9999); border-color: #b91c1c; box-shadow: 0 5px 0 #7f1d1d, 0 10px 18px #7f1d1d33; }
-.row.on[data-power="eps"] .no, .row.on[data-power="eps"] .meta b, .row.on[data-power="eps"] .price { color: #5f0c0c; }
-.row.on[data-power="eps"] .meta span { color: #7f1d1d; }
-.row[data-power="sxm"] { background: #e8f3ff; border-color: #5b9be6; box-shadow: 0 4px 0 #2b6cb0; }
+.row .plus.is-ask {
+  background: linear-gradient(var(--wa-btn-top), var(--wa-btn-bot));
+  border-color: #c8f7d6;
+  box-shadow: 0 3px 0 var(--wa-btn-shadow);
+  color: #fff;
+}
+.row[data-power="eps"] {
+  background: var(--eps-bg);
+  border-color: var(--eps-border);
+  box-shadow: 0 3px 0 var(--eps-shadow);
+}
+.row[data-power="eps"]:hover { border-color: #b92b2b; }
+.row[data-power="eps"] .no,
+.row[data-power="eps"] .meta b,
+.row[data-power="eps"] .row-price { color: var(--eps-ink); }
+.row[data-power="eps"] .meta span { color: var(--eps-sub); }
+.row[data-power="sxm"] {
+  background: var(--sxm-bg);
+  border-color: var(--sxm-border);
+  box-shadow: 0 3px 0 var(--sxm-shadow);
+}
 .row[data-power="sxm"]:hover { border-color: #1d4ed8; }
-.row[data-power="sxm"] .no, .row[data-power="sxm"] .meta b, .row[data-power="sxm"] .price { color: #1e3a8a; }
-.row[data-power="sxm"] .meta span { color: #1d4ed8; }
-.row.on[data-power="sxm"] { background: linear-gradient(#c7e2ff, #90c5ff); border-color: #1d4ed8; box-shadow: 0 5px 0 #1e3a8a, 0 10px 18px #1e3a8a33; }
-.row.on[data-power="sxm"] .no, .row.on[data-power="sxm"] .meta b, .row.on[data-power="sxm"] .price { color: #0f2557; }
-.row.on[data-power="sxm"] .meta span { color: #1e3a8a; }
-.fine { text-align: center; font-weight: 800; font-size: 11.5px; color: #896fa7; padding-top: 11px; }
-.eq { position: absolute; left: 0; right: 0; bottom: 0; height: calc(92px * var(--hz)); display: flex; align-items: flex-end; gap: calc(8px * var(--hz)); padding: 0 calc(34px * var(--hz)) calc(14px * var(--hz)); z-index: 1; opacity: .85; pointer-events: none; }
-.eq span { flex: 1; height: calc(var(--h) * var(--hz)); border-radius: 7px 7px 2px 2px; background: repeating-linear-gradient(#f6e6ff 0 8px, transparent 8px 13px); opacity: calc(.3 + var(--h) / 240); transform-origin: 50% 100%; }
-.eq.is-dancing span { animation: eq-bounce .62s cubic-bezier(.3,.9,.35,1) calc(var(--i, 0) * 22ms) 2 alternate; }
+.row[data-power="sxm"] .no,
+.row[data-power="sxm"] .meta b,
+.row[data-power="sxm"] .row-price { color: var(--sxm-ink); }
+.row[data-power="sxm"] .meta span { color: var(--sxm-sub); }
+.row.on,
+.row.on[data-power="eps"],
+.row.on[data-power="sxm"] {
+  background: linear-gradient(#ffea73, #ffc426);
+  border-color: #6b24b0;
+  box-shadow: 0 4px 0 #4d1980, 0 8px 16px rgba(59, 25, 110, .2);
+  transform: scale(1.012);
+}
+.row.on .no,
+.row.on[data-power="eps"] .no,
+.row.on[data-power="sxm"] .no { color: #3a1665; }
+.row.on .meta b,
+.row.on[data-power="eps"] .meta b,
+.row.on[data-power="sxm"] .meta b { color: #240c42; }
+.row.on .meta span,
+.row.on[data-power="eps"] .meta span,
+.row.on[data-power="sxm"] .meta span { color: #4e3100; }
+.row.on .row-price,
+.row.on[data-power="eps"] .row-price { color: #240c42; }
+.row.on .plus:not(.is-ask) {
+  background: linear-gradient(#7e40c7, #4a1a85);
+  color: #fff;
+  box-shadow: 0 3px 0 #26094a;
+  border-color: #e4ccff;
+}
+.rows-empty {
+  text-align: center; padding: 36px 18px; margin: auto 0;
+  background: #fff; border: 2px dashed var(--cream-edge);
+  border-radius: 18px; color: var(--purple-ink);
+}
+.rows-empty p { margin: 0 0 14px; font-weight: 800; font-size: 14.5px; color: #543e6e; }
+.fine {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px;
+  text-align: center; font-weight: 800; font-size: 11.5px;
+  color: var(--purple-muted); padding-top: 10px;
+}
+.fine a { color: #3f1c6b; font-weight: 900; text-decoration: none; border-bottom: 1.5px solid rgba(63, 28, 107, .35); }
+.fine a:hover { border-bottom-color: #3f1c6b; }
+.fine-legend { display: inline-flex; align-items: center; gap: 10px; }
+.dot-chip { display: inline-flex; align-items: center; gap: 4px; }
+.dot-chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.dot-chip.eps i { background: #c53030; }
+.dot-chip.sxm i { background: #1d4ed8; }
+
+.eq {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 60px; display: flex; align-items: flex-end; gap: 8px;
+  padding: 0 28px 8px; z-index: 1; opacity: .5; pointer-events: none;
+}
+.eq span {
+  flex: 1; height: var(--h);
+  border-radius: 6px 6px 2px 2px;
+  background: repeating-linear-gradient(#f6e6ff 0 6px, transparent 6px 10px);
+  opacity: calc(.28 + var(--h) / 140);
+  transform-origin: 50% 100%;
+}
+.eq.is-dancing span { animation: eq-bounce .58s cubic-bezier(.3, .9, .35, 1) calc(var(--i, 0) * 18ms) 2 alternate; }
 
 /* ---------- Storefront below the first viewport ---------- */
-.store { position: relative; overflow: hidden; background:
-  radial-gradient(ellipse 70% 40% at 85% 6%, #7a3dba 0%, transparent 62%),
-  radial-gradient(ellipse 60% 36% at 8% 42%, #62299f 0%, transparent 65%),
-  linear-gradient(#2d0f52 0%, #2a0d4d 48%, #1d0838 100%); }
-.store::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(#fff 1px, transparent 1.5px); background-size: 58px 58px; opacity: .09; }
+.store {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 40% at 85% 6%, #7a3dba 0%, transparent 62%),
+    radial-gradient(ellipse 60% 36% at 8% 42%, #62299f 0%, transparent 65%),
+    linear-gradient(#2d0f52 0%, #2a0d4d 48%, #1d0838 100%);
+}
+.store::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(#fff 1px, transparent 1.5px);
+  background-size: 56px 56px; opacity: .08;
+}
 .store > * { position: relative; }
-.wrap { width: min(1260px, 100% - 64px); margin-inline: auto; }
-.section { padding: 84px 0 20px; }
-.section + .section { padding-top: 70px; }
-.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 30px; flex-wrap: wrap; }
-.kicker { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #ffe05a; margin: 0 0 10px; }
-.kicker::before { content: ""; width: 26px; height: 10px; border-radius: 999px; background: repeating-linear-gradient(90deg, #a9e52c 0 6px, transparent 6px 10px); }
-.sec-head h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.02; letter-spacing: -.02em; margin: 0; color: #fff; text-shadow: 0 4px 0 #1a0736, 0 8px 0 #3c166e; }
+.wrap { width: min(1280px, 100% - 48px); margin-inline: auto; }
+.section { padding: 72px 0 24px; }
+.sec-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 24px; margin-bottom: 26px; flex-wrap: wrap;
+}
+.sec-head h2 {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(34px, 4.2vw, 52px); line-height: 1.02;
+  letter-spacing: -.02em; margin: 0; color: #fff;
+  text-shadow: 0 4px 0 #1a0736, 0 8px 0 var(--purple-rim);
+}
 .sec-head h2 mark { background: none; color: #ffe05a; }
-.sec-head p { margin: 14px 0 0; max-width: 54ch; font-size: 17px; line-height: 1.5; font-weight: 700; color: #e9d8fb; }
-.sec-note { flex: none; max-width: 330px; background: #ffffff14; border: 2px solid #ffffff2e; border-radius: 18px; padding: 14px 18px; font-size: 13.5px; line-height: 1.45; font-weight: 700; color: #f1e2ff; }
+.sec-head p {
+  margin: 12px 0 0; max-width: 56ch;
+  font-size: 16.5px; line-height: 1.5; font-weight: 700; color: #ecdbfb;
+}
+.sec-note {
+  flex: none; max-width: 340px;
+  background: rgba(255, 255, 255, .1);
+  border: 2px solid rgba(255, 255, 255, .24);
+  border-radius: 18px; padding: 12px 16px;
+  font-size: 13.5px; line-height: 1.45; font-weight: 700; color: #f4e6ff;
+}
 .sec-note b { color: #ffe05a; font-weight: 900; }
+.sec-note-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 6px; padding: 0; border: 0; background: none;
+  color: #ffe05a; font-weight: 900; font-size: 13px;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.sec-note-btn:hover { color: #fff; }
 
-/* Compare */
-.panel { background: linear-gradient(#fffdf7, #fff7e3); color: var(--purple-ink); border: 4px solid #3c166e; border-radius: 28px; box-shadow: var(--shadow-card); padding: 28px 28px 24px; }
-.panel-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
-.panel-top h3 { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1.05; margin: 0; color: #351063; }
-.panel-top p { margin: 6px 0 0; font-size: 14px; font-weight: 700; color: #745a42; }
-.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; font-weight: 800; color: #745a42; }
+/* Compare panel */
+.panel {
+  background: linear-gradient(var(--cream-hi), var(--cream));
+  color: var(--purple-ink);
+  border: 4px solid var(--purple-rim);
+  border-radius: 28px;
+  box-shadow: var(--shadow-card);
+  padding: 26px 26px 22px;
+}
+.panel-top {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px 20px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.panel-top h3 {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(24px, 2.6vw, 30px); line-height: 1.05;
+  margin: 0; color: var(--purple-title);
+}
+.panel-top p { margin: 5px 0 0; font-size: 14px; font-weight: 700; color: #5f4733; }
+.legend {
+  display: flex; gap: 12px 16px; flex-wrap: wrap;
+  font-size: 12px; font-weight: 800; color: #5a4230;
+}
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; background: #ffd23f; border: 2px solid #b97c00; }
-.legend i.alt { background: linear-gradient(90deg, #8fdc26, #4b9c0b); border-color: #4c920a; }
-.table-scroll { overflow-x: auto; border-radius: 16px; border: 2px solid #e9dcc3; background: #fff; }
-table.compare { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 14px; }
-table.compare caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-table.compare th, table.compare td { text-align: left; padding: 13px 16px; border-bottom: 2px solid #f0e6d2; vertical-align: middle; }
-table.compare thead th { background: #f5ead7; font-size: 11.5px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: #6f5592; white-space: nowrap; }
-table.compare tbody th { font-family: var(--font-display); font-size: 19px; font-weight: 800; color: #2a1249; white-space: nowrap; }
-table.compare tbody tr:last-child th, table.compare tbody tr:last-child td { border-bottom: 0; }
-table.compare tbody tr.hl { background: #fff4c6; }
-table.compare tbody tr.hl th { color: #4a2b00; }
-table.compare tbody tr[data-power="eps"] { background: #fff0f0; }
-table.compare tbody tr[data-power="eps"] th { color: #991b1b; box-shadow: inset 4px 0 0 #dc2626; }
-table.compare tbody tr[data-power="eps"] td.num, table.compare tbody tr[data-power="eps"] td.use, table.compare tbody tr[data-power="eps"] td.pric, table.compare tbody tr[data-power="eps"] .power-cell { color: #7f1d1d; }
-table.compare tbody tr.hl[data-power="eps"] { background: #ffd4d4; }
-table.compare tbody tr.hl[data-power="eps"] th { color: #6b0f0f; }
-table.compare tbody tr[data-power="sxm"] { background: #eef6ff; }
-table.compare tbody tr[data-power="sxm"] th { color: #1e3a8a; box-shadow: inset 4px 0 0 #2563eb; }
-table.compare tbody tr[data-power="sxm"] td.num, table.compare tbody tr[data-power="sxm"] td.use, table.compare tbody tr[data-power="sxm"] td.pric, table.compare tbody tr[data-power="sxm"] .power-cell { color: #1e3a8a; }
-table.compare tbody tr.hl[data-power="sxm"] { background: #cce4ff; }
-table.compare tbody tr.hl[data-power="sxm"] th { color: #0f2557; }
-table.compare td.num { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; color: #3b255c; }
-table.compare td.use { font-weight: 700; color: #4b3a66; min-width: 190px; }
-table.compare td.pric { font-family: var(--font-display); font-weight: 800; font-size: 18px; white-space: nowrap; color: #2a1249; font-variant-numeric: tabular-nums; }
+.legend i {
+  width: 12px; height: 12px; border-radius: 4px; display: inline-block;
+  background: var(--yellow); border: 2px solid var(--orange-shadow);
+}
+.legend i.alt { background: linear-gradient(90deg, #8fdc26, #4b9c0b); border-color: #3f7e07; }
+.scroll-hint {
+  display: none; margin: 0 0 8px;
+  font-size: 12px; font-weight: 900; color: var(--purple-muted);
+}
+.table-scroll {
+  overflow-x: auto; border-radius: 16px;
+  border: 2px solid var(--cream-edge); background: #fff;
+  scrollbar-color: #b493da #f2e8d5; scrollbar-width: thin;
+}
+table.compare {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  min-width: 760px; font-size: 14px;
+}
+table.compare caption {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+}
+table.compare th, table.compare td {
+  text-align: left; padding: 12px 14px;
+  border-bottom: 1.5px solid #efe4d0; vertical-align: middle;
+}
+table.compare thead th {
+  background: #f4e8d3;
+  font-size: 11px; font-weight: 900;
+  letter-spacing: .09em; text-transform: uppercase;
+  color: #5b407d; white-space: nowrap;
+  border-bottom: 2px solid #dfcfa9;
+}
+table.compare thead th:first-child,
+table.compare tbody th {
+  position: sticky; left: 0; z-index: 2;
+}
+table.compare thead th:first-child { z-index: 3; }
+table.compare tbody th {
+  background: #fff;
+  font-family: var(--font-display); font-size: 17px; font-weight: 800;
+  color: #2a1249; white-space: nowrap;
+  border-right: 1px solid #f0e6d2;
+}
+table.compare tbody tr td { background: #fff; }
+table.compare tbody tr:last-child th,
+table.compare tbody tr:last-child td { border-bottom: 0; }
+.row-pick {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  border: 0; background: none; padding: 2px 0; text-align: left;
+  color: inherit; font: inherit; cursor: pointer;
+}
+.row-pick:hover .pick-name { text-decoration: underline; text-underline-offset: 3px; }
+.req-badge {
+  display: inline-flex; align-items: center;
+  font-family: var(--font-body); font-size: 10px; font-weight: 900;
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 999px; line-height: 1.3;
+}
+.req-badge.eps { background: #f8d4d4; color: #7e1414; border: 1px solid #d98282; }
+.req-badge.sxm { background: #d4e6ff; color: #123175; border: 1px solid #75a8ea; }
+.req-badge.sel { background: #3b1768; color: #ffe05a; border: 1px solid #2b0f4d; }
+.pick-badges { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+table.compare tbody tr[data-power="eps"] th,
+table.compare tbody tr[data-power="eps"] td { background: #fff3f3; }
+table.compare tbody tr[data-power="eps"] th { color: var(--eps-ink); }
+table.compare tbody tr[data-power="sxm"] th,
+table.compare tbody tr[data-power="sxm"] td { background: #f0f6ff; }
+table.compare tbody tr[data-power="sxm"] th { color: var(--sxm-ink); }
+table.compare tbody tr.hl th,
+table.compare tbody tr.hl td,
+table.compare tbody tr.hl[data-power="eps"] th,
+table.compare tbody tr.hl[data-power="eps"] td,
+table.compare tbody tr.hl[data-power="sxm"] th,
+table.compare tbody tr.hl[data-power="sxm"] td {
+  background: #fff2b2;
+  color: #3a2100;
+  box-shadow: inset 0 2px 0 #d9a016, inset 0 -2px 0 #d9a016;
+}
+table.compare tbody tr.hl th { color: #2b1349; }
+table.compare tbody tr:hover th,
+table.compare tbody tr:hover td { filter: brightness(.98); }
+table.compare td.num {
+  font-weight: 800; font-variant-numeric: tabular-nums;
+  white-space: nowrap; color: #362057;
+}
+table.compare td.num small { font-weight: 700; color: #634d7a; }
+table.compare td.use { font-weight: 700; color: #473561; min-width: 185px; }
+table.compare td.pric {
+  font-family: var(--font-display); font-weight: 800; font-size: 17px;
+  white-space: nowrap; color: #2a1249; font-variant-numeric: tabular-nums;
+}
+table.compare td.pric.inr { color: #1f3d06; }
+table.compare td.pric .is-onreq {
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 800; color: var(--sxm-ink);
+}
+table.compare .cmp-empty td {
+  text-align: center; padding: 28px 16px; background: #fffdf7;
+  font-weight: 800; color: var(--purple-muted);
+}
 .power-cell { display: flex; align-items: center; gap: 9px; white-space: nowrap; font-weight: 800; }
-.power-bar { width: 58px; height: 10px; border-radius: 999px; background: #eadfca; overflow: hidden; flex: none; }
-.power-bar i { display: block; height: 100%; width: var(--w); border-radius: 999px; background: linear-gradient(90deg, #8fdc26, #4b9c0b); }
-.power-bar.hot i { background: linear-gradient(90deg, #ffd23f, #f08f00); }
-.price-val { display: block; line-height: 1.1; }
-.table-foot { margin: 0; font-size: 12.5px; font-weight: 700; color: #896fa7; }
+.power-bar {
+  width: 54px; height: 9px; border-radius: 999px;
+  background: #e9dec7; overflow: hidden; flex: none;
+}
+.power-bar i {
+  display: block; height: 100%; width: var(--w);
+  border-radius: 999px; background: linear-gradient(90deg, #8fdc26, #4b9c0b);
+}
+.power-bar.hot i { background: linear-gradient(90deg, #ffd23f, #e88600); }
+.table-foot {
+  margin: 12px 0 0; font-size: 12.5px; font-weight: 800; color: var(--purple-muted);
+}
 
-/* Footer */
-.site-footer { position: relative; margin-top: 78px; background: linear-gradient(#d6f55e 0%, #a9e52c 44%, #74c214 100%); color: #234006; border-top: 4px solid #3c166e; box-shadow: 0 -6px 0 #4c920a; }
-.footer-in { width: min(1260px, 100% - 64px); margin-inline: auto; display: grid; grid-template-columns: 1.2fr .8fr 1fr; gap: 32px; padding: 40px 0 30px; }
-.footer-brand { font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1; color: #fff; text-shadow: 0 2px 0 #2f6a07; transform: rotate(-1.5deg); display: inline-block; }
-.footer-in p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.5; font-weight: 800; max-width: 42ch; color: #2b4d07; }
-.footer-in h4 { margin: 0 0 10px; font-size: 11.5px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: #2f5a07; }
-.footer-links { display: grid; gap: 7px; }
-.footer-links a { font-weight: 900; font-size: 14.5px; text-decoration: none; color: #234006; width: fit-content; border-bottom: 2px solid #23400655; }
-.footer-links a:hover { border-bottom-color: #234006; }
-.footer-legal { grid-column: 1 / -1; border-top: 2px solid #2f6a0733; padding-top: 16px; display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 12.5px; font-weight: 800; color: #2b4d07; }
+/* Guides grid — outside .panel (no nested cards) */
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 26px;
+}
+.guide-card {
+  border-radius: 24px;
+  padding: 22px 24px;
+  border: 3px solid var(--purple-rim);
+  box-shadow: 0 6px 0 #1f083d, 0 16px 26px rgba(10, 2, 26, .42);
+  color: var(--purple-ink);
+}
+.guide-card.modes { background: linear-gradient(#fbf5ff, #f1e4ff); }
+.guide-card.power { background: linear-gradient(#fffaf0, #ffefbf); }
+.guide-card h3 {
+  display: flex; align-items: center; gap: 9px;
+  margin: 0 0 10px;
+  font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.1;
+  color: var(--purple-title);
+}
+.guide-card.power h3 { color: var(--ink-brown); }
+.guide-card p {
+  margin: 0 0 9px; font-size: 14px; line-height: 1.56;
+  font-weight: 700; color: #3c2957;
+}
+.guide-card p:last-child { margin-bottom: 0; }
+.guide-card.power p { color: #472d00; }
+.guide-card code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px; background: rgba(53, 16, 99, .1);
+  padding: 1px 6px; border-radius: 6px; color: #2b1050;
+}
+.guide-card b.tag-eps { color: var(--eps-ink); }
+.guide-card b.tag-sxm { color: var(--sxm-ink); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative; margin-top: 68px;
+  background: linear-gradient(var(--lime-hi) 0%, var(--lime) 48%, var(--lime-deep) 100%);
+  color: var(--lime-ink);
+  border-top: 4px solid var(--purple-rim);
+  box-shadow: 0 -6px 0 var(--lime-shadow);
+}
+.footer-in {
+  width: min(1280px, 100% - 48px);
+  margin-inline: auto;
+  display: grid; grid-template-columns: 1.25fr .8fr 1fr;
+  gap: 32px; padding: 38px 0 28px;
+}
+.footer-brand-lockup {
+  display: inline-flex; align-items: center; gap: 11px;
+  text-decoration: none; color: var(--lime-ink);
+}
+.footer-brand-lockup svg { width: 42px; height: 42px; flex: none; filter: drop-shadow(0 2px 0 rgba(30, 58, 4, .3)); }
+.footer-brand {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 28px; line-height: 1; color: var(--lime-ink);
+}
+.footer-in p {
+  margin: 12px 0 0; font-size: 14px; line-height: 1.5;
+  font-weight: 800; max-width: 42ch; color: var(--lime-sub);
+}
+.footer-in h3 {
+  margin: 0 0 11px; font-family: var(--font-body);
+  font-size: 12px; font-weight: 900; letter-spacing: .12em;
+  text-transform: uppercase; color: #1b3803;
+}
+.footer-links { display: grid; gap: 8px; }
+.footer-links a {
+  font-weight: 900; font-size: 14.5px; text-decoration: none;
+  color: #193203; width: fit-content;
+  border-bottom: 2px solid rgba(25, 50, 3, .38);
+  padding: 2px 0;
+}
+.footer-links a:hover { border-bottom-color: #193203; }
+.footer-contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.footer-legal {
+  grid-column: 1 / -1;
+  border-top: 2px solid rgba(30, 58, 4, .22);
+  padding-top: 16px;
+  display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap;
+  font-size: 12.5px; font-weight: 800; color: var(--lime-sub);
+}
 
 /* ---------- Basket drawer, backdrop, toast ---------- */
-.drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15, 3, 32, .68); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.drawer-backdrop {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(15, 3, 32, .68);
+  backdrop-filter: blur(3px);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease;
+}
 .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
-.drawer { position: fixed; top: 0; right: 0; z-index: 70; width: min(430px, 100vw); height: 100dvh; display: flex; flex-direction: column; background: linear-gradient(#fffdf7, #fff4dc); color: var(--purple-ink); border-left: 4px solid #3c166e; box-shadow: -16px 0 40px #0c021f99; transform: translateX(105%); transition: transform .26s cubic-bezier(.2,.85,.25,1); visibility: hidden; }
+.drawer {
+  position: fixed; top: 0; right: 0; z-index: 70;
+  width: min(440px, 100vw); height: 100dvh;
+  display: flex; flex-direction: column;
+  background: linear-gradient(var(--cream-hi), #fff4dc);
+  color: var(--purple-ink);
+  border-left: 4px solid var(--purple-rim);
+  box-shadow: -16px 0 40px rgba(12, 2, 31, .6);
+  transform: translateX(105%);
+  transition: transform .26s cubic-bezier(.2, .85, .25, 1);
+  visibility: hidden;
+}
 .drawer.is-open { transform: translateX(0); visibility: visible; }
-.drawer-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px; background: linear-gradient(#d6f55e 0%, #a9e52c 44%, #74c214 100%); border-bottom: 4px solid #3c166e; box-shadow: 0 4px 0 #4c920a; }
-.drawer-head h2 { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1; margin: 0; color: #fff; text-shadow: 0 2px 0 #2f6a07; flex: 1; }
-.drawer-head span { font-weight: 900; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #2f5a07; background: #ffffff75; border-radius: 999px; padding: 5px 10px; }
-.drawer-close { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; background: linear-gradient(#57b9ff, #1464c9); color: #fff; font-weight: 900; font-size: 20px; line-height: 1; padding: 0; box-shadow: 0 3px 0 #0b428a; display: grid; place-items: center; flex: none; }
-.drawer-close:hover { filter: brightness(1.06); }
-.drawer-body { flex: 1; overflow-y: auto; padding: 18px 20px; }
-.drawer-empty { text-align: center; padding: 40px 8px 24px; }
-.drawer-empty .disc { width: 86px; height: 86px; margin: 0 auto 16px; border-radius: 50%; background: radial-gradient(circle, #ffd23f 0 14%, #2a1249 15% 22%, #6d3ba2 23% 38%, #2a1249 39% 44%, #6d3ba2 45% 62%, #2a1249 63% 100%); box-shadow: 0 0 0 6px #e3cdfa, 0 10px 16px #0003; }
-.drawer-empty h3 { font-family: var(--font-display); font-weight: 800; font-size: 25px; margin: 0 0 6px; color: #2a1249; }
-.drawer-empty p { margin: 0 0 18px; font-size: 14.5px; font-weight: 700; color: #745a42; }
+.drawer-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 18px;
+  background: linear-gradient(var(--lime-hi) 0%, var(--lime) 48%, var(--lime-deep) 100%);
+  border-bottom: 4px solid var(--purple-rim);
+  box-shadow: 0 4px 0 var(--lime-shadow);
+}
+.drawer-head h2 {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 28px; line-height: 1; margin: 0;
+  color: var(--lime-ink); flex: 1;
+}
+.drawer-head span {
+  font-weight: 900; font-size: 11.5px; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--lime-ink);
+  background: rgba(255, 255, 255, .68);
+  border-radius: 999px; padding: 5px 11px; white-space: nowrap;
+}
+.drawer-close {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 2px solid #d4ebff;
+  background: linear-gradient(var(--blue-btn-top), var(--blue-btn-bot));
+  color: #fff; padding: 0;
+  box-shadow: 0 3px 0 var(--blue-btn-shadow);
+  display: grid; place-items: center; flex: none;
+}
+.drawer-close:hover { filter: brightness(1.08); }
+.drawer-body { flex: 1; overflow-y: auto; padding: 18px; }
+.drawer-empty { text-align: center; padding: 40px 12px 24px; }
+.drawer-empty .disc {
+  width: 84px; height: 84px; margin: 0 auto 18px; border-radius: 50%;
+  background: radial-gradient(circle, var(--yellow) 0 14%, #2a1249 15% 23%, #6d3ba2 24% 40%, #2a1249 41% 46%, #6d3ba2 47% 64%, #2a1249 65% 100%);
+  box-shadow: 0 0 0 6px #e3cdfa, 0 10px 16px rgba(0, 0, 0, .2);
+}
+.drawer-empty h3 {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 25px; margin: 0 0 6px; color: #2a1249;
+}
+.drawer-empty p {
+  margin: 0 0 20px; font-size: 14.5px; font-weight: 700; color: #5f4733;
+}
+.drawer-empty-contact {
+  margin-top: 24px; padding-top: 18px;
+  border-top: 2px dashed #decbb0;
+}
+.drawer-empty-contact p { margin: 0 0 10px; font-size: 12.5px; font-weight: 800; color: var(--purple-muted); }
 .cart-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.cart-item { display: grid; grid-template-columns: 74px 1fr auto; gap: 12px; align-items: center; background: #fff; border: 2px solid #e9dcc3; border-radius: 16px; padding: 10px; box-shadow: 0 3px 0 #d3c2a1; }
-.cart-thumb { width: 74px; height: 52px; border-radius: 10px; background: radial-gradient(circle at 50% 45%, #7b3dbb, #2a0f50); border: 2px solid #3c166e; display: grid; place-items: center; overflow: hidden; }
-.cart-thumb img { width: 100%; height: auto; aspect-ratio: 520/290; object-fit: contain; display: block; }
+.cart-item {
+  display: grid; grid-template-columns: 78px minmax(0, 1fr) auto;
+  gap: 12px; align-items: center;
+  background: #fff; border: 2px solid var(--cream-edge);
+  border-radius: 16px; padding: 10px;
+  box-shadow: 0 3px 0 var(--cream-shadow);
+}
+.cart-thumb {
+  width: 78px; height: 52px; border-radius: 10px;
+  background: radial-gradient(circle at 50% 45%, #7b3dbb, #2a0f50);
+  border: 2px solid var(--purple-rim);
+  display: grid; place-items: center; overflow: hidden;
+}
+.cart-thumb.is-studio { background: #dde5f1; }
+.cart-thumb.is-studio[data-bg="dark"] { background: #0d0d10; }
+.cart-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cart-thumb.is-studio img { object-fit: cover; }
 .cart-info { min-width: 0; }
-.cart-info b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 19px; line-height: 1.05; color: #2a1249; }
-.cart-info span { display: block; font-size: 11.5px; font-weight: 800; color: #826d57; margin-top: 2px; }
-.cart-info strong { display: block; font-family: var(--font-display); font-weight: 800; font-size: 17px; color: #2a1249; margin-top: 4px; }
-.qty { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
-.qty button { width: 26px; height: 26px; border-radius: 50%; padding: 0; border: 2px solid #fff; background: linear-gradient(#fff6c0, #ffd23f); box-shadow: 0 2px 0 #b98500; color: #4a2c00; font-weight: 900; font-size: 15px; line-height: 1; display: grid; place-items: center; }
+.cart-info b {
+  display: block; font-family: var(--font-display);
+  font-weight: 800; font-size: 18px; line-height: 1.08; color: #2a1249;
+}
+.cart-info span { display: block; font-size: 11.5px; font-weight: 800; color: #614e3a; margin-top: 2px; }
+.cart-info strong {
+  display: block; font-family: var(--font-display);
+  font-weight: 800; font-size: 17px; color: #2a1249; margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.cart-info small { font-family: var(--font-body); font-size: 11px; font-weight: 700; color: var(--purple-muted); margin-left: 5px; }
+.qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
+.qty button {
+  width: 34px; height: 34px; border-radius: 50%; padding: 0;
+  border: 2px solid #fff;
+  background: linear-gradient(#fff6c0, var(--yellow));
+  box-shadow: 0 2px 0 #b98500;
+  color: var(--ink-brown); font-weight: 900; font-size: 16px;
+  line-height: 1; display: grid; place-items: center;
+}
 .qty button:active { transform: translateY(1px); box-shadow: none; }
-.qty output { min-width: 20px; text-align: center; font-weight: 900; font-size: 14px; color: #2a1249; }
-.cart-remove { border: 0; background: none; padding: 6px; color: #8b5c9b; font-weight: 900; font-size: 12px; text-decoration: underline; align-self: start; }
-.cart-remove:hover { color: #4d1b6e; }
-.drawer-foot { border-top: 2px dashed #d9c7a8; padding: 16px 20px 20px; background: #fffdf7; }
-.subtotal { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-.subtotal span { font-weight: 900; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #7d5ba6; }
-.subtotal strong { font-family: var(--font-display); font-weight: 800; font-size: 30px; color: #2a1249; font-variant-numeric: tabular-nums; }
-.drawer-foot .fine-note { margin: 0 0 12px; font-size: 12px; font-weight: 800; color: #896fa7; line-height: 1.4; }
-.drawer-foot .btn { width: 100%; padding: 13px 18px; font-size: 16px; }
-.razorpay-note { margin: 10px 0 0; text-align: center; font-size: 11.5px; font-weight: 800; color: #896fa7; }
-.contact-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-.btn-call, .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 12px; border-radius: 999px; font-weight: 900; font-size: 13.5px; text-decoration: none; line-height: 1.1; white-space: nowrap; transition: transform .1s ease, filter .12s ease; }
-.btn-call { background: linear-gradient(#57b9ff, #1464c9); color: #fff; border: 2px solid #cde9ff; box-shadow: 0 3px 0 #0b428a; }
-.btn-wa { background: linear-gradient(#52e078, #1fa348); color: #fff; border: 2px solid #d4ffde; box-shadow: 0 3px 0 #126b2d; }
-.btn-call:hover, .btn-wa:hover { filter: brightness(1.06); }
-.btn-call:active, .btn-wa:active { transform: translateY(2px); }
-.footer-contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-.toast { position: fixed; left: 50%; bottom: 24px; z-index: 90; transform: translate(-50%, 22px); opacity: 0; pointer-events: none; background: #2b154b; color: #fff; border: 2px solid #cba8f5; border-radius: 999px; padding: 12px 20px; font-weight: 900; font-size: 14px; box-shadow: 0 6px 0 #120324, 0 16px 24px #0006; max-width: calc(100vw - 32px); text-align: center; transition: opacity .18s ease, transform .18s ease; }
+.qty output {
+  min-width: 22px; text-align: center;
+  font-weight: 900; font-size: 14.5px; color: #2a1249;
+  font-variant-numeric: tabular-nums;
+}
+.cart-remove {
+  border: 0; background: none; padding: 8px 6px; min-height: 36px;
+  color: #6b2b85; font-weight: 900; font-size: 12px;
+  text-decoration: underline; text-underline-offset: 2px; align-self: start;
+}
+.cart-remove:hover { color: #3a104e; }
+.drawer-foot {
+  border-top: 2px dashed #d9c7a8;
+  padding: 16px 18px 18px; background: var(--cream-hi);
+}
+.drawer-foot[hidden] { display: none; }
+.subtotal {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin-bottom: 6px;
+}
+.subtotal span {
+  font-weight: 900; font-size: 12.5px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--purple-muted);
+}
+.subtotal strong {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 30px; color: #2a1249; font-variant-numeric: tabular-nums;
+}
+.drawer-foot .fine-note {
+  margin: 0 0 12px; font-size: 12.5px; font-weight: 700;
+  color: #5f4733; line-height: 1.42;
+}
+.drawer-foot .btn { width: 100%; min-height: 48px; padding: 12px 18px; font-size: 16px; }
+.drawer-sec-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-top: 12px; flex-wrap: wrap;
+}
+.drawer-call-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 900; font-size: 13px; color: #0e4fa3;
+  text-decoration: none; border-bottom: 2px solid rgba(14, 79, 163, .3);
+  padding: 4px 0;
+}
+.drawer-call-link:hover { border-bottom-color: #0e4fa3; }
+.drawer-clear {
+  border: 0; background: none; padding: 4px 0;
+  color: #7c2020; font-weight: 800; font-size: 12.5px;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.drawer-clear:hover { color: #520d0d; }
+.toast {
+  position: fixed; left: 50%; bottom: 22px; z-index: 90;
+  transform: translate(-50%, 24px); opacity: 0; pointer-events: none;
+  background: var(--purple-ink); color: #fff;
+  border: 2px solid #d4b5ff; border-radius: 999px;
+  padding: 11px 20px; font-weight: 900; font-size: 14px;
+  box-shadow: 0 6px 0 #120324, 0 16px 24px rgba(0, 0, 0, .4);
+  max-width: calc(100vw - 28px); text-align: center;
+  transition: opacity .18s ease, transform .18s ease;
+}
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- Motion ---------- */
-@keyframes eq-bounce { 0% { transform: scaleY(1); } 100% { transform: scaleY(.28); } }
-@keyframes platter-spin { from { transform: rotate(0deg); } to { transform: rotate(72deg); } }
-@keyframes ticket-bump { 0% { transform: rotate(2.5deg) scale(1); } 35% { transform: rotate(2.5deg) scale(1.055); } 100% { transform: rotate(2.5deg) scale(1); } }
-.ticket.is-bumped { animation: ticket-bump .5s cubic-bezier(.3,.9,.35,1); }
+@keyframes eq-bounce { 0% { transform: scaleY(1); } 100% { transform: scaleY(.3); } }
+@keyframes platter-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes ticket-bump { 0% { transform: rotate(2deg) scale(1); } 40% { transform: rotate(2deg) scale(1.045); } 100% { transform: rotate(2deg) scale(1); } }
+.ticket.is-bumped { animation: ticket-bump .45s cubic-bezier(.3, .9, .35, 1); }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
-  .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .notes-grid { grid-template-columns: 1fr; max-width: 720px; margin-inline: auto; }
-  .note-card:nth-child(2), .note-card:nth-child(3) { transform: none; }
-  .footer-in { grid-template-columns: 1fr 1fr; }
-  .footer-legal { margin-top: 4px; }
-}
-@media (max-width: 900px) {
-  .hero-viewport { overflow: hidden; background: radial-gradient(ellipse 85% 55% at 35% 22%, #a465dd 0%, #7a3dba 34%, #53248a 64%, #2f1059 100%), #2f1059; }
-  .hero-viewport::before { display: none; }
-  .rays { background: repeating-conic-gradient(from 170deg at 35% 22%, rgba(255,255,255,.10) 0 6deg, transparent 6deg 19deg); }
-  .stage-frame { width: 100%; height: auto; min-height: 0; overflow: visible; background: transparent; }
-  .stage-frame header.topbar { height: auto; flex-wrap: wrap; padding: 12px 14px 14px; gap: 10px; row-gap: 10px; }
-  .gel { width: 42px; height: 42px; font-size: 18px; }
-  .brand { font-size: 24px; white-space: normal; }
-  .brand span { font-size: 8.5px; letter-spacing: .1em; }
-  .basket { margin-left: auto; height: 40px; padding: 0 14px; font-size: 14px; }
-  .search { order: 10; margin-left: 0; width: 100%; height: 42px; }
-  .stage-frame main.hero-main { display: block; height: auto; }
-  .left { padding: 26px 18px 0; }
-  h1.headline { font-size: clamp(40px, 11.5vw, 60px); line-height: 1.06; margin: 0 0 12px; max-width: 12ch; }
-  .left > p.subcopy { font-size: 16px; line-height: 1.45; max-width: 40ch; }
-  .platter-wrap { position: relative; left: auto; bottom: auto; display: flex; flex-direction: column; align-items: center; margin: 12px auto 0; width: 100%; padding-bottom: 8px; }
-  .record { --rec: min(286px, 74vw); width: var(--rec); height: var(--rec); }
-  .platter-disc { left: calc(var(--rec) * -.168); top: calc(var(--rec) * -.087); width: calc(var(--rec) * 1.336); height: calc(var(--rec) * 1.198); }
-  .gpu-feature { left: calc(var(--rec) * -.147); top: calc(var(--rec) * .182); width: calc(var(--rec) * 1.294); height: auto; aspect-ratio: 520 / 290; }
-  .ticket { margin: -4px auto 0; width: min(292px, 86vw); padding: 14px 18px 17px; transform: rotate(1.6deg); }
-  .ticket strong { font-size: 27px; }
-  .ticket .add { padding: 11px 12px; }
-  .right { padding: 26px 14px 8px; }
-  .tracklist { height: auto; border-radius: 24px; padding: 18px 14px 14px; }
-  .tracklist::before { top: 62px; left: 14px; right: 14px; }
-  .tl-head { margin-bottom: 16px; align-items: flex-end; gap: 8px; }
-  .tl-head h2 { font-size: 25px; white-space: nowrap; }
-  .tl-head span { font-size: 9.5px; letter-spacing: .06em; padding-bottom: 2px; white-space: nowrap; }
-  .rows { gap: 10px; max-height: 460px; overflow-y: auto; }
-  .row { gap: 7px; padding: 8px 7px; border-radius: 14px; }
-  .row.on { transform: scale(1.012) rotate(-.25deg); }
-  .row .no { width: 20px; font-size: 18px; }
-  .thumb-slot { width: 48px; height: 40px; }
-  .meta b { font-size: 18px; }
-  .meta span { font-size: 10px; white-space: nowrap; line-height: 1.25; margin-top: 2px; }
-  .price { font-size: 18px; }
-  .price sup { font-size: 10px; }
-  .row .plus { width: 32px; height: 32px; font-size: 20px; }
-  .fine { font-size: 11px; padding-top: 12px; }
-  .eq { position: relative; z-index: 2; height: 58px; padding: 0 14px 8px; margin-top: 2px; gap: 5px; }
-  .eq span { height: var(--h); border-radius: 5px 5px 2px 2px; }
-}
-@media (max-width: 680px) {
-  .wrap { width: calc(100% - 32px); }
-  .section { padding: 54px 0 12px; }
-  .section + .section { padding-top: 46px; }
-  .sec-head { margin-bottom: 20px; gap: 14px; }
-  .sec-head h2 { text-shadow: 0 3px 0 #1a0736, 0 6px 0 #3c166e; }
-  .sec-head p { font-size: 15.5px; }
-  .sec-note { max-width: none; width: 100%; font-size: 13px; }
-  .grid-cards { grid-template-columns: 1fr; gap: 20px; }
-  .card-media { height: 148px; }
-  .catalog-bar { align-items: flex-start; }
-  .chips { gap: 7px; }
-  .chip { font-size: 12.5px; padding: 8px 12px; }
-  .panel { padding: 18px 14px 16px; border-radius: 22px; }
-  .panel-top h3 { font-size: 25px; }
-  .note-card { padding: 20px 18px 18px; }
-  .note-card h3 { font-size: 24px; }
-  .footer-in { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 22px; padding: 32px 0 24px; }
-  .footer-in p { max-width: none; }
-  .footer-legal { flex-direction: column; gap: 6px; }
-  .card-foot { gap: 8px; }
-  .card .btn { padding: 11px 14px; }
-}
-@media (max-width: 370px) {
-  .tl-head h2 { font-size: 25px; }
-  .tl-head span { display: none; }
-  .row { gap: 6px; padding: 7px 6px; }
-  .row .no { display: none; }
-  .thumb-slot { width: 42px; height: 34px; }
-  .meta b { font-size: 17px; }
-  .meta span { font-size: 9.5px; white-space: nowrap; }
-  .price { font-size: 15px; }
-  .row .plus { width: 26px; height: 26px; font-size: 17px; }
+@media (min-width: 961px) and (max-height: 780px) {
+  .topbar-in { min-height: 66px; padding: 8px 0; }
+  .hero-main {
+    min-height: calc(100svh - 70px);
+    padding: 18px 0 58px;
+    gap: 28px;
   }
+  .left { gap: 18px; }
+  h1.headline { font-size: clamp(40px, 4.2vw, 56px); margin-bottom: 8px; }
+  .subcopy { font-size: 16px; }
+  .record { width: clamp(238px, 23vw, 290px); }
+  .tracklist { height: min(565px, calc(100svh - 140px)); padding: 18px 16px 12px; }
+}
+@media (max-width: 1180px) {
+  .hero-main {
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+    gap: 24px;
+  }
+  .platter-wrap { flex-direction: column; align-items: flex-start; }
+  .record { width: clamp(240px, 31vw, 310px); }
+  .ticket { margin: -18px 0 0 18px; width: min(296px, 92%); }
+  .tracklist { height: clamp(540px, calc(100svh - 150px), 660px); }
+}
+@media (max-width: 960px) {
+  .hero-viewport {
+    background:
+      radial-gradient(ellipse 88% 55% at 50% 24%, #a465dd 0%, #7a3dba 34%, #53248a 64%, #2f1059 100%),
+      var(--purple-deep);
+  }
+  .rays { background: repeating-conic-gradient(from 170deg at 50% 24%, rgba(255, 255, 255, .10) 0 6deg, transparent 6deg 19deg); }
+  .topbar-in {
+    width: calc(100% - 28px);
+    flex-wrap: wrap; gap: 10px 12px; padding: 10px 0 12px; min-height: 0;
+  }
+  .brand-mark { width: 40px; height: 40px; }
+  .brand-name { font-size: 21px; }
+  .brand-sub { font-size: 9px; letter-spacing: .09em; }
+  .basket { margin-left: auto; min-height: 40px; padding: 0 14px 0 10px; font-size: 14px; }
+  .search { order: 10; margin-left: 0; width: 100%; height: 44px; }
+  .hero-main {
+    width: calc(100% - 28px);
+    display: flex; flex-direction: column; align-items: stretch;
+    gap: 28px; min-height: 0;
+    padding: 24px 0 62px;
+  }
+  .hero-copy { max-width: none; text-align: center; margin-inline: auto; }
+  h1.headline { font-size: clamp(38px, 10.5vw, 56px); margin-bottom: 10px; }
+  .subcopy { margin-inline: auto; font-size: 15.5px; }
+  .platter-wrap {
+    flex-direction: column; align-items: center;
+    padding: 4px 0 0; margin: 0 auto; width: 100%;
+  }
+  .record { width: min(286px, 74vw); }
+  .gpu-feature-wrap { width: 108%; margin-left: 0; }
+  .ticket {
+    margin: -14px auto 0;
+    width: min(320px, 92vw);
+    transform: rotate(1deg);
+  }
+  .tracklist {
+    height: auto; max-height: none;
+    border-radius: 24px; padding: 18px 12px 14px;
+  }
+  .tl-head { margin-bottom: 8px; padding-bottom: 10px; }
+  .tl-head h2 { font-size: 24px; }
+  .rows { max-height: 500px; padding: 6px 6px 26px 2px; gap: 9px; }
+  .row {
+    grid-template-columns: 20px 54px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "no img meta plus"
+      "no img price plus";
+    gap: 3px 9px;
+    padding: 9px 9px;
+  }
+  .row .no { grid-area: no; font-size: 15px; }
+  .tl-plate-wrap { grid-area: img; width: 54px; height: 36px; }
+  .tl-plate { width: 54px; height: 36px; }
+  .meta { grid-area: meta; }
+  .meta b { font-size: 16.5px; line-height: 1.12; }
+  .meta span { font-size: 11px; margin-top: 1px; }
+  .row-price {
+    grid-area: price; text-align: left;
+    font-size: 16.5px; margin-top: 2px;
+    justify-self: start;
+  }
+  .row-price.is-ask { font-size: 11px; padding: 2px 8px; }
+  .row .plus { grid-area: plus; width: 42px; height: 42px; }
+  .guides-grid { grid-template-columns: 1fr; }
+  .footer-in { grid-template-columns: 1fr 1fr; gap: 26px; }
+  .eq { height: 44px; padding: 0 12px 6px; gap: 5px; }
+}
+@media (max-width: 860px) {
+  .scroll-hint { display: block; }
+}
+@media (max-width: 640px) {
+  .wrap, .footer-in { width: calc(100% - 28px); }
+  .section { padding: 48px 0 16px; }
+  .sec-head { margin-bottom: 18px; gap: 12px; }
+  .sec-head p { font-size: 15px; }
+  .sec-note { max-width: none; width: 100%; font-size: 13px; }
+  .panel { padding: 18px 14px 16px; border-radius: 22px; }
+  .guide-card { padding: 18px 18px; border-radius: 20px; }
+  .guide-card h3 { font-size: 20px; }
+  .footer-in { grid-template-columns: 1fr; gap: 22px; padding: 30px 0 24px; }
+  .footer-legal { flex-direction: column; gap: 6px; }
+  .site-footer { margin-top: 48px; }
+}
+@media (max-width: 420px) {
+  .topbar-in { gap: 8px 8px; }
+  .brand-btn { gap: 8px; padding-right: 0; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-name { font-size: 17.5px; }
+  .brand-sub { font-size: 8px; letter-spacing: .07em; }
+  .basket { padding: 0 10px 0 8px; gap: 6px; font-size: 13px; min-height: 38px; }
+  .basket i { min-width: 20px; height: 20px; font-size: 11px; padding: 0 5px; }
+  .row {
+    grid-template-columns: 48px minmax(0, 1fr) 40px;
+    grid-template-areas:
+      "img meta plus"
+      "img price plus";
+    gap: 2px 8px;
+  }
+  .row .no { display: none; }
+  .tl-plate-wrap, .tl-plate { width: 48px; height: 32px; }
+  .meta b { font-size: 15.5px; }
+  .row .plus { width: 40px; height: 40px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .eq.is-dancing span { animation: none; }
-  .platter-disc.is-spinning { animation: none; }
+  .eq.is-dancing span,
+  .platter-disc.is-spinning,
   .ticket.is-bumped { animation: none; }
-  .card:hover { transform: none; }
+  .drawer, .drawer-backdrop, .toast, .row, .btn, .basket, .brand-btn, .ticket .add {
+    transition-duration: .05s !important;
+  }
 }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#compare">Skip to spec comparison</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="brand-btn" id="homeBtn" type="button" aria-label="store@prakashian home: clear search and return to top" title="Return to top &amp; clear search">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="#2d0f52" stroke="#1b0734" stroke-width="2"/>
+        <rect x="5" y="5" width="38" height="38" rx="9" fill="none" stroke="#a66fe8" stroke-width="1.4" stroke-opacity=".5"/>
+        <circle cx="24" cy="21" r="12.2" fill="#ffd23f"/>
+        <circle cx="24" cy="21" r="9.1" fill="#2d0f52"/>
+        <circle cx="24" cy="21" r="6.6" fill="none" stroke="#a9e52c" stroke-width="2" stroke-linecap="round" stroke-dasharray="14.2 6.53" transform="rotate(-35 24 21)"/>
+        <path d="M22.4 17.5a.6.6 0 0 1 .9-.52l5.7 3.5a.6.6 0 0 1 0 1.04l-5.7 3.5a.6.6 0 0 1-.9-.52z" fill="#a9e52c"/>
+        <rect x="12.5" y="36.5" width="3.5" height="4.2" rx="1.1" fill="#a9e52c"/>
+        <rect x="19" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
+        <rect x="25" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
+        <rect x="31" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">store@prakashian</span>
+        <span class="brand-sub">GPU field guide &amp; shop</span>
+      </span>
+    </button>
+
+    <form class="search" id="searchForm" role="search">
+      <label class="sr-only" for="searchInput">Search Tesla and NVIDIA data-center cards</label>
+      <input id="searchInput" type="search" placeholder="Search Tesla, V100, 24 GB, SXM2…" autocomplete="off" spellcheck="false">
+      <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" hidden>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+      <button class="search-go" type="submit" aria-label="Search and jump to comparison table">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </button>
+    </form>
+
+    <button class="basket" id="basketBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-label="Open basket, 0 items">
+      <i id="basketCount">0</i>
+      <span>Basket</span>
+    </button>
+  </div>
+</header>
+
 <div class="hero-viewport" id="top">
   <div class="rays" aria-hidden="true"></div>
   <div class="dots" aria-hidden="true"></div>
-  <div class="stage-frame" id="stageFrame">
-    <header class="topbar">
-      <button class="gel" id="homeBtn" type="button" aria-label="Home: clear search and return to top" title="Home">⌂</button>
-      <div class="brand">store@prakashian<span>GPU field guide &amp; shop</span></div>
-      <form class="search" id="searchForm" role="search">
-        <label class="sr-only" for="searchInput">Search Tesla cards</label>
-        <input id="searchInput" type="search" placeholder="Search Tesla cards…" autocomplete="off" spellcheck="false">
-        <button type="submit" aria-label="Search">→</button>
-      </form>
-      <button class="basket" id="basketBtn" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-label="Open basket, 0 items"><i id="basketCount">0</i> Basket</button>
-    </header>
-    <main class="hero-main">
-      <section class="left" aria-labelledby="heroTitle">
+  <main class="hero-main">
+    <section class="left" aria-labelledby="heroTitle">
+      <div class="hero-copy">
         <h1 class="headline" id="heroTitle">Pick a track. <em>Power up.</em></h1>
-        <p class="subcopy">Used data-center GPUs for homelabs, AI and transcoding. Tap a card, check the ticket, add it to your basket.</p>
-        <div class="platter-wrap">
-          <div class="record">
-            <img class="platter-disc" id="platterDisc" src="assets/plates/platter-disc.png" alt="" width="484" height="434" decoding="async">
-            <img class="gpu-feature" id="gpuFeature" src="assets/plates/real-p40.png" alt="NVIDIA Tesla P40 24GB data-center GPU" width="520" height="290" decoding="async">
-          </div>
-          <div class="ticket" id="ticket" aria-live="polite">
-            <small>Now on the platter</small>
-            <strong id="ticketName">Tesla P40</strong>
-            <p id="ticketSpec">24 GB GDDR5 · 3840 CUDA cores</p>
-            <div class="price" id="ticketPrice">₹57,640</div>
-            <button class="add" id="ticketAdd" type="button" data-add="p40">Add to cart</button>
+        <p class="subcopy">Used data-center GPUs for homelabs, AI, and transcoding across India. Tap a card, check the ticket, add it to your basket.</p>
+      </div>
+      <div class="platter-wrap">
+        <div class="record">
+          <div class="platter-disc" id="platterDisc" aria-hidden="true"><span class="platter-notch"></span></div>
+          <div class="gpu-feature-wrap" id="gpuFeatureWrap">
+            <img class="gpu-feature" id="gpuFeature" src="assets/plates/real-p40.png" alt="NVIDIA Tesla P40 24GB data-center GPU" width="520" height="290">
           </div>
         </div>
-      </section>
-      <aside class="right" aria-label="The GPU tracklist">
-        <div class="tracklist">
-          <div class="tl-head"><h2>The GPU tracklist</h2><span>20 items · INR</span></div>
+        <div class="ticket" id="ticket" aria-live="polite">
+          <small>Now on the platter</small>
+          <strong id="ticketName">Tesla P40</strong>
+          <p id="ticketSpec">24 GB GDDR5 · 3840 CUDA cores</p>
+          <div class="price" id="ticketPrice">₹57,640</div>
+          <button class="add" id="ticketAdd" type="button" data-add="p40">Add to basket</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right" aria-label="The GPU tracklist">
+      <div class="tracklist">
+        <div class="tl-head">
+          <h2>The GPU tracklist</h2>
+          <span id="tlCount">20 items · INR</span>
+        </div>
+        <div class="rows-wrap" id="rowsWrap">
           <div class="rows" id="rows">
             <div class="row" data-id="k40" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla K40, 12 GB GDDR5, 245 W, ₹34,984">
-              <span class="no">1</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-k40.png" width="120" height="72" alt="">
+              <span class="no">1</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-k40.png" width="68" height="42" alt=""></span>
               <div class="meta"><b>Tesla K40</b><span>12 GB GDDR5 · 245 W</span></div>
-              <div class="price">₹34,984</div>
-              <button class="plus" type="button" data-add="k40" aria-label="Add Tesla K40 to basket">+</button>
+              <div class="row-price">₹34,984</div>
+              <button class="plus" type="button" data-add="k40" aria-label="Add Tesla K40 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
-            <div class="row" data-id="m60" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla M60, 16 GB GDDR5, 300 W, ₹13,460.80">
-              <span class="no">2</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-m60.png" width="120" height="72" alt="">
-              <div class="meta"><b>Tesla M60</b><span>16 GB GDDR5 · 300 W</span></div>
-              <div class="price">₹13,460.80</div>
-              <button class="plus" type="button" data-add="m60" aria-label="Add Tesla M60 to basket">+</button>
+            <div class="row" data-id="m60" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla M60, 16 GB GDDR5, 300 W, EPS&#8209;12V cable, ₹13,460.80">
+              <span class="no">2</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-m60.png" width="68" height="42" alt=""></span>
+              <div class="meta"><b>Tesla M60</b><span>16 GB GDDR5 · 300 W · EPS&#8209;12V</span></div>
+              <div class="row-price">₹13,460.80</div>
+              <button class="plus" type="button" data-add="m60" aria-label="Add Tesla M60 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
-            <div class="row" data-id="k80" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla K80, 24 GB GDDR5, 300 W, ₹23,656">
-              <span class="no">3</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-k80.png" width="120" height="72" alt="">
-              <div class="meta"><b>Tesla K80</b><span>24 GB GDDR5 · 300 W</span></div>
-              <div class="price">₹23,656</div>
-              <button class="plus" type="button" data-add="k80" aria-label="Add Tesla K80 to basket">+</button>
+            <div class="row" data-id="k80" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla K80, 24 GB GDDR5, 300 W, EPS&#8209;12V cable, ₹23,656">
+              <span class="no">3</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-k80.png" width="68" height="42" alt=""></span>
+              <div class="meta"><b>Tesla K80</b><span>24 GB GDDR5 · 300 W · EPS&#8209;12V</span></div>
+              <div class="row-price">₹23,656</div>
+              <button class="plus" type="button" data-add="k80" aria-label="Add Tesla K80 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="p4" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P4, 8 GB GDDR5, 75 W, ₹14,593.60">
-              <span class="no">4</span><span class="thumb-slot low" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-p4.png" width="120" height="72" alt="">
+              <span class="no">4</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p4.png" width="68" height="42" alt=""></span>
               <div class="meta"><b>Tesla P4</b><span>8 GB GDDR5 · 75 W</span></div>
-              <div class="price">₹14,593.60</div>
-              <button class="plus" type="button" data-add="p4" aria-label="Add Tesla P4 to basket">+</button>
+              <div class="row-price">₹14,593.60</div>
+              <button class="plus" type="button" data-add="p4" aria-label="Add Tesla P4 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
-            <div class="row" data-id="p100_sxm" data-power="sxm" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P100 SXM2 16GB, 16 GB HBM2, 300 W, Price unavailable">
-              <span class="no">5</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-p100.png" width="120" height="72" alt="">
+            <div class="row" data-id="p100_sxm" data-power="sxm" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P100 SXM2 16GB, SXM2, 16 GB HBM2, 300 W, price on request">
+              <span class="no">5</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p100.png" width="68" height="42" alt="" loading="lazy"></span>
               <div class="meta"><b>Tesla P100 SXM2 16GB</b><span>SXM2 · 16 GB HBM2 · 300 W</span></div>
-              <div class="price">Price unavailable</div>
-              <button class="plus" type="button" data-add="p100_sxm" aria-label="Add Tesla P100 SXM2 16GB to basket">+</button>
+              <div class="row-price is-ask">Ask price</div>
+              <button class="plus is-ask" type="button" data-ask="p100_sxm" aria-label="Ask price for Tesla P100 SXM2 16GB on WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
             </div>
-            <div class="row" data-id="p6" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P6, 16 GB GDDR5, 90 W, ₹46,312">
-              <span class="no">6</span><span class="thumb-slot low" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-p6.png" width="120" height="72" alt="">
-              <div class="meta"><b>Tesla P6</b><span>16 GB GDDR5 · 90 W</span></div>
-              <div class="price">₹46,312</div>
-              <button class="plus" type="button" data-add="p6" aria-label="Add Tesla P6 to basket">+</button>
+            <div class="row" data-id="p6" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P6, 16 GB GDDR5, 90 W, MXM 3.1, ₹46,312">
+              <span class="no">6</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p6.png" width="68" height="42" alt="" loading="lazy"></span>
+              <div class="meta"><b>Tesla P6</b><span>16 GB GDDR5 · 90 W · MXM 3.1</span></div>
+              <div class="row-price">₹46,312</div>
+              <button class="plus" type="button" data-add="p6" aria-label="Add Tesla P6 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
-            <div class="row" data-id="v100_sxm16" data-power="sxm" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla V100 SXM2 16GB, 16 GB HBM2, 300 W, Price unavailable">
-              <span class="no">7</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-v100.png" width="120" height="72" alt="">
+            <div class="row" data-id="v100_sxm16" data-power="sxm" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla V100 SXM2 16GB, SXM2, 16 GB HBM2, 300 W, price on request">
+              <span class="no">7</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-v100.png" width="68" height="42" alt="" loading="lazy"></span>
               <div class="meta"><b>Tesla V100 SXM2 16GB</b><span>SXM2 · 16 GB HBM2 · 300 W</span></div>
-              <div class="price">Price unavailable</div>
-              <button class="plus" type="button" data-add="v100_sxm16" aria-label="Add Tesla V100 SXM2 16GB to basket">+</button>
+              <div class="row-price is-ask">Ask price</div>
+              <button class="plus is-ask" type="button" data-ask="v100_sxm16" aria-label="Ask price for Tesla V100 SXM2 16GB on WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
             </div>
-            <div class="row" data-id="m40" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla M40 24GB, 24 GB GDDR5, 250 W, ₹14,593.60">
-              <span class="no">8</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-m40.png" width="120" height="72" alt="">
-              <div class="meta"><b>Tesla M40 24GB</b><span>24 GB GDDR5 · 250 W</span></div>
-              <div class="price">₹14,593.60</div>
-              <button class="plus" type="button" data-add="m40" aria-label="Add Tesla M40 24GB to basket">+</button>
+            <div class="row" data-id="m40" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla M40 24GB, 24 GB GDDR5, 250 W, EPS&#8209;12V cable, ₹14,593.60">
+              <span class="no">8</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-m40.png" width="68" height="42" alt=""></span>
+              <div class="meta"><b>Tesla M40 24GB</b><span>24 GB GDDR5 · 250 W · EPS&#8209;12V</span></div>
+              <div class="row-price">₹14,593.60</div>
+              <button class="plus" type="button" data-add="m40" aria-label="Add Tesla M40 24GB to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
-            <div class="row" data-id="p100" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P100, 16 GB HBM2, 250 W, ₹40,648">
-              <span class="no">9</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-p100.png" width="120" height="72" alt="">
-              <div class="meta"><b>Tesla P100</b><span>16 GB HBM2 · 250 W</span></div>
-              <div class="price">₹40,648</div>
-              <button class="plus" type="button" data-add="p100" aria-label="Add Tesla P100 to basket">+</button>
+            <div class="row" data-id="p100" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P100, 16 GB HBM2, 250 W, EPS&#8209;12V cable, ₹40,648">
+              <span class="no">9</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p100.png" width="68" height="42" alt="" loading="lazy"></span>
+              <div class="meta"><b>Tesla P100</b><span>16 GB HBM2 · 250 W · EPS&#8209;12V</span></div>
+              <div class="row-price">₹40,648</div>
+              <button class="plus" type="button" data-add="p100" aria-label="Add Tesla P100 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
-            <div class="row on" data-id="p40" data-power="eps" role="button" tabindex="0" aria-pressed="true" aria-label="Tesla P40, 24 GB GDDR5, 250 W, ₹57,640 — selected">
-              <span class="no">10</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-p40.png" width="120" height="72" alt="">
-              <div class="meta"><b>Tesla P40</b><span>24 GB GDDR5 · 250 W</span></div>
-              <div class="price">₹57,640</div>
-              <button class="plus" type="button" data-add="p40" aria-label="Add Tesla P40 to basket">+</button>
+            <div class="row on" data-id="p40" data-power="eps" role="button" tabindex="0" aria-pressed="true" aria-label="Tesla P40, 24 GB GDDR5, 250 W, EPS&#8209;12V cable, ₹57,640 — selected">
+              <span class="no">10</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p40.png" width="68" height="42" alt="" loading="lazy"></span>
+              <div class="meta"><b>Tesla P40</b><span>24 GB GDDR5 · 250 W · EPS&#8209;12V</span></div>
+              <div class="row-price">₹57,640</div>
+              <button class="plus" type="button" data-add="p40" aria-label="Add Tesla P40 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
-            <div class="row" data-id="v100_16" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla V100 16GB, 16 GB HBM2, 250 W, ₹57,640">
-              <span class="no">11</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-v100.png" width="120" height="72" alt="">
-              <div class="meta"><b>Tesla V100 16GB</b><span>16 GB HBM2 · 250 W</span></div>
-              <div class="price">₹57,640</div>
-              <button class="plus" type="button" data-add="v100_16" aria-label="Add Tesla V100 16GB to basket">+</button>
+            <div class="row" data-id="v100_16" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla V100 16GB, 16 GB HBM2, 250 W, EPS&#8209;12V cable, ₹57,640">
+              <span class="no">11</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-v100.png" width="68" height="42" alt="" loading="lazy"></span>
+              <div class="meta"><b>Tesla V100 16GB</b><span>16 GB HBM2 · 250 W · EPS&#8209;12V</span></div>
+              <div class="row-price">₹57,640</div>
+              <button class="plus" type="button" data-add="v100_16" aria-label="Add Tesla V100 16GB to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="t4" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla T4, 16 GB GDDR6, 70 W, ₹80,296">
-              <span class="no">12</span><span class="thumb-slot low" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-t4.png" width="120" height="72" alt="">
+              <span class="no">12</span>
+              <span class="tl-plate-wrap is-studio" data-bg="dark"><img class="tl-plate" src="assets/plates/thumb-t4.png" width="68" height="42" alt="" loading="lazy"></span>
               <div class="meta"><b>Tesla T4</b><span>16 GB GDDR6 · 70 W</span></div>
-              <div class="price">₹80,296</div>
-              <button class="plus" type="button" data-add="t4" aria-label="Add Tesla T4 to basket">+</button>
+              <div class="row-price">₹80,296</div>
+              <button class="plus" type="button" data-add="t4" aria-label="Add Tesla T4 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
-            <div class="row" data-id="v100_sxm32" data-power="sxm" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla V100 SXM2 32GB, 32 GB HBM2, 300 W, Price unavailable">
-              <span class="no">13</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-v100.png" width="120" height="72" alt="">
+            <div class="row" data-id="v100_sxm32" data-power="sxm" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla V100 SXM2 32GB, SXM2, 32 GB HBM2, 300 W, price on request">
+              <span class="no">13</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-v100.png" width="68" height="42" alt="" loading="lazy"></span>
               <div class="meta"><b>Tesla V100 SXM2 32GB</b><span>SXM2 · 32 GB HBM2 · 300 W</span></div>
-              <div class="price">Price unavailable</div>
-              <button class="plus" type="button" data-add="v100_sxm32" aria-label="Add Tesla V100 SXM2 32GB to basket">+</button>
+              <div class="row-price is-ask">Ask price</div>
+              <button class="plus is-ask" type="button" data-ask="v100_sxm32" aria-label="Ask price for Tesla V100 SXM2 32GB on WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
             </div>
-            <div class="row" data-id="v100_32" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla V100 32GB, 32 GB HBM2, 250 W, ₹1,59,592">
-              <span class="no">14</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-v100.png" width="120" height="72" alt="">
-              <div class="meta"><b>Tesla V100 32GB</b><span>32 GB HBM2 · 250 W</span></div>
-              <div class="price">₹1,59,592</div>
-              <button class="plus" type="button" data-add="v100_32" aria-label="Add Tesla V100 32GB to basket">+</button>
+            <div class="row" data-id="v100_32" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla V100 32GB, 32 GB HBM2, 250 W, EPS&#8209;12V cable, ₹1,59,592">
+              <span class="no">14</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-v100.png" width="68" height="42" alt="" loading="lazy"></span>
+              <div class="meta"><b>Tesla V100 32GB</b><span>32 GB HBM2 · 250 W · EPS&#8209;12V</span></div>
+              <div class="row-price">₹1,59,592</div>
+              <button class="plus" type="button" data-add="v100_32" aria-label="Add Tesla V100 32GB to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="l4" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA L4, 24 GB GDDR6, 72 W, ₹7,93,960">
-              <span class="no">15</span><span class="thumb-slot low" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-l4.png" width="120" height="72" alt="">
+              <span class="no">15</span>
+              <span class="tl-plate-wrap is-studio" data-bg="dark"><img class="tl-plate" src="assets/plates/thumb-l4.png" width="68" height="42" alt="" loading="lazy"></span>
               <div class="meta"><b>NVIDIA L4</b><span>24 GB GDDR6 · 72 W</span></div>
-              <div class="price">₹7,93,960</div>
-              <button class="plus" type="button" data-add="l4" aria-label="Add NVIDIA L4 to basket">+</button>
+              <div class="row-price">₹7,93,960</div>
+              <button class="plus" type="button" data-add="l4" aria-label="Add NVIDIA L4 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="a10" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA A10, 24 GB GDDR6, 150 W, ₹5,67,400">
-              <span class="no">16</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-a10.png" width="120" height="72" alt="">
+              <span class="no">16</span>
+              <span class="tl-plate-wrap is-studio"><img class="tl-plate" src="assets/plates/thumb-a10.png" width="68" height="42" alt="" loading="lazy"></span>
               <div class="meta"><b>NVIDIA A10</b><span>24 GB GDDR6 · 150 W</span></div>
-              <div class="price">₹5,67,400</div>
-              <button class="plus" type="button" data-add="a10" aria-label="Add NVIDIA A10 to basket">+</button>
+              <div class="row-price">₹5,67,400</div>
+              <button class="plus" type="button" data-add="a10" aria-label="Add NVIDIA A10 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
-            <div class="row" data-id="a40" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA A40, 48 GB GDDR6, 300 W, ₹8,50,600">
-              <span class="no">17</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-a40.png" width="120" height="72" alt="">
-              <div class="meta"><b>NVIDIA A40</b><span>48 GB GDDR6 · 300 W</span></div>
-              <div class="price">₹8,50,600</div>
-              <button class="plus" type="button" data-add="a40" aria-label="Add NVIDIA A40 to basket">+</button>
+            <div class="row" data-id="a40" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA A40, 48 GB GDDR6, 300 W, EPS&#8209;12V cable, ₹8,50,600">
+              <span class="no">17</span>
+              <span class="tl-plate-wrap is-studio"><img class="tl-plate" src="assets/plates/thumb-a40.png" width="68" height="42" alt="" loading="lazy"></span>
+              <div class="meta"><b>NVIDIA A40</b><span>48 GB GDDR6 · 300 W · EPS&#8209;12V</span></div>
+              <div class="row-price">₹8,50,600</div>
+              <button class="plus" type="button" data-add="a40" aria-label="Add NVIDIA A40 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
-            <div class="row" data-id="a100" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA A100 40GB, 40 GB HBM2, 250 W, ₹6,24,040">
-              <span class="no">18</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-a100.png" width="120" height="72" alt="">
-              <div class="meta"><b>NVIDIA A100 40GB</b><span>40 GB HBM2 · 250 W</span></div>
-              <div class="price">₹6,24,040</div>
-              <button class="plus" type="button" data-add="a100" aria-label="Add NVIDIA A100 40GB to basket">+</button>
+            <div class="row" data-id="a100" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA A100 40GB, 40 GB HBM2, 250 W, EPS&#8209;12V cable, ₹6,24,040">
+              <span class="no">18</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-a100.png" width="68" height="42" alt="" loading="lazy"></span>
+              <div class="meta"><b>NVIDIA A100 40GB</b><span>40 GB HBM2 · 250 W · EPS&#8209;12V</span></div>
+              <div class="row-price">₹6,24,040</div>
+              <button class="plus" type="button" data-add="a100" aria-label="Add NVIDIA A100 40GB to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="sxm_pcie" role="button" tabindex="0" aria-pressed="false" aria-label="SXM2 to PCIe Adapter Kit, ₹21,390.40">
-              <span class="no">19</span><span class="thumb-slot" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-sxm_pcie.png" width="120" height="72" alt="">
+              <span class="no">19</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-sxm_pcie.png" width="68" height="42" alt=""></span>
               <div class="meta"><b>SXM2 to PCIe Adapter</b><span>Carrier board + heatsink kit</span></div>
-              <div class="price">₹21,390.40</div>
-              <button class="plus" type="button" data-add="sxm_pcie" aria-label="Add SXM2 to PCIe Adapter to basket">+</button>
+              <div class="row-price">₹21,390.40</div>
+              <button class="plus" type="button" data-add="sxm_pcie" aria-label="Add SXM2 to PCIe Adapter to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="ycable" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA EPS Y-Cable, SKU 0300-0571-0000, ₹3,265.60">
-              <span class="no">20</span><span class="thumb-slot low" aria-hidden="true"></span>
-              <img class="tl-plate" src="assets/plates/thumb-ycable.png" width="120" height="72" alt="">
+              <span class="no">20</span>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-ycable.png" width="68" height="42" alt=""></span>
               <div class="meta"><b>NVIDIA EPS Y-Cable</b><span>SKU 0300-0571-0000</span></div>
-              <div class="price">₹3,265.60</div>
-              <button class="plus" type="button" data-add="ycable" aria-label="Add NVIDIA EPS Y-Cable to basket">+</button>
+              <div class="row-price">₹3,265.60</div>
+              <button class="plus" type="button" data-add="ycable" aria-label="Add NVIDIA EPS Y-Cable to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+            </div>
+            <div class="rows-empty" id="rowsEmpty" hidden>
+              <p>No cards match <strong id="rowsEmptyQuery"></strong>.</p>
+              <button class="btn" type="button" data-clear-search>Show all 20 items</button>
             </div>
           </div>
-          <div class="fine">Prices in INR · Call or WhatsApp +91 7061792767</div>
         </div>
-      </aside>
-    </main>
-  </div>
+        <div class="fine">
+          <span class="fine-legend">
+            <span class="dot-chip eps"><i aria-hidden="true"></i>Needs EPS&#8209;12V</span>
+            <span class="dot-chip sxm"><i aria-hidden="true"></i>Needs SXM2 kit</span>
+          </span>
+          <span><a href="tel:+917061792767">+91 7061792767</a> · <a href="https://wa.me/917061792767" target="_blank" rel="noopener noreferrer">WhatsApp</a></span>
+        </div>
+      </div>
+    </aside>
+  </main>
   <div class="eq" id="eq" aria-hidden="true">
-    <span style="--h:40px;--i:0"></span><span style="--h:64px;--i:1"></span><span style="--h:52px;--i:2"></span><span style="--h:78px;--i:3"></span><span style="--h:56px;--i:4"></span><span style="--h:36px;--i:5"></span><span style="--h:70px;--i:6"></span><span style="--h:86px;--i:7"></span><span style="--h:60px;--i:8"></span><span style="--h:44px;--i:9"></span><span style="--h:66px;--i:10"></span><span style="--h:80px;--i:11"></span><span style="--h:50px;--i:12"></span><span style="--h:34px;--i:13"></span><span style="--h:58px;--i:14"></span><span style="--h:74px;--i:15"></span><span style="--h:46px;--i:16"></span><span style="--h:64px;--i:17"></span><span style="--h:40px;--i:18"></span><span style="--h:54px;--i:19"></span><span style="--h:72px;--i:20"></span><span style="--h:44px;--i:21"></span><span style="--h:32px;--i:22"></span><span style="--h:62px;--i:23"></span><span style="--h:82px;--i:24"></span><span style="--h:50px;--i:25"></span><span style="--h:38px;--i:26"></span><span style="--h:68px;--i:27"></span><span style="--h:54px;--i:28"></span><span style="--h:42px;--i:29"></span><span style="--h:64px;--i:30"></span><span style="--h:76px;--i:31"></span><span style="--h:48px;--i:32"></span><span style="--h:36px;--i:33"></span><span style="--h:58px;--i:34"></span><span style="--h:70px;--i:35"></span>
+    <span style="--h:24px;--i:0"></span><span style="--h:42px;--i:1"></span><span style="--h:34px;--i:2"></span><span style="--h:52px;--i:3"></span><span style="--h:36px;--i:4"></span><span style="--h:22px;--i:5"></span><span style="--h:46px;--i:6"></span><span style="--h:56px;--i:7"></span><span style="--h:38px;--i:8"></span><span style="--h:28px;--i:9"></span><span style="--h:44px;--i:10"></span><span style="--h:54px;--i:11"></span><span style="--h:32px;--i:12"></span><span style="--h:20px;--i:13"></span><span style="--h:38px;--i:14"></span><span style="--h:48px;--i:15"></span><span style="--h:30px;--i:16"></span><span style="--h:42px;--i:17"></span><span style="--h:24px;--i:18"></span><span style="--h:36px;--i:19"></span><span style="--h:48px;--i:20"></span><span style="--h:28px;--i:21"></span><span style="--h:20px;--i:22"></span><span style="--h:40px;--i:23"></span><span style="--h:54px;--i:24"></span><span style="--h:32px;--i:25"></span><span style="--h:24px;--i:26"></span><span style="--h:46px;--i:27"></span><span style="--h:36px;--i:28"></span><span style="--h:26px;--i:29"></span><span style="--h:42px;--i:30"></span><span style="--h:50px;--i:31"></span><span style="--h:30px;--i:32"></span><span style="--h:22px;--i:33"></span><span style="--h:38px;--i:34"></span><span style="--h:46px;--i:35"></span>
   </div>
 </div>
 
 <div class="store" id="store">
-
   <section class="section" id="compare" aria-labelledby="compareTitle">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="kicker">Liner notes · Specs side by side</p>
           <h2 id="compareTitle">Compare the <mark>rack.</mark></h2>
-          <p>The numbers that matter before you pick a track: consumer die match, memory, compute, power draw and what each card costs in USD and INR.</p>
+          <p>The numbers that matter before you pick a track: consumer die match, memory, compute, power draw, and what each card costs in USD and INR.</p>
         </div>
-        <div class="sec-note" id="highlightedNote" aria-live="polite"><b>Highlighted row:</b> <span id="highlightedName">Tesla P40</span> — currently on the platter in the tracklist above.</div>
+        <div class="sec-note" id="highlightedNote" aria-live="polite">
+          <b>Selected card:</b> <span id="highlightedName">Tesla P40</span>
+          <div><button class="sec-note-btn" id="jumpToPlatter" type="button">View on the platter ↑</button></div>
+        </div>
       </div>
+
       <div class="panel">
         <div class="panel-top">
           <div>
             <h3>20 items, one table</h3>
-            <p>INR price = USD × ₹96 × 1.18 + ₹1,000 delivery.</p>
+            <p>INR price = USD × ₹96 × 1.18 (18% GST) + ₹1,000 delivery.</p>
           </div>
-          <div class="legend" aria-hidden="true"><span><i></i> 150–300 W card</span><span><i class="alt"></i> 70–90 W card</span></div>
+          <div class="legend" aria-hidden="true">
+            <span><i></i> 150–300 W card</span>
+            <span><i class="alt"></i> 70–90 W card</span>
+          </div>
         </div>
+
+        <p class="scroll-hint" aria-hidden="true">Swipe sideways to see all specs &amp; prices →</p>
         <div class="table-scroll" tabindex="0" role="region" aria-label="GPU comparison table, scroll sideways if needed">
           <table class="compare">
-            <caption>Comparison of data-center GPUs, SXM2 adapters, and power cables at store@prakashian: die, memory, CUDA cores, power draw, and USD reference price</caption>
+            <caption>Comparison of data-center GPUs, SXM2 adapters, and power cables at store@prakashian: die, memory, CUDA cores, power draw, USD reference price, and INR landed price</caption>
             <thead>
-              <tr><th scope="col">Card</th><th scope="col">Die · Consumer eq.</th><th scope="col">Memory</th><th scope="col">CUDA cores</th><th scope="col">Power draw</th><th scope="col">USD price</th></tr>
+              <tr>
+                <th scope="col">Card</th>
+                <th scope="col">Die · Consumer eq.</th>
+                <th scope="col">Memory</th>
+                <th scope="col">CUDA cores</th>
+                <th scope="col">Power draw</th>
+                <th scope="col">USD price</th>
+                <th scope="col">INR price</th>
+              </tr>
             </thead>
             <tbody>
               <tr data-row="k40">
-                <th scope="row">Tesla K40</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="k40"><span class="pick-name">Tesla K40</span></button></th>
                 <td class="use">GK110 · GTX 780 Ti / Titan Black</td>
                 <td class="num">12 GB GDDR5</td>
                 <td class="num">2880</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:78%"></i></span>245 W</span></td>
-                <td class="pric"><span class="price-val">$300</span></td>
+                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:82%"></i></span>245 W</span></td>
+                <td class="pric">$300</td>
+                <td class="pric inr">₹34,984</td>
               </tr>
               <tr data-row="m60" data-power="eps">
-                <th scope="row">Tesla M60</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="m60"><span class="pick-name">Tesla M60</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
                 <td class="use">2× GM204 · Dual GTX 980</td>
                 <td class="num">16 GB GDDR5 <small>(2× 8 GB)</small></td>
                 <td class="num">4096</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:100%"></i></span>300 W</span></td>
-                <td class="pric"><span class="price-val">$110</span></td>
+                <td class="pric">$110</td>
+                <td class="pric inr">₹13,460.80</td>
               </tr>
               <tr data-row="k80" data-power="eps">
-                <th scope="row">Tesla K80</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="k80"><span class="pick-name">Tesla K80</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
                 <td class="use">2× GK210 · Dual Titan Z class</td>
                 <td class="num">24 GB GDDR5 <small>(2× 12 GB)</small></td>
                 <td class="num">4992</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:100%"></i></span>300 W</span></td>
-                <td class="pric"><span class="price-val">$200</span></td>
+                <td class="pric">$200</td>
+                <td class="pric inr">₹23,656</td>
               </tr>
               <tr data-row="p4">
-                <th scope="row">Tesla P4</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="p4"><span class="pick-name">Tesla P4</span></button></th>
                 <td class="use">GP104 · GTX 1070 / 1080</td>
                 <td class="num">8 GB GDDR5</td>
                 <td class="num">2560</td>
                 <td><span class="power-cell"><span class="power-bar" aria-hidden="true"><i style="--w:25%"></i></span>75 W</span></td>
-                <td class="pric"><span class="price-val">$120</span></td>
+                <td class="pric">$120</td>
+                <td class="pric inr">₹14,593.60</td>
               </tr>
               <tr data-row="p100_sxm" data-power="sxm">
-                <th scope="row">Tesla P100 SXM2 16GB</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="p100_sxm"><span class="pick-name">Tesla P100 SXM2 16GB</span><span class="pick-badges"><span class="req-badge sxm">SXM2</span></span></button></th>
                 <td class="use">GP100 · No consumer eq. (HBM2)</td>
                 <td class="num">16 GB HBM2</td>
                 <td class="num">3584</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:100%"></i></span>300 W</span></td>
-                <td class="pric"><span class="price-val">Price not listed</span></td>
+                <td class="pric"><span class="is-onreq">On request</span></td>
+                <td class="pric"><span class="is-onreq">Ask price</span></td>
               </tr>
               <tr data-row="p6">
-                <th scope="row">Tesla P6</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="p6"><span class="pick-name">Tesla P6</span></button></th>
                 <td class="use">GP104 · GTX 1070 / 1080 Max-Q</td>
                 <td class="num">16 GB GDDR5</td>
                 <td class="num">2048</td>
                 <td><span class="power-cell"><span class="power-bar" aria-hidden="true"><i style="--w:30%"></i></span>90 W</span></td>
-                <td class="pric"><span class="price-val">$400</span></td>
+                <td class="pric">$400</td>
+                <td class="pric inr">₹46,312</td>
               </tr>
               <tr data-row="v100_sxm16" data-power="sxm">
-                <th scope="row">Tesla V100 SXM2 16GB</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="v100_sxm16"><span class="pick-name">Tesla V100 SXM2 16GB</span><span class="pick-badges"><span class="req-badge sxm">SXM2</span></span></button></th>
                 <td class="use">GV100 · Titan V</td>
                 <td class="num">16 GB HBM2</td>
                 <td class="num">5120</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:100%"></i></span>300 W</span></td>
-                <td class="pric"><span class="price-val">Price not listed</span></td>
+                <td class="pric"><span class="is-onreq">On request</span></td>
+                <td class="pric"><span class="is-onreq">Ask price</span></td>
               </tr>
               <tr data-row="m40" data-power="eps">
-                <th scope="row">Tesla M40 24GB</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="m40"><span class="pick-name">Tesla M40 24GB</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
                 <td class="use">GM200 · GTX 980 Ti / Titan X</td>
                 <td class="num">24 GB GDDR5</td>
                 <td class="num">3072</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:83%"></i></span>250 W</span></td>
-                <td class="pric"><span class="price-val">$120</span></td>
+                <td class="pric">$120</td>
+                <td class="pric inr">₹14,593.60</td>
               </tr>
               <tr data-row="p100" data-power="eps">
-                <th scope="row">Tesla P100</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="p100"><span class="pick-name">Tesla P100</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
                 <td class="use">GP100 · No consumer eq. (HBM2)</td>
                 <td class="num">16 GB HBM2</td>
                 <td class="num">3584</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:83%"></i></span>250 W</span></td>
-                <td class="pric"><span class="price-val">$350</span></td>
+                <td class="pric">$350</td>
+                <td class="pric inr">₹40,648</td>
               </tr>
               <tr class="hl" data-row="p40" data-power="eps">
-                <th scope="row">Tesla P40</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="p40"><span class="pick-name">Tesla P40</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
                 <td class="use">GP102 · GTX 1080 Ti / Titan X</td>
                 <td class="num">24 GB GDDR5</td>
                 <td class="num">3840</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:83%"></i></span>250 W</span></td>
-                <td class="pric"><span class="price-val">$500</span></td>
+                <td class="pric">$500</td>
+                <td class="pric inr">₹57,640</td>
               </tr>
               <tr data-row="v100_16" data-power="eps">
-                <th scope="row">Tesla V100 16GB</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="v100_16"><span class="pick-name">Tesla V100 16GB</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
                 <td class="use">GV100 · Titan V</td>
                 <td class="num">16 GB HBM2</td>
                 <td class="num">5120</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:83%"></i></span>250 W</span></td>
-                <td class="pric"><span class="price-val">$500</span></td>
+                <td class="pric">$500</td>
+                <td class="pric inr">₹57,640</td>
               </tr>
               <tr data-row="t4">
-                <th scope="row">Tesla T4</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="t4"><span class="pick-name">Tesla T4</span></button></th>
                 <td class="use">TU104 · RTX 2070 Super / 2080</td>
                 <td class="num">16 GB GDDR6</td>
                 <td class="num">2560</td>
                 <td><span class="power-cell"><span class="power-bar" aria-hidden="true"><i style="--w:23%"></i></span>70 W</span></td>
-                <td class="pric"><span class="price-val">$700</span></td>
+                <td class="pric">$700</td>
+                <td class="pric inr">₹80,296</td>
               </tr>
               <tr data-row="v100_sxm32" data-power="sxm">
-                <th scope="row">Tesla V100 SXM2 32GB</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="v100_sxm32"><span class="pick-name">Tesla V100 SXM2 32GB</span><span class="pick-badges"><span class="req-badge sxm">SXM2</span></span></button></th>
                 <td class="use">GV100 · Titan V</td>
                 <td class="num">32 GB HBM2</td>
                 <td class="num">5120</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:100%"></i></span>300 W</span></td>
-                <td class="pric"><span class="price-val">Price not listed</span></td>
+                <td class="pric"><span class="is-onreq">On request</span></td>
+                <td class="pric"><span class="is-onreq">Ask price</span></td>
               </tr>
               <tr data-row="v100_32" data-power="eps">
-                <th scope="row">Tesla V100 32GB</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="v100_32"><span class="pick-name">Tesla V100 32GB</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
                 <td class="use">GV100 · Titan V</td>
                 <td class="num">32 GB HBM2</td>
                 <td class="num">5120</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:83%"></i></span>250 W</span></td>
-                <td class="pric"><span class="price-val">$1,400</span></td>
+                <td class="pric">$1,400</td>
+                <td class="pric inr">₹1,59,592</td>
               </tr>
               <tr data-row="l4">
-                <th scope="row">NVIDIA L4</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="l4"><span class="pick-name">NVIDIA L4</span></button></th>
                 <td class="use">AD104 · RTX 4070 / 4070 Ti</td>
                 <td class="num">24 GB GDDR6</td>
                 <td class="num">7424</td>
                 <td><span class="power-cell"><span class="power-bar" aria-hidden="true"><i style="--w:24%"></i></span>72 W</span></td>
-                <td class="pric"><span class="price-val">$7,000</span></td>
+                <td class="pric">$7,000</td>
+                <td class="pric inr">₹7,93,960</td>
               </tr>
               <tr data-row="a10">
-                <th scope="row">NVIDIA A10</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="a10"><span class="pick-name">NVIDIA A10</span></button></th>
                 <td class="use">GA102 · RTX 3080 / 3090</td>
                 <td class="num">24 GB GDDR6</td>
                 <td class="num">9216</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:50%"></i></span>150 W</span></td>
-                <td class="pric"><span class="price-val">$5,000</span></td>
+                <td class="pric">$5,000</td>
+                <td class="pric inr">₹5,67,400</td>
               </tr>
               <tr data-row="a40" data-power="eps">
-                <th scope="row">NVIDIA A40</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="a40"><span class="pick-name">NVIDIA A40</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
                 <td class="use">GA102 · RTX 3090 / 3090 Ti</td>
                 <td class="num">48 GB GDDR6</td>
                 <td class="num">10752</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:100%"></i></span>300 W</span></td>
-                <td class="pric"><span class="price-val">$7,500</span></td>
+                <td class="pric">$7,500</td>
+                <td class="pric inr">₹8,50,600</td>
               </tr>
               <tr data-row="a100" data-power="eps">
-                <th scope="row">NVIDIA A100 40GB</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="a100"><span class="pick-name">NVIDIA A100 40GB</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
                 <td class="use">GA100 · No consumer eq. (HBM2)</td>
                 <td class="num">40 GB HBM2</td>
                 <td class="num">6912</td>
                 <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:83%"></i></span>250 W</span></td>
-                <td class="pric"><span class="price-val">$5,500</span></td>
+                <td class="pric">$5,500</td>
+                <td class="pric inr">₹6,24,040</td>
               </tr>
               <tr data-row="sxm_pcie">
-                <th scope="row">SXM2 to PCIe Adapter</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="sxm_pcie"><span class="pick-name">SXM2 to PCIe Adapter</span></button></th>
                 <td class="use">— (SXM2→PCIe board)</td>
                 <td class="num">Adapter Kit</td>
                 <td class="num">—</td>
-                <td><span class="power-cell"><span class="power-bar" aria-hidden="true"><i style="--w:10%"></i></span>Passive</span></td>
-                <td class="pric"><span class="price-val">$180</span></td>
+                <td><span class="num">Passive</span></td>
+                <td class="pric">$180</td>
+                <td class="pric inr">₹21,390.40</td>
               </tr>
               <tr data-row="ycable">
-                <th scope="row">NVIDIA EPS Y-Cable</th>
+                <th scope="row"><button class="row-pick" type="button" data-pick="ycable"><span class="pick-name">NVIDIA EPS Y-Cable</span></button></th>
                 <td class="use">— (Power cable)</td>
                 <td class="num">Power Cable</td>
                 <td class="num">—</td>
-                <td><span class="power-cell"><span class="power-bar" aria-hidden="true"><i style="--w:10%"></i></span>Dual 8-pin</span></td>
-                <td class="pric"><span class="price-val">$20</span></td>
+                <td><span class="num">Dual 8-pin</span></td>
+                <td class="pric">$20</td>
+                <td class="pric inr">₹3,265.60</td>
+              </tr>
+              <tr class="cmp-empty" id="cmpEmpty" hidden>
+                <td colspan="7">No matching items. <button class="sec-note-btn" type="button" style="color:var(--purple-title);margin:0 0 0 6px" data-clear-search>Clear search</button></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="table-foot">INR prices include 18% GST and ₹1,000 delivery.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px;padding-top:18px;border-top:2px dashed #e0d0b2;">
-          <div style="background:#f9f1ff;border:2px solid #d9c2f4;border-radius:16px;padding:14px 16px;">
-            <h4 style="margin:0 0 6px;font-family:var(--font-display);font-size:18px;color:#351063;">Graphics mode vs. Compute mode</h4>
-            <p style="margin:0;font-size:13px;line-height:1.5;font-weight:700;color:#4b3a66;"><b>Graphics mode</b> enables WDDM / vGPU / display &amp; rendering APIs (OpenGL, Vulkan, DirectX) — best for virtual workstations, gaming, and video encoding (e.g., M60, P4, T4, A10, A40, L4). <b>Compute mode</b> (TCC) focuses on CUDA/HPC throughput without display overhead — standard for AI training &amp; inference (e.g., K40, K80, M40, P40, P100, V100, A100). <b>Can switch</b> (<code>gpumodeswitch</code>): M60, M40, P40, P100, P6. <b>Cannot switch</b>: K40 &amp; K80 (compute-only TCC), V100 &amp; A100 (compute-focused HBM2, no display graphics mode), and P4, T4, L4, A10, A40 (fixed unified graphics/compute drivers).</p>
-          </div>
-          <div style="background:#fff4d6;border:2px solid #f0cb6b;border-radius:16px;padding:14px 16px;">
-            <h4 style="margin:0 0 6px;font-family:var(--font-display);font-size:18px;color:#4a2b00;">Power &amp; adapter guide</h4>
-            <p style="margin:0 0 6px;font-size:13px;line-height:1.5;font-weight:700;color:#5a3b00;"><b style="color:#991b1b;">Needs EPS-12V cable (red):</b> M60, K80, M40 24GB, P40, P100, V100 16GB, V100 32GB, A40, A100 40GB — each uses an 8-pin CPU/EPS socket (dual 8-pin PCIe → EPS Y-cable).</p>
-            <p style="margin:0 0 6px;font-size:13px;line-height:1.5;font-weight:700;color:#5a3b00;"><b style="color:#1e3a8a;">Needs SXM2 adapter (blue):</b> P100 SXM2 16GB, V100 SXM2 16GB, V100 SXM2 32GB — require the SXM2-to-PCIe carrier board (powered by 2× standard 8-pin PCIe).</p>
-            <p style="margin:0;font-size:13px;line-height:1.5;font-weight:700;color:#5a3b00;"><b>Plug &amp; play:</b> P4, T4, L4 (PCIe slot-powered, no cable); K40 (1× 6-pin + 1× 8-pin PCIe) &amp; A10 (1× 8-pin PCIe) use standard PSU PCIe cables. <i>Note:</i> P6 is an MXM 3.1 blade module (no power cable; needs a blade slot or MXM-to-PCIe adapter).</p>
-          </div>
-        </div>
+        <p class="table-foot">INR prices include 18% GST and ₹1,000 delivery. SXM2 module pricing is confirmed on WhatsApp.</p>
+      </div>
+
+      <div class="guides-grid">
+        <article class="guide-card modes">
+          <h3>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg>
+            Graphics mode vs. Compute mode
+          </h3>
+          <p><b>Graphics mode</b> enables WDDM / vGPU / display &amp; rendering APIs (OpenGL, Vulkan, DirectX) — best for virtual workstations, gaming, and video encoding (M60, P4, T4, A10, A40, L4).</p>
+          <p><b>Compute mode</b> (TCC) focuses on CUDA/HPC throughput without display overhead — standard for AI training &amp; inference (K40, K80, M40, P40, P100, V100, A100).</p>
+          <p><b>Can switch</b> (<code>gpumodeswitch</code>): M60, M40, P40, P100, P6. <b>Cannot switch:</b> K40 &amp; K80 (compute-only TCC), V100 &amp; A100 (compute-focused HBM2, no display graphics mode), and P4, T4, L4, A10, A40 (fixed unified graphics/compute drivers).</p>
+        </article>
+
+        <article class="guide-card power">
+          <h3>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Power &amp; adapter guide
+          </h3>
+          <p><b class="tag-eps">Needs EPS&#8209;12V cable:</b> M60, K80, M40 24GB, P40, P100, V100 16GB, V100 32GB, A40, A100 40GB — each uses an 8-pin CPU/EPS socket (dual 8-pin PCIe → EPS Y-cable).</p>
+          <p><b class="tag-sxm">Needs SXM2 adapter:</b> P100 SXM2 16GB, V100 SXM2 16GB, V100 SXM2 32GB — require the SXM2-to-PCIe carrier board (powered by 2× standard 8-pin PCIe).</p>
+          <p><b>Plug &amp; play:</b> P4, T4, L4 (PCIe slot-powered, no cable); K40 (1× 6-pin + 1× 8-pin PCIe) &amp; A10 (1× 8-pin PCIe) use standard PSU PCIe cables. <em>Note:</em> P6 is an MXM 3.1 blade module (no power cable; needs a blade slot or MXM-to-PCIe adapter).</p>
+        </article>
       </div>
     </div>
   </section>
@@ -785,29 +1764,49 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
 <footer class="site-footer">
   <div class="footer-in">
     <div>
-      <div class="footer-brand">store@prakashian</div>
+      <a class="footer-brand-lockup" href="#top">
+        <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="12" fill="#2d0f52" stroke="#1b0734" stroke-width="2"/>
+          <rect x="5" y="5" width="38" height="38" rx="9" fill="none" stroke="#a66fe8" stroke-width="1.4" stroke-opacity=".5"/>
+          <circle cx="24" cy="21" r="12.2" fill="#ffd23f"/>
+          <circle cx="24" cy="21" r="9.1" fill="#2d0f52"/>
+          <circle cx="24" cy="21" r="6.6" fill="none" stroke="#a9e52c" stroke-width="2" stroke-linecap="round" stroke-dasharray="14.2 6.53" transform="rotate(-35 24 21)"/>
+          <path d="M22.4 17.5a.6.6 0 0 1 .9-.52l5.7 3.5a.6.6 0 0 1 0 1.04l-5.7 3.5a.6.6 0 0 1-.9-.52z" fill="#a9e52c"/>
+          <rect x="12.5" y="36.5" width="3.5" height="4.2" rx="1.1" fill="#a9e52c"/>
+          <rect x="19" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
+          <rect x="25" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
+          <rect x="31" y="36.5" width="4.5" height="4.2" rx="1.1" fill="#ffd23f"/>
+        </svg>
+        <span class="footer-brand">store@prakashian</span>
+      </a>
       <p>Used NVIDIA data-center GPUs, SXM2-to-PCIe adapters, and EPS power cables — ready to order across India.</p>
     </div>
     <div>
-      <h4>Find your track</h4>
+      <h3>Find your track</h3>
       <nav class="footer-links" aria-label="Footer">
         <a href="#compare">Compare specs</a>
         <a href="#top">Back to the platter</a>
         <a href="tel:+917061792767">Call: +91 7061792767</a>
-        <a href="https://wa.me/917061792767" target="_blank" rel="noopener">WhatsApp: +91 7061792767</a>
+        <a href="https://wa.me/917061792767" target="_blank" rel="noopener noreferrer">WhatsApp: +91 7061792767</a>
       </nav>
     </div>
     <div>
-      <h4>Order &amp; contact</h4>
+      <h3>Order &amp; contact</h3>
       <p>Call or message us on WhatsApp to confirm availability and complete your order.</p>
       <div class="footer-contact">
-        <a class="btn-call" href="tel:+917061792767">Call +91 7061792767</a>
-        <a class="btn-wa" href="https://wa.me/917061792767" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn-call" href="tel:+917061792767">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call +91 7061792767
+        </a>
+        <a class="btn-wa" href="https://wa.me/917061792767" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp
+        </a>
       </div>
     </div>
     <div class="footer-legal">
       <span>© 2026 store@prakashian · GPU field guide &amp; shop</span>
-      <span>All prices in INR · Call or WhatsApp +91 7061792767</span>
+      <span>All prices in INR · shuklastore.github.io</span>
     </div>
   </div>
 </footer>
@@ -817,18 +1816,25 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
   <div class="drawer-head">
     <h2 id="drawerTitle">Your basket</h2>
     <span id="drawerCount">0 items</span>
-    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close basket">×</button>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close basket">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
   <div class="drawer-foot" id="drawerFoot">
     <div class="subtotal"><span>Subtotal</span><strong id="drawerTotal">₹0</strong></div>
-    <p class="fine-note">Prices in INR. Tap below to send your basket directly on WhatsApp or call us to confirm shipping &amp; payment.</p>
-    <button class="btn" id="checkoutBtn" type="button">Order on WhatsApp</button>
-    <div class="contact-actions">
-      <a class="btn-call" href="tel:+917061792767">Call</a>
-      <a class="btn-wa" href="https://wa.me/917061792767" target="_blank" rel="noopener">WhatsApp</a>
+    <p class="fine-note">Prices in INR (incl. 18% GST &amp; ₹1,000 delivery). Send your itemized basket on WhatsApp or call us to confirm availability and payment.</p>
+    <button class="btn btn-wa-primary" id="checkoutBtn" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Send order on WhatsApp
+    </button>
+    <div class="drawer-sec-actions">
+      <a class="drawer-call-link" href="tel:+917061792767">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call +91 7061792767
+      </a>
+      <button class="drawer-clear" id="clearCartBtn" type="button">Clear basket</button>
     </div>
-    <p class="razorpay-note">Direct line: <strong>+91 7061792767</strong></p>
   </div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -837,53 +1843,66 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
 (function () {
   'use strict';
 
+  var WA_PHONE = '917061792767';
+  var SVG_PLUS = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>';
+  var SVG_CHAT = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+
+  var SVG_CALL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+
   var PRODUCTS = {
-    m60:        { id: 'm60',        name: 'Tesla M60',            ebayUsd: 110,  price: 13460.8,  short: '16 GB GDDR5 · 300 W',  ticketSpec: '16 GB GDDR5 · 4096 CUDA cores',  img: 'assets/plates/real-m60.png',      alt: 'Photo of an NVIDIA Tesla M60 data-center GPU', fit: 'homelab tinkering dual gpu maxwell media', tags: ['low-off', 'lowprofile-off', 'gb16', 'budget-on'] },
-    k80:        { id: 'k80',        name: 'Tesla K80',            ebayUsd: 200,  price: 23656,  short: '24 GB GDDR5 · 300 W',  ticketSpec: '24 GB GDDR5 · 4992 CUDA cores',  img: 'assets/plates/real-k80.png',      alt: 'Photo of an NVIDIA Tesla K80 data-center GPU', fit: 'kepler learning legacy cuda dual gpu', tags: ['low-off', 'lowprofile-off', 'gb24', 'budget-on'] },
-    p4:         { id: 'p4',         name: 'Tesla P4',             ebayUsd: 120,  price: 14593.6,  short: '8 GB GDDR5 · 75 W',    ticketSpec: '8 GB GDDR5 · 2560 CUDA cores',   img: 'assets/plates/real-p4.png',       alt: 'Photo of an NVIDIA Tesla P4 low-profile data-center GPU', fit: 'low power transcoding plex jellyfin inference low-profile pascal', tags: ['low-on', 'lowprofile-on', 'gb8', 'budget-on'] },
-    p40:        { id: 'p40',        name: 'Tesla P40',            ebayUsd: 500,  price: 57640,  short: '24 GB GDDR5 · 250 W',  ticketSpec: '24 GB GDDR5 · 3840 CUDA cores',  img: 'assets/plates/real-p40.png',      alt: 'Photo of an NVIDIA Tesla P40 data-center GPU', fit: 'ai inference llm 24 gb pascal workhorse memory', tags: ['low-off', 'lowprofile-off', 'gb24'] },
-    p100:       { id: 'p100',       name: 'Tesla P100',           ebayUsd: 350,  price: 40648,  short: '16 GB HBM2 · 250 W',   ticketSpec: '16 GB HBM2 · 3584 CUDA cores',   img: 'assets/plates/real-p100.png',     alt: 'Photo of an NVIDIA Tesla P100 HBM2 data-center GPU', fit: 'hbm2 bandwidth compute pascal ai memory', tags: ['low-off', 'lowprofile-off', 'gb16'] },
-    t4:         { id: 't4',         name: 'Tesla T4',             ebayUsd: 700,  price: 80296,  short: '16 GB GDDR6 · 70 W',   ticketSpec: '16 GB GDDR6 · 2560 CUDA cores',  img: 'assets/plates/real-t4.png',       alt: 'Photo of an NVIDIA Tesla T4 low-profile data-center GPU', fit: 'low power low-profile transcoding small server inference turing tensor', tags: ['low-on', 'lowprofile-on', 'gb16'] },
-    k40:        { id: 'k40',        name: 'Tesla K40',            ebayUsd: 300,  price: 34984,   short: '12 GB GDDR5 · 245 W',  ticketSpec: '12 GB GDDR5 · 2880 CUDA cores',  img: 'assets/plates/real-k40.png',      alt: 'Photo of an NVIDIA Tesla K40 data-center GPU', fit: 'kepler budget cuda learning legacy', tags: ['low-off', 'lowprofile-off', 'budget-on'] },
-    m40:        { id: 'm40',        name: 'Tesla M40 24GB',       ebayUsd: 120,  price: 14593.6,  short: '24 GB GDDR5 · 250 W',  ticketSpec: '24 GB GDDR5 · 3072 CUDA cores',  img: 'assets/plates/real-m40.png',      alt: 'Photo of an NVIDIA Tesla M40 24GB data-center GPU', fit: 'maxwell 24 gb llm homelab budget', tags: ['low-off', 'lowprofile-off', 'gb24'] },
-    p6:         { id: 'p6',         name: 'Tesla P6',             ebayUsd: 400,  price: 46312,  short: '16 GB GDDR5 · 90 W',   ticketSpec: '16 GB GDDR5 · 2048 CUDA cores',  img: 'assets/plates/real-p6.png',       alt: 'Photo of an NVIDIA Tesla P6 low-power data-center GPU', fit: 'pascal blade server vdi low power 90w', tags: ['low-on', 'lowprofile-on', 'gb16'] },
-    v100_16:    { id: 'v100_16',    name: 'Tesla V100 16GB',      ebayUsd: 500,  price: 57640,  short: '16 GB HBM2 · 250 W',   ticketSpec: '16 GB HBM2 · 5120 CUDA cores',   img: 'assets/plates/real-v100.png',     alt: 'NVIDIA Tesla V100 16GB HBM2 data-center GPU', fit: 'volta hbm2 tensor ai training inference', tags: ['low-off', 'lowprofile-off', 'gb16'] },
-    v100_32:    { id: 'v100_32',    name: 'Tesla V100 32GB', ebayUsd: 1400, price: 159592, short: '32 GB HBM2 · 250 W',   ticketSpec: '32 GB HBM2 · 5120 CUDA cores',   img: 'assets/plates/real-v100.png',     alt: 'NVIDIA Tesla V100 32GB HBM2 data-center GPU', fit: 'volta hbm2 32gb tensor ai training llm hpc', tags: ['low-off', 'lowprofile-off'] },
-    a10:        { id: 'a10',        name: 'NVIDIA A10',           ebayUsd: 5000, price: 567400, short: '24 GB GDDR6 · 150 W',  ticketSpec: '24 GB GDDR6 · 9216 CUDA cores',  img: 'assets/plates/real-a10.png',      alt: 'Photo of an NVIDIA A10 24GB data-center GPU', fit: 'ampere 24 gb virtual workstation graphics ai inference', tags: ['low-off', 'lowprofile-off', 'gb24'] },
-    l4:         { id: 'l4',         name: 'NVIDIA L4',            ebayUsd: 7000, price: 793960, short: '24 GB GDDR6 · 72 W',   ticketSpec: '24 GB GDDR6 · 7424 CUDA cores',  img: 'assets/plates/real-l4.png',       alt: 'Photo of an NVIDIA L4 low-profile data-center GPU', fit: 'ada lovelace 24 gb low power low-profile ai video', tags: ['low-on', 'lowprofile-on', 'gb24'] },
-    a40:        { id: 'a40',        name: 'NVIDIA A40',           ebayUsd: 7500, price: 850600, short: '48 GB GDDR6 · 300 W',  ticketSpec: '48 GB GDDR6 · 10752 CUDA cores', img: 'assets/plates/real-a40.png',      alt: 'Photo of an NVIDIA A40 48GB data-center GPU', fit: 'ampere 48 gb rendering simulation llm ai', tags: ['low-off', 'lowprofile-off'] },
-    a100:       { id: 'a100',       name: 'NVIDIA A100 40GB',     ebayUsd: 5500, price: 624040, short: '40 GB HBM2 · 250 W',   ticketSpec: '40 GB HBM2 · 6912 CUDA cores',   img: 'assets/plates/real-a100.png',     alt: 'NVIDIA A100 40GB HBM2 data-center GPU', fit: 'ampere hbm2 40 gb enterprise ai training hpc', tags: ['low-off', 'lowprofile-off'] },
-    p100_sxm:   { id: 'p100_sxm',   name: 'Tesla P100 SXM2 16GB', ebayUsd: null, price: null,   short: 'SXM2 · 16 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 16 GB HBM2 · 3584 CUDA cores', img: 'assets/plates/real-p100.png', alt: 'Tesla P100 SXM2 16GB data-center GPU', fit: 'sxm2 p100 hbm2 adapter', tags: [] },
-    v100_sxm16: { id: 'v100_sxm16', name: 'Tesla V100 SXM2 16GB', ebayUsd: null, price: null,   short: 'SXM2 · 16 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 16 GB HBM2 · 5120 CUDA cores', img: 'assets/plates/real-v100.png', alt: 'Tesla V100 SXM2 16GB data-center GPU', fit: 'sxm2 v100 volta hbm2 adapter', tags: [] },
-    v100_sxm32: { id: 'v100_sxm32', name: 'Tesla V100 SXM2 32GB', ebayUsd: null, price: null,   short: 'SXM2 · 32 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 32 GB HBM2 · 5120 CUDA cores', img: 'assets/plates/real-v100.png', alt: 'Tesla V100 SXM2 32GB data-center GPU', fit: 'sxm2 v100 volta 32gb hbm2 llm adapter', tags: [] },
-    sxm_pcie:   { id: 'sxm_pcie',   name: 'SXM2 to PCIe Adapter', ebayUsd: 180, price: 21390.4,   short: 'Carrier board + heatsink kit', ticketSpec: 'Converts SXM2 P100/V100 to PCIe x16', img: 'assets/plates/real-sxm_pcie.png', alt: 'SXM2 to PCIe adapter board kit', fit: 'sxm2 pcie adapter converter board kit', tags: [] },
-    ycable:     { id: 'ycable',     name: 'NVIDIA EPS Y-Cable',   ebayUsd: 20, price: 3265.6,    short: 'SKU 0300-0571-0000',  ticketSpec: 'SKU 0300-0571-0000', img: 'assets/plates/real-ycable.png', alt: 'NVIDIA dual PCIe to single EPS Y-cable', fit: 'nvidia y cable eps pcie power adapter dual 8-pin', tags: [] }
+    m60:        { id: 'm60',        name: 'Tesla M60',            ebayUsd: 110,  price: 13460.8,  short: '16 GB GDDR5 · 300 W',  ticketSpec: '16 GB GDDR5 · 4096 CUDA cores · EPS‑12V', img: 'assets/plates/real-m60.png',      alt: 'Photo of an NVIDIA Tesla M60 data-center GPU', fit: 'homelab tinkering dual gpu maxwell media eps' },
+    k80:        { id: 'k80',        name: 'Tesla K80',            ebayUsd: 200,  price: 23656,    short: '24 GB GDDR5 · 300 W',  ticketSpec: '24 GB GDDR5 · 4992 CUDA cores · EPS‑12V', img: 'assets/plates/real-k80.png',      alt: 'Photo of an NVIDIA Tesla K80 data-center GPU', fit: 'kepler learning legacy cuda dual gpu eps' },
+    p4:         { id: 'p4',         name: 'Tesla P4',             ebayUsd: 120,  price: 14593.6,  short: '8 GB GDDR5 · 75 W',    ticketSpec: '8 GB GDDR5 · 2560 CUDA cores',            img: 'assets/plates/real-p4.png',       alt: 'Photo of an NVIDIA Tesla P4 low-profile data-center GPU', fit: 'low power transcoding plex jellyfin inference low-profile pascal' },
+    p40:        { id: 'p40',        name: 'Tesla P40',            ebayUsd: 500,  price: 57640,    short: '24 GB GDDR5 · 250 W',  ticketSpec: '24 GB GDDR5 · 3840 CUDA cores · EPS‑12V', img: 'assets/plates/real-p40.png',      alt: 'Photo of an NVIDIA Tesla P40 data-center GPU', fit: 'ai inference llm 24 gb pascal workhorse memory eps' },
+    p100:       { id: 'p100',       name: 'Tesla P100',           ebayUsd: 350,  price: 40648,    short: '16 GB HBM2 · 250 W',   ticketSpec: '16 GB HBM2 · 3584 CUDA cores · EPS‑12V',  img: 'assets/plates/real-p100.png',     alt: 'Photo of an NVIDIA Tesla P100 HBM2 data-center GPU', fit: 'hbm2 bandwidth compute pascal ai memory eps' },
+    t4:         { id: 't4',         name: 'Tesla T4',             ebayUsd: 700,  price: 80296,    short: '16 GB GDDR6 · 70 W',   ticketSpec: '16 GB GDDR6 · 2560 CUDA cores',           img: 'assets/plates/real-t4.png',       alt: 'Photo of an NVIDIA Tesla T4 low-profile data-center GPU', fit: 'low power low-profile transcoding small server inference turing tensor', studio: 'dark' },
+    k40:        { id: 'k40',        name: 'Tesla K40',            ebayUsd: 300,  price: 34984,    short: '12 GB GDDR5 · 245 W',  ticketSpec: '12 GB GDDR5 · 2880 CUDA cores',           img: 'assets/plates/real-k40.png',      alt: 'Photo of an NVIDIA Tesla K40 data-center GPU', fit: 'kepler budget cuda learning legacy' },
+    m40:        { id: 'm40',        name: 'Tesla M40 24GB',       ebayUsd: 120,  price: 14593.6,  short: '24 GB GDDR5 · 250 W',  ticketSpec: '24 GB GDDR5 · 3072 CUDA cores · EPS‑12V', img: 'assets/plates/real-m40.png',      alt: 'Photo of an NVIDIA Tesla M40 24GB data-center GPU', fit: 'maxwell 24 gb llm homelab budget eps' },
+    p6:         { id: 'p6',         name: 'Tesla P6',             ebayUsd: 400,  price: 46312,    short: '16 GB GDDR5 · 90 W',   ticketSpec: '16 GB GDDR5 · 2048 CUDA cores · MXM 3.1', img: 'assets/plates/real-p6.png',       alt: 'Photo of an NVIDIA Tesla P6 MXM 3.1 blade GPU', fit: 'pascal blade server vdi low power 90w mxm' },
+    v100_16:    { id: 'v100_16',    name: 'Tesla V100 16GB',      ebayUsd: 500,  price: 57640,    short: '16 GB HBM2 · 250 W',   ticketSpec: '16 GB HBM2 · 5120 CUDA cores · EPS‑12V',  img: 'assets/plates/real-v100.png',     alt: 'NVIDIA Tesla V100 16GB HBM2 data-center GPU', fit: 'volta hbm2 tensor ai training inference eps' },
+    v100_32:    { id: 'v100_32',    name: 'Tesla V100 32GB',      ebayUsd: 1400, price: 159592,   short: '32 GB HBM2 · 250 W',   ticketSpec: '32 GB HBM2 · 5120 CUDA cores · EPS‑12V',  img: 'assets/plates/real-v100.png',     alt: 'NVIDIA Tesla V100 32GB HBM2 data-center GPU', fit: 'volta hbm2 32gb tensor ai training llm hpc eps' },
+    a10:        { id: 'a10',        name: 'NVIDIA A10',           ebayUsd: 5000, price: 567400,   short: '24 GB GDDR6 · 150 W',  ticketSpec: '24 GB GDDR6 · 9216 CUDA cores',           img: 'assets/plates/real-a10.png',      alt: 'Photo of an NVIDIA A10 24GB data-center GPU', fit: 'ampere 24 gb virtual workstation graphics ai inference', studio: 'light' },
+    l4:         { id: 'l4',         name: 'NVIDIA L4',            ebayUsd: 7000, price: 793960,   short: '24 GB GDDR6 · 72 W',   ticketSpec: '24 GB GDDR6 · 7424 CUDA cores',           img: 'assets/plates/real-l4.png',       alt: 'Photo of an NVIDIA L4 low-profile data-center GPU', fit: 'ada lovelace 24 gb low power low-profile ai video', studio: 'dark' },
+    a40:        { id: 'a40',        name: 'NVIDIA A40',           ebayUsd: 7500, price: 850600,   short: '48 GB GDDR6 · 300 W',  ticketSpec: '48 GB GDDR6 · 10752 CUDA cores · EPS‑12V',img: 'assets/plates/real-a40.png',      alt: 'Photo of an NVIDIA A40 48GB data-center GPU', fit: 'ampere 48 gb rendering simulation llm ai eps', studio: 'light' },
+    a100:       { id: 'a100',       name: 'NVIDIA A100 40GB',     ebayUsd: 5500, price: 624040,   short: '40 GB HBM2 · 250 W',   ticketSpec: '40 GB HBM2 · 6912 CUDA cores · EPS‑12V',  img: 'assets/plates/real-a100.png',     alt: 'NVIDIA A100 40GB HBM2 data-center GPU', fit: 'ampere hbm2 40 gb enterprise ai training hpc eps' },
+    p100_sxm:   { id: 'p100_sxm',   name: 'Tesla P100 SXM2 16GB', ebayUsd: null, price: null,     short: 'SXM2 · 16 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 16 GB HBM2 · 3584 CUDA cores', img: 'assets/plates/real-p100.png', alt: 'Tesla P100 SXM2 16GB data-center GPU', fit: 'sxm2 p100 hbm2 adapter' },
+    v100_sxm16: { id: 'v100_sxm16', name: 'Tesla V100 SXM2 16GB', ebayUsd: null, price: null,     short: 'SXM2 · 16 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 16 GB HBM2 · 5120 CUDA cores', img: 'assets/plates/real-v100.png', alt: 'Tesla V100 SXM2 16GB data-center GPU', fit: 'sxm2 v100 volta hbm2 adapter' },
+    v100_sxm32: { id: 'v100_sxm32', name: 'Tesla V100 SXM2 32GB', ebayUsd: null, price: null,     short: 'SXM2 · 32 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 32 GB HBM2 · 5120 CUDA cores', img: 'assets/plates/real-v100.png', alt: 'Tesla V100 SXM2 32GB data-center GPU', fit: 'sxm2 v100 volta 32gb hbm2 llm adapter' },
+    sxm_pcie:   { id: 'sxm_pcie',   name: 'SXM2 to PCIe Adapter', ebayUsd: 180,  price: 21390.4,  short: 'Carrier board + heatsink kit', ticketSpec: 'Converts SXM2 P100/V100 to PCIe x16', img: 'assets/plates/real-sxm_pcie.png', alt: 'SXM2 to PCIe adapter board kit', fit: 'sxm2 pcie adapter converter board kit' },
+    ycable:     { id: 'ycable',     name: 'NVIDIA EPS Y-Cable',   ebayUsd: 20,   price: 3265.6,   short: 'SKU 0300-0571-0000',   ticketSpec: 'Dual 8-pin PCIe → single 8-pin EPS',     img: 'assets/plates/real-ycable.png',   alt: 'NVIDIA dual PCIe to single EPS Y-cable', fit: 'nvidia y cable eps pcie power adapter dual 8-pin' }
   };
+
+  var TOTAL_ITEMS = Object.keys(PRODUCTS).length;
   var STORAGE_KEY = 'store-prakashian-basket-v1';
-  var FILTER_COPY = {
-    all: '', low: 'Low power (100 W or less)', '24gb': '24 GB of memory', lowprofile: 'Low-profile cards', budget: 'Under ₹25,000'
-  };
   var cart = loadCart();
   var selectedId = 'p40';
-  var activeFilter = 'all';
   var query = '';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
   var els = {
-    rows: $$('#rows .row'),
-    ticket: $('#ticket'), ticketName: $('#ticketName'), ticketSpec: $('#ticketSpec'), ticketPrice: $('#ticketPrice'), ticketAdd: $('#ticketAdd'),
-    gpuFeature: $('#gpuFeature'), platterDisc: $('#platterDisc'), eq: $('#eq'),
+    rowsWrap: $('#rowsWrap'), rowsContainer: $('#rows'),
+    rows: $$('#rows .row'), rowsEmpty: $('#rowsEmpty'), rowsEmptyQuery: $('#rowsEmptyQuery'),
+    tlCount: $('#tlCount'),
+    ticket: $('#ticket'), ticketName: $('#ticketName'), ticketSpec: $('#ticketSpec'),
+    ticketPrice: $('#ticketPrice'), ticketAdd: $('#ticketAdd'),
+    gpuFeatureWrap: $('#gpuFeatureWrap'), gpuFeature: $('#gpuFeature'),
+    platterDisc: $('#platterDisc'), eq: $('#eq'),
     basketBtn: $('#basketBtn'), basketCount: $('#basketCount'),
-    drawer: $('#drawer'), backdrop: $('#drawerBackdrop'), drawerBody: $('#drawerBody'), drawerFoot: $('#drawerFoot'),
-    drawerCount: $('#drawerCount'), drawerTotal: $('#drawerTotal'), drawerClose: $('#drawerClose'), checkoutBtn: $('#checkoutBtn'),
-    toast: $('#toast'), searchInput: $('#searchInput'), searchForm: $('#searchForm'),
-    cards: $$('.card'), chips: $$('.chip'), resultCount: $('#resultCount'), filterNote: $('#filterNote'), emptyState: $('#emptyState'),
-    compareRows: $$('table.compare tbody tr'), homeBtn: $('#homeBtn'),
-    highlightedName: $('#highlightedName'),
+    drawer: $('#drawer'), backdrop: $('#drawerBackdrop'),
+    drawerBody: $('#drawerBody'), drawerFoot: $('#drawerFoot'),
+    drawerCount: $('#drawerCount'), drawerTotal: $('#drawerTotal'),
+    drawerClose: $('#drawerClose'), checkoutBtn: $('#checkoutBtn'), clearCartBtn: $('#clearCartBtn'),
+    toast: $('#toast'),
+    searchInput: $('#searchInput'), searchClear: $('#searchClear'), searchForm: $('#searchForm'),
+    compareRows: $$('table.compare tbody tr[data-row]'), cmpEmpty: $('#cmpEmpty'),
+    homeBtn: $('#homeBtn'), highlightedName: $('#highlightedName'), jumpToPlatter: $('#jumpToPlatter')
   };
+
   var lastFocus = null;
   var toastTimer = 0;
+  var spinTimer = 0;
   var eqTimer = 0;
 
   function formatINR(n) {
@@ -899,6 +1918,11 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
       return '₹' + num.toLocaleString('en-IN');
     }
   }
+
+  function escapeAttr(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
   function loadCart() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
@@ -907,22 +1931,33 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
       var clean = {};
       Object.keys(PRODUCTS).forEach(function (id) {
         var q = parsed && parsed[id];
-        if (typeof q === 'number' && q > 0 && PRODUCTS[id].price != null) clean[id] = Math.min(99, Math.floor(q));
+        if (typeof q === 'number' && q > 0 && PRODUCTS[id].price != null) {
+          clean[id] = Math.min(99, Math.floor(q));
+        }
       });
       return clean;
     } catch (err) { return {}; }
   }
+
   function saveCart() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (err) {}
   }
-  function cartCount() { return Object.keys(cart).reduce(function (n, id) { return n + cart[id]; }, 0); }
-  function cartSubtotal() { return Object.keys(cart).reduce(function (sum, id) { return sum + (PRODUCTS[id] ? PRODUCTS[id].price * cart[id] : 0); }, 0); }
+
+  function cartCount() {
+    return Object.keys(cart).reduce(function (n, id) { return n + cart[id]; }, 0);
+  }
+
+  function cartSubtotal() {
+    return Object.keys(cart).reduce(function (sum, id) {
+      return sum + (PRODUCTS[id] && PRODUCTS[id].price != null ? PRODUCTS[id].price * cart[id] : 0);
+    }, 0);
+  }
 
   function toast(message) {
     els.toast.textContent = message;
     els.toast.classList.add('is-on');
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () { els.toast.classList.remove('is-on'); }, 2200);
+    toastTimer = window.setTimeout(function () { els.toast.classList.remove('is-on'); }, 2400);
   }
 
   function spinPlatter() {
@@ -931,8 +1966,8 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
     void els.ticket.offsetWidth;
     els.ticket.classList.add('is-bumped');
     els.platterDisc.classList.add('is-spinning');
-    window.clearTimeout(eqTimer);
-    eqTimer = window.setTimeout(function () { els.platterDisc.classList.remove('is-spinning'); }, 1200);
+    window.clearTimeout(spinTimer);
+    spinTimer = window.setTimeout(function () { els.platterDisc.classList.remove('is-spinning'); }, 900);
   }
 
   function celebrate() {
@@ -941,10 +1976,20 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
     void els.eq.offsetWidth;
     els.eq.classList.add('is-dancing');
     window.clearTimeout(eqTimer);
-    eqTimer = window.setTimeout(function () {
-      els.eq.classList.remove('is-dancing');
-      els.platterDisc.classList.remove('is-spinning');
-    }, 1700);
+    eqTimer = window.setTimeout(function () { els.eq.classList.remove('is-dancing'); }, 1500);
+  }
+
+  function inquireWhatsApp(id) {
+    var p = PRODUCTS[id];
+    if (!p) return;
+    var msg = 'Hi store@prakashian, please share price & availability for ' + p.name + ' (' + p.short + ').';
+    window.open('https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+  }
+
+  function updateScrollFade() {
+    var scroller = els.rowsContainer;
+    var atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 6;
+    els.rowsWrap.classList.toggle('at-bottom', atBottom);
   }
 
   function selectProduct(id, opts) {
@@ -952,26 +1997,58 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
     if (!p) return;
     var changed = selectedId !== id;
     selectedId = id;
+
     els.rows.forEach(function (row) {
       var on = row.getAttribute('data-id') === id;
       row.classList.toggle('on', on);
       row.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on) { row.setAttribute('aria-label', row.getAttribute('aria-label').replace(/ — selected$/, '') + ' — selected'); }
-      else { row.setAttribute('aria-label', row.getAttribute('aria-label').replace(/ — selected$/, '')); }
+      var baseLabel = row.getAttribute('aria-label').replace(/ — selected$/, '');
+      row.setAttribute('aria-label', on ? baseLabel + ' — selected' : baseLabel);
+      if (on && opts && opts.scrollRow && row.style.display !== 'none') {
+        row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     });
-    els.cards.forEach(function (card) {
-      card.classList.toggle('is-selected', card.getAttribute('data-id') === id);
-    });
+
     els.compareRows.forEach(function (tr) {
-      tr.classList.toggle('hl', tr.getAttribute('data-row') === id);
+      var on = tr.getAttribute('data-row') === id;
+      tr.classList.toggle('hl', on);
+      var btn = tr.querySelector('.row-pick');
+      if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+
     if (els.highlightedName) els.highlightedName.textContent = p.name;
     els.ticketName.textContent = p.name;
     els.ticketSpec.textContent = p.ticketSpec;
-    els.ticketPrice.textContent = p.price == null ? 'Price unavailable' : formatINR(p.price);
-    els.ticketAdd.setAttribute('data-add', id);
+
+    if (p.price == null) {
+      els.ticketPrice.classList.add('is-unavail');
+      els.ticketPrice.innerHTML = 'Price on request<span class="price-sub">WhatsApp us for current quote</span>';
+      els.ticketAdd.classList.add('is-inquiry');
+      els.ticketAdd.removeAttribute('data-add');
+      els.ticketAdd.setAttribute('data-ask', id);
+      els.ticketAdd.innerHTML = SVG_CHAT + ' Ask on WhatsApp';
+      els.ticketAdd.setAttribute('aria-label', 'Ask price for ' + p.name + ' on WhatsApp');
+    } else {
+      els.ticketPrice.classList.remove('is-unavail');
+      els.ticketPrice.textContent = formatINR(p.price);
+      els.ticketAdd.classList.remove('is-inquiry');
+      els.ticketAdd.removeAttribute('data-ask');
+      els.ticketAdd.setAttribute('data-add', id);
+      els.ticketAdd.textContent = 'Add to basket';
+      els.ticketAdd.setAttribute('aria-label', 'Add ' + p.name + ' to basket');
+    }
+
+    if (p.studio) {
+      els.gpuFeatureWrap.classList.add('is-studio');
+      if (p.studio === 'dark') els.gpuFeatureWrap.setAttribute('data-bg', 'dark');
+      else els.gpuFeatureWrap.removeAttribute('data-bg');
+    } else {
+      els.gpuFeatureWrap.classList.remove('is-studio');
+      els.gpuFeatureWrap.removeAttribute('data-bg');
+    }
     els.gpuFeature.src = p.img;
     els.gpuFeature.alt = p.alt;
+
     if (changed && !(opts && opts.quiet)) spinPlatter();
     if (opts && opts.announce) toast(p.name + ' is now on the platter.');
   }
@@ -982,20 +2059,50 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
     els.basketCount.textContent = String(count);
     els.basketBtn.setAttribute('aria-label', 'Open basket, ' + count + (count === 1 ? ' item' : ' items'));
     els.drawerCount.textContent = count + (count === 1 ? ' item' : ' items');
-    els.drawerTotal.innerHTML = formatINR(cartSubtotal());
+    els.drawerTotal.textContent = formatINR(cartSubtotal());
     els.drawerFoot.hidden = count === 0;
+
     if (!count) {
-      els.drawerBody.innerHTML = '<div class="drawer-empty"><div class="disc" aria-hidden="true"></div><h3>Your basket is empty.</h3><p>Pick a card from the tracklist and add it here.</p><button class="btn" type="button" data-close-drawer>Back to tracklist</button></div>';
+      els.drawerBody.innerHTML =
+        '<div class="drawer-empty">' +
+          '<div class="disc" aria-hidden="true"></div>' +
+          '<h3>Your basket is empty.</h3>' +
+          '<p>Pick a card from the tracklist and add it here.</p>' +
+          '<button class="btn" type="button" data-close-drawer>Back to tracklist</button>' +
+          '<div class="drawer-empty-contact">' +
+            '<p>Need help choosing a GPU or PSU cable?</p>' +
+            '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
+              '<a class="btn-call" href="tel:+' + WA_PHONE + '">' + SVG_CALL + 'Call</a>' +
+              '<a class="btn-wa" href="https://wa.me/' + WA_PHONE + '" target="_blank" rel="noopener noreferrer">' + SVG_CHAT + 'WhatsApp</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
       return;
     }
+
     var html = '<ul class="cart-list">';
     ids.forEach(function (id) {
-      var p = PRODUCTS[id]; var q = cart[id];
-      html += '<li class="cart-item" data-cart-id="' + id + '">' +
-        '<span class="cart-thumb" aria-hidden="true"><img src="' + p.img + '" alt="" width="74" height="52"></span>' +
-        '<div class="cart-info"><b>' + p.name + '</b><span>' + p.short + '</span><strong>' + formatINR(p.price * q) + '</strong>' +
-        '<div class="qty"><button type="button" data-qty="-1" data-id="' + id + '" aria-label="Decrease ' + p.name + ' quantity">−</button><output aria-label="' + p.name + ' quantity">' + q + '</output><button type="button" data-qty="1" data-id="' + id + '" aria-label="Increase ' + p.name + ' quantity">+</button></div></div>' +
-        '<button class="cart-remove" type="button" data-remove="' + id + '" aria-label="Remove ' + p.name + ' from basket">Remove</button></li>';
+      var p = PRODUCTS[id];
+      var q = cart[id];
+      var studioCls = p.studio ? ' is-studio' : '';
+      var studioBg = p.studio === 'dark' ? ' data-bg="dark"' : '';
+      var linePrice = formatINR(p.price * q);
+      var unitNote = q > 1 ? '<small>(' + q + ' × ' + formatINR(p.price) + ')</small>' : '';
+      html +=
+        '<li class="cart-item" data-cart-id="' + escapeAttr(id) + '">' +
+          '<span class="cart-thumb' + studioCls + '"' + studioBg + ' aria-hidden="true"><img src="' + escapeAttr(p.img) + '" alt="" width="78" height="52"></span>' +
+          '<div class="cart-info">' +
+            '<b>' + escapeAttr(p.name) + '</b>' +
+            '<span>' + escapeAttr(p.short) + '</span>' +
+            '<strong>' + linePrice + unitNote + '</strong>' +
+            '<div class="qty">' +
+              '<button type="button" data-qty="-1" data-id="' + escapeAttr(id) + '" aria-label="Decrease ' + escapeAttr(p.name) + ' quantity">−</button>' +
+              '<output aria-label="' + escapeAttr(p.name) + ' quantity">' + q + '</output>' +
+              '<button type="button" data-qty="1" data-id="' + escapeAttr(id) + '" aria-label="Increase ' + escapeAttr(p.name) + ' quantity">+</button>' +
+            '</div>' +
+          '</div>' +
+          '<button class="cart-remove" type="button" data-remove="' + escapeAttr(id) + '" aria-label="Remove ' + escapeAttr(p.name) + ' from basket">Remove</button>' +
+        '</li>';
     });
     html += '</ul>';
     els.drawerBody.innerHTML = html;
@@ -1004,31 +2111,48 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
   function addToCart(id, btn) {
     var p = PRODUCTS[id];
     if (!p) return;
-    if (p.price == null) { toast(p.name + ' has no listed price.'); return; }
+    if (p.price == null) { inquireWhatsApp(id); return; }
     cart[id] = Math.min(99, (cart[id] || 0) + 1);
-    saveCart(); renderCart(); celebrate();
-    toast(p.name + ' added to basket · ' + formatINR(p.price) + '');
+    saveCart();
+    renderCart();
+    celebrate();
+    toast(p.name + ' added to basket · ' + formatINR(p.price));
     if (btn && btn.classList.contains('btn')) {
       var original = btn.getAttribute('data-label') || btn.textContent;
       btn.setAttribute('data-label', original);
       btn.textContent = 'Added ✓';
       btn.classList.add('is-added');
-      window.setTimeout(function () { btn.textContent = btn.getAttribute('data-label') || 'Add to basket'; btn.classList.remove('is-added'); }, 1200);
+      window.setTimeout(function () {
+        btn.textContent = btn.getAttribute('data-label') || 'Add to basket';
+        btn.classList.remove('is-added');
+      }, 1200);
     }
   }
+
   function setQty(id, delta) {
     if (!cart[id]) return;
     cart[id] += delta;
     if (cart[id] <= 0) delete cart[id];
-    saveCart(); renderCart();
+    saveCart();
+    renderCart();
   }
+
   function removeFromCart(id) {
     if (!cart[id]) return;
     var p = PRODUCTS[id];
-    delete cart[id]; saveCart(); renderCart();
+    delete cart[id];
+    saveCart();
+    renderCart();
     toast(p.name + ' removed from basket.');
   }
-  function clearCart() { cart = {}; saveCart(); renderCart(); }
+
+  function clearCart() {
+    if (!cartCount()) return;
+    cart = {};
+    saveCart();
+    renderCart();
+    toast('Basket cleared.');
+  }
 
   function openBasket(trigger) {
     lastFocus = trigger || document.activeElement;
@@ -1039,6 +2163,7 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
     document.body.style.overflow = 'hidden';
     window.setTimeout(function () { els.drawerClose.focus(); }, 30);
   }
+
   function closeBasket() {
     if (!els.drawer.classList.contains('is-open')) return;
     els.drawer.classList.remove('is-open');
@@ -1050,69 +2175,108 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
   }
 
   function checkout() {
-    var items = Object.keys(cart).map(function (id) { return { id: id, name: PRODUCTS[id].name, qty: cart[id], price: PRODUCTS[id].price }; });
+    var items = Object.keys(cart).map(function (id) {
+      return { id: id, name: PRODUCTS[id].name, qty: cart[id], price: PRODUCTS[id].price };
+    });
     if (!items.length) { toast('Your basket is empty.'); return; }
     var order = { items: items, subtotal: cartSubtotal(), currency: 'INR' };
     var result = typeof window.initRazorpay === 'function' ? window.initRazorpay(order) : null;
     if (result && result.ready) return;
     var lines = ['Hi store@prakashian, I would like to order:'];
-    items.forEach(function (it) { lines.push('- ' + it.qty + 'x ' + it.name + ' (' + formatINR(it.price * it.qty) + ')'); });
-    lines.push('Total: ' + formatINR(order.subtotal));
-    window.open('https://wa.me/917061792767?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    items.forEach(function (it) { lines.push('- ' + it.qty + '× ' + it.name + ' (' + formatINR(it.price * it.qty) + ')'); });
+    lines.push('Total: ' + formatINR(order.subtotal) + ' (incl. GST & ₹1,000 delivery)');
+    window.open('https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener,noreferrer');
   }
 
   function applyFilters() {
     var q = query.trim().toLowerCase();
+    var words = q ? q.split(/\s+/) : [];
+    var visibleCount = 0;
+
     els.rows.forEach(function (row) {
       var id = row.getAttribute('data-id');
       var p = PRODUCTS[id];
       if (!p) return;
       var haystack = (p.name + ' ' + p.short + ' ' + p.ticketSpec + ' ' + p.fit).toLowerCase();
-      var show = !q || q.split(/\s+/).every(function (word) { return haystack.indexOf(word) !== -1; });
+      var show = !words.length || words.every(function (w) { return haystack.indexOf(w) !== -1; });
       row.style.display = show ? '' : 'none';
+      if (show) visibleCount += 1;
     });
+
     els.compareRows.forEach(function (tr) {
       var id = tr.getAttribute('data-row');
       var p = PRODUCTS[id];
       if (!p) return;
       var haystack = (p.name + ' ' + p.short + ' ' + p.ticketSpec + ' ' + p.fit + ' ' + tr.textContent).toLowerCase();
-      var show = !q || q.split(/\s+/).every(function (word) { return haystack.indexOf(word) !== -1; });
+      var show = !words.length || words.every(function (w) { return haystack.indexOf(w) !== -1; });
       tr.style.display = show ? '' : 'none';
     });
+
+    els.searchClear.hidden = !q;
+    els.tlCount.textContent = q
+      ? (visibleCount + ' of ' + TOTAL_ITEMS + ' shown')
+      : (TOTAL_ITEMS + ' items · INR');
+
+    els.rowsEmpty.hidden = visibleCount > 0;
+    if (els.rowsEmptyQuery) els.rowsEmptyQuery.textContent = '“' + query.trim() + '”';
+    els.cmpEmpty.hidden = visibleCount > 0;
+    updateScrollFade();
+    return visibleCount;
+  }
+
+  function clearSearch() {
+    query = '';
+    els.searchInput.value = '';
+    applyFilters();
+    els.searchInput.focus();
   }
 
   function resetAll() {
-    query = ''; activeFilter = 'all';
+    query = '';
     els.searchInput.value = '';
     applyFilters();
-    selectProduct('p40');
+    selectProduct('p40', { quiet: true });
   }
 
-  function fitStage() {
-    var frame = document.getElementById('stageFrame');
-    if (!frame) return;
-    var hero = document.getElementById('top');
-    if (window.matchMedia('(min-width: 901px)').matches) {
-      var z = Math.min(window.innerWidth / 1440, window.innerHeight / 900);
-      frame.style.zoom = String(z);
-      if (hero) hero.style.setProperty('--hz', String(z));
-    } else {
-      frame.style.zoom = '';
-      if (hero) hero.style.removeProperty('--hz');
+  function compareByPrice(a, b, attr) {
+    var pA = PRODUCTS[a.getAttribute(attr)];
+    var pB = PRODUCTS[b.getAttribute(attr)];
+    if (pA.price == null) return pB.price == null ? pA.name.localeCompare(pB.name) : 1;
+    if (pB.price == null) return -1;
+    return pA.price - pB.price || pA.name.localeCompare(pB.name);
+  }
+
+  function sortPriceTables() {
+    els.rows.sort(function (a, b) { return compareByPrice(a, b, 'data-id'); });
+    els.rows.forEach(function (row, idx) {
+      row.querySelector('.no').textContent = String(idx + 1);
+      els.rowsContainer.insertBefore(row, els.rowsEmpty);
+    });
+    var tbody = els.compareRows[0] && els.compareRows[0].parentNode;
+    if (tbody) {
+      els.compareRows.sort(function (a, b) { return compareByPrice(a, b, 'data-row'); });
+      els.compareRows.forEach(function (row) { tbody.insertBefore(row, els.cmpEmpty); });
     }
   }
 
   /* Events */
   els.rows.forEach(function (row) {
     row.addEventListener('click', function (ev) {
-      if (ev.target.closest('[data-add]')) return;
+      if (ev.target.closest('[data-add], [data-ask]')) return;
       selectProduct(row.getAttribute('data-id'));
     });
     row.addEventListener('keydown', function (ev) {
       if (ev.target !== row) return;
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectProduct(row.getAttribute('data-id')); }
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        selectProduct(row.getAttribute('data-id'));
+      }
     });
   });
+
+  els.rowsContainer.addEventListener('scroll', updateScrollFade, { passive: true });
+  window.addEventListener('resize', updateScrollFade);
+
   document.addEventListener('click', function (ev) {
     var addBtn = ev.target.closest('[data-add]');
     if (addBtn) {
@@ -1120,81 +2284,104 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
       addToCart(addBtn.getAttribute('data-add'), addBtn);
       return;
     }
+    var askBtn = ev.target.closest('[data-ask]');
+    if (askBtn) {
+      ev.stopPropagation();
+      inquireWhatsApp(askBtn.getAttribute('data-ask'));
+      return;
+    }
+    var clearBtn = ev.target.closest('[data-clear-search]');
+    if (clearBtn) {
+      clearSearch();
+      return;
+    }
     var qtyBtn = ev.target.closest('[data-qty]');
     if (qtyBtn) {
       var id = qtyBtn.getAttribute('data-id');
-      var before = cart[id] || 0;
-      setQty(id, Number(qtyBtn.getAttribute('data-qty')));
-      if ((cart[id] || 0) !== before) {
-        var focusSel = '.cart-item[data-cart-id="' + CSS.escape(id) + '"] ';
-        var next = $(focusSel + '[data-qty="' + qtyBtn.getAttribute('data-qty') + '"]');
+      var delta = qtyBtn.getAttribute('data-qty');
+      setQty(id, Number(delta));
+      if (cart[id]) {
+        var safeId = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(id) : id;
+        var next = $('.cart-item[data-cart-id="' + safeId + '"] [data-qty="' + delta + '"]');
         if (next) next.focus();
+      } else {
+        var fallback = $('.cart-remove') || els.drawerClose;
+        if (fallback) fallback.focus();
       }
       return;
     }
     var removeBtn = ev.target.closest('[data-remove]');
     if (removeBtn) {
-      var rid = removeBtn.getAttribute('data-remove');
-      removeFromCart(rid);
-      var nextFocus = $('.cart-remove') || els.drawerClose;
+      removeFromCart(removeBtn.getAttribute('data-remove'));
+      var nextFocus = $('.cart-remove') || $('[data-close-drawer]') || els.drawerClose;
       if (nextFocus) nextFocus.focus();
       return;
     }
-    if (ev.target.closest('[data-close-drawer]')) { closeBasket(); return; }
-    var card = ev.target.closest('.card');
-    if (card && !ev.target.closest('button')) { selectProduct(card.getAttribute('data-id'), { announce: true }); return; }
-    var crow = ev.target.closest('table.compare tbody tr');
-    if (crow && !ev.target.closest('a')) { selectProduct(crow.getAttribute('data-row'), { announce: true }); }
+    if (ev.target.closest('[data-close-drawer]')) {
+      closeBasket();
+      return;
+    }
+    var pickBtn = ev.target.closest('[data-pick]');
+    if (pickBtn) {
+      selectProduct(pickBtn.getAttribute('data-pick'), { announce: true, scrollRow: true });
+      return;
+    }
+    var crow = ev.target.closest('table.compare tbody tr[data-row]');
+    if (crow && !ev.target.closest('a, button')) {
+      selectProduct(crow.getAttribute('data-row'), { announce: true, scrollRow: true });
+    }
   });
-  els.chips.forEach(function (chip) {
-    chip.addEventListener('click', function () { activeFilter = chip.getAttribute('data-filter'); applyFilters(); });
+
+  els.searchInput.addEventListener('input', function () {
+    query = els.searchInput.value;
+    applyFilters();
   });
-  if (els.clearFilters) els.clearFilters.addEventListener('click', function () { resetAll(); els.searchInput.focus(); });
-  els.searchInput.addEventListener('input', function () { query = els.searchInput.value; applyFilters(); });
+  els.searchClear.addEventListener('click', clearSearch);
   els.searchForm.addEventListener('submit', function (ev) {
-    ev.preventDefault(); query = els.searchInput.value; applyFilters();
-    document.getElementById('compare').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    ev.preventDefault();
+    query = els.searchInput.value;
+    var count = applyFilters();
+    if (count > 0) {
+      document.getElementById('compare').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      toast('No cards match “' + query.trim() + '”.');
+    }
   });
+
   els.basketBtn.addEventListener('click', function () { openBasket(els.basketBtn); });
   els.drawerClose.addEventListener('click', closeBasket);
   els.backdrop.addEventListener('click', closeBasket);
   els.checkoutBtn.addEventListener('click', checkout);
-  els.homeBtn.addEventListener('click', function () {
-    resetAll(); closeBasket();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    toast('Back to the platter — filters cleared.');
+  els.clearCartBtn.addEventListener('click', function () {
+    clearCart();
+    var backBtn = $('[data-close-drawer]') || els.drawerClose;
+    if (backBtn) backBtn.focus();
   });
+  els.jumpToPlatter.addEventListener('click', function () {
+    document.getElementById('top').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  els.homeBtn.addEventListener('click', function () {
+    resetAll();
+    closeBasket();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast('Back to the platter — search cleared.');
+  });
+
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && els.drawer.classList.contains('is-open')) { ev.preventDefault(); closeBasket(); return; }
+    if (ev.key === 'Escape' && els.drawer.classList.contains('is-open')) {
+      ev.preventDefault();
+      closeBasket();
+      return;
+    }
     if (ev.key === 'Tab' && els.drawer.classList.contains('is-open')) {
-      var focusables = $$('button, [href], input, [tabindex]:not([tabindex="-1"])', els.drawer).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+      var focusables = $$('button, [href], input, [tabindex]:not([tabindex="-1"])', els.drawer)
+        .filter(function (el) { return !el.disabled && el.offsetParent !== null; });
       if (!focusables.length) return;
       var first = focusables[0], last = focusables[focusables.length - 1];
       if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
       else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
     }
   });
-  window.addEventListener('resize', fitStage);
-
-  function compareByPrice(a, b, attribute) {
-    var productA = PRODUCTS[a.getAttribute(attribute)];
-    var productB = PRODUCTS[b.getAttribute(attribute)];
-    var priceA = productA.price;
-    var priceB = productB.price;
-    if (priceA == null) return priceB == null ? productA.name.localeCompare(productB.name) : 1;
-    if (priceB == null) return -1;
-    return priceA - priceB || productA.name.localeCompare(productB.name);
-  }
-  function sortPriceTables() {
-    var rows = $('#rows');
-    els.rows.sort(function (a, b) { return compareByPrice(a, b, 'data-id'); });
-    els.rows.forEach(function (row, index) {
-      row.querySelector('.no').textContent = String(index + 1);
-      rows.appendChild(row);
-    });
-    els.compareRows.sort(function (a, b) { return compareByPrice(a, b, 'data-row'); });
-    els.compareRows.forEach(function (row) { row.parentNode.appendChild(row); });
-  }
 
   window.StorePrakashian = {
     products: PRODUCTS,
@@ -1211,14 +2398,12 @@ table.compare td.pric { font-family: var(--font-display); font-weight: 800; font
     checkout: checkout,
     resetFilters: resetAll
   };
-  window.initRazorpay = function initRazorpay(order) {
-    /* Optional Razorpay checkout hook. Falls back to WhatsApp order when not initialized. */
+  window.initRazorpay = function initRazorpay() {
     return { ready: false, reason: 'Use WhatsApp order checkout.' };
   };
 
   sortPriceTables();
-  fitStage();
-  selectProduct(selectedId);
+  selectProduct(selectedId, { quiet: true });
   renderCart();
   applyFilters();
 })();
