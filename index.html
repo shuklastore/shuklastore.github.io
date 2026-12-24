@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="store@prakashian">
 <meta property="og:title" content="store@prakashian — Used data-center GPUs">
-<meta property="og:description" content="Used NVIDIA Tesla and data-center GPUs, SXM2-to-PCIe adapters, and EPS power cables in India. Compare specs side by side and order on WhatsApp.">
+<meta property="og:description" content="Used NVIDIA Tesla and data-center GPUs, SXM2-to-PCIe adapters, and EPS power cables in India. Order on WhatsApp.">
 <meta property="og:url" content="https://shuklastore.github.io/">
 <meta property="og:image" content="https://shuklastore.github.io/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -118,7 +118,6 @@ a { color: inherit; text-underline-offset: 3px; }
 .topbar :focus-visible,
 .site-footer :focus-visible,
 .tracklist :focus-visible,
-.panel :focus-visible,
 .drawer :focus-visible,
 .ticket :focus-visible { outline-color: var(--purple-deep); }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -683,231 +682,9 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
 }
 .eq.is-dancing span { animation: eq-bounce .58s cubic-bezier(.3, .9, .35, 1) calc(var(--i, 0) * 18ms) 2 alternate; }
 
-/* ---------- Storefront below the first viewport ---------- */
-.store {
-  position: relative;
-  background:
-    radial-gradient(ellipse 70% 40% at 85% 6%, #7a3dba 0%, transparent 62%),
-    radial-gradient(ellipse 60% 36% at 8% 42%, #62299f 0%, transparent 65%),
-    linear-gradient(#2d0f52 0%, #2a0d4d 48%, #1d0838 100%);
-}
-.store::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(#fff 1px, transparent 1.5px);
-  background-size: 56px 56px; opacity: .08;
-}
-.store > * { position: relative; }
-.wrap { width: min(1280px, 100% - 48px); margin-inline: auto; }
-.section { padding: 72px 0 24px; }
-.sec-head {
-  display: flex; align-items: flex-end; justify-content: space-between;
-  gap: 24px; margin-bottom: 26px; flex-wrap: wrap;
-}
-.sec-head h2 {
-  font-family: var(--font-display); font-weight: 800;
-  font-size: clamp(34px, 4.2vw, 52px); line-height: 1.02;
-  letter-spacing: -.02em; margin: 0; color: #fff;
-  text-shadow: 0 4px 0 #1a0736, 0 8px 0 var(--purple-rim);
-}
-.sec-head h2 mark { background: none; color: #ffe05a; }
-.sec-head p {
-  margin: 12px 0 0; max-width: 56ch;
-  font-size: 16.5px; line-height: 1.5; font-weight: 700; color: #ecdbfb;
-}
-.sec-note {
-  flex: none; max-width: 340px;
-  background: rgba(255, 255, 255, .1);
-  border: 2px solid rgba(255, 255, 255, .24);
-  border-radius: 18px; padding: 12px 16px;
-  font-size: 13.5px; line-height: 1.45; font-weight: 700; color: #f4e6ff;
-}
-.sec-note b { color: #ffe05a; font-weight: 900; }
-.sec-note-btn {
-  display: inline-flex; align-items: center; gap: 5px;
-  margin-top: 6px; padding: 0; border: 0; background: none;
-  color: #ffe05a; font-weight: 900; font-size: 13px;
-  text-decoration: underline; text-underline-offset: 3px;
-}
-.sec-note-btn:hover { color: #fff; }
-
-/* Compare panel */
-.panel {
-  background: linear-gradient(var(--cream-hi), var(--cream));
-  color: var(--purple-ink);
-  border: 4px solid var(--purple-rim);
-  border-radius: 28px;
-  box-shadow: var(--shadow-card);
-  padding: 26px 26px 22px;
-}
-.panel-top {
-  display: flex; align-items: flex-end; justify-content: space-between;
-  gap: 16px 20px; flex-wrap: wrap; margin-bottom: 16px;
-}
-.panel-top h3 {
-  font-family: var(--font-display); font-weight: 800;
-  font-size: clamp(24px, 2.6vw, 30px); line-height: 1.05;
-  margin: 0; color: var(--purple-title);
-}
-.panel-top p { margin: 5px 0 0; font-size: 14px; font-weight: 700; color: #5f4733; }
-.legend {
-  display: flex; gap: 12px 16px; flex-wrap: wrap;
-  font-size: 12px; font-weight: 800; color: #5a4230;
-}
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i {
-  width: 12px; height: 12px; border-radius: 4px; display: inline-block;
-  background: var(--yellow); border: 2px solid var(--orange-shadow);
-}
-.legend i.alt { background: linear-gradient(90deg, #8fdc26, #4b9c0b); border-color: #3f7e07; }
-.scroll-hint {
-  display: none; margin: 0 0 8px;
-  font-size: 12px; font-weight: 900; color: var(--purple-muted);
-}
-.table-scroll {
-  overflow-x: auto; border-radius: 16px;
-  border: 2px solid var(--cream-edge); background: #fff;
-  scrollbar-color: #b493da #f2e8d5; scrollbar-width: thin;
-}
-table.compare {
-  width: 100%; border-collapse: separate; border-spacing: 0;
-  min-width: 760px; font-size: 14px;
-}
-table.compare caption {
-  position: absolute; width: 1px; height: 1px;
-  overflow: hidden; clip: rect(0 0 0 0);
-}
-table.compare th, table.compare td {
-  text-align: left; padding: 12px 14px;
-  border-bottom: 1.5px solid #efe4d0; vertical-align: middle;
-}
-table.compare thead th {
-  background: #f4e8d3;
-  font-size: 11px; font-weight: 900;
-  letter-spacing: .09em; text-transform: uppercase;
-  color: #5b407d; white-space: nowrap;
-  border-bottom: 2px solid #dfcfa9;
-}
-table.compare thead th:first-child,
-table.compare tbody th {
-  position: sticky; left: 0; z-index: 2;
-}
-table.compare thead th:first-child { z-index: 3; }
-table.compare tbody th {
-  background: #fff;
-  font-family: var(--font-display); font-size: 17px; font-weight: 800;
-  color: #2a1249; white-space: nowrap;
-  border-right: 1px solid #f0e6d2;
-}
-table.compare tbody tr td { background: #fff; }
-table.compare tbody tr:last-child th,
-table.compare tbody tr:last-child td { border-bottom: 0; }
-.row-pick {
-  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px;
-  border: 0; background: none; padding: 2px 0; text-align: left;
-  color: inherit; font: inherit; cursor: pointer;
-}
-.row-pick:hover .pick-name { text-decoration: underline; text-underline-offset: 3px; }
-.req-badge {
-  display: inline-flex; align-items: center;
-  font-family: var(--font-body); font-size: 10px; font-weight: 900;
-  letter-spacing: .06em; text-transform: uppercase;
-  padding: 2px 7px; border-radius: 999px; line-height: 1.3;
-}
-.req-badge.eps { background: #f8d4d4; color: #7e1414; border: 1px solid #d98282; }
-.req-badge.sxm { background: #d4e6ff; color: #123175; border: 1px solid #75a8ea; }
-.req-badge.sel { background: #3b1768; color: #ffe05a; border: 1px solid #2b0f4d; }
-.pick-badges { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-table.compare tbody tr[data-power="eps"] th,
-table.compare tbody tr[data-power="eps"] td { background: #fff3f3; }
-table.compare tbody tr[data-power="eps"] th { color: var(--eps-ink); }
-table.compare tbody tr[data-power="sxm"] th,
-table.compare tbody tr[data-power="sxm"] td { background: #f0f6ff; }
-table.compare tbody tr[data-power="sxm"] th { color: var(--sxm-ink); }
-table.compare tbody tr.hl th,
-table.compare tbody tr.hl td,
-table.compare tbody tr.hl[data-power="eps"] th,
-table.compare tbody tr.hl[data-power="eps"] td,
-table.compare tbody tr.hl[data-power="sxm"] th,
-table.compare tbody tr.hl[data-power="sxm"] td {
-  background: #fff2b2;
-  color: #3a2100;
-  box-shadow: inset 0 2px 0 #d9a016, inset 0 -2px 0 #d9a016;
-}
-table.compare tbody tr.hl th { color: #2b1349; }
-table.compare tbody tr:hover th,
-table.compare tbody tr:hover td { filter: brightness(.98); }
-table.compare td.num {
-  font-weight: 800; font-variant-numeric: tabular-nums;
-  white-space: nowrap; color: #362057;
-}
-table.compare td.num small { font-weight: 700; color: #634d7a; }
-table.compare td.use { font-weight: 700; color: #473561; min-width: 185px; }
-table.compare td.pric {
-  font-family: var(--font-display); font-weight: 800; font-size: 17px;
-  white-space: nowrap; color: #2a1249; font-variant-numeric: tabular-nums;
-}
-table.compare td.pric.inr { color: #1f3d06; }
-table.compare td.pric .is-onreq {
-  font-family: var(--font-body); font-size: 12.5px; font-weight: 800; color: var(--sxm-ink);
-}
-table.compare .cmp-empty td {
-  text-align: center; padding: 28px 16px; background: #fffdf7;
-  font-weight: 800; color: var(--purple-muted);
-}
-.power-cell { display: flex; align-items: center; gap: 9px; white-space: nowrap; font-weight: 800; }
-.power-bar {
-  width: 54px; height: 9px; border-radius: 999px;
-  background: #e9dec7; overflow: hidden; flex: none;
-}
-.power-bar i {
-  display: block; height: 100%; width: var(--w);
-  border-radius: 999px; background: linear-gradient(90deg, #8fdc26, #4b9c0b);
-}
-.power-bar.hot i { background: linear-gradient(90deg, #ffd23f, #e88600); }
-.table-foot {
-  margin: 12px 0 0; font-size: 12.5px; font-weight: 800; color: var(--purple-muted);
-}
-
-/* Guides grid — outside .panel (no nested cards) */
-.guides-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 26px;
-}
-.guide-card {
-  border-radius: 24px;
-  padding: 22px 24px;
-  border: 3px solid var(--purple-rim);
-  box-shadow: 0 6px 0 #1f083d, 0 16px 26px rgba(10, 2, 26, .42);
-  color: var(--purple-ink);
-}
-.guide-card.modes { background: linear-gradient(#fbf5ff, #f1e4ff); }
-.guide-card.power { background: linear-gradient(#fffaf0, #ffefbf); }
-.guide-card h3 {
-  display: flex; align-items: center; gap: 9px;
-  margin: 0 0 10px;
-  font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.1;
-  color: var(--purple-title);
-}
-.guide-card.power h3 { color: var(--ink-brown); }
-.guide-card p {
-  margin: 0 0 9px; font-size: 14px; line-height: 1.56;
-  font-weight: 700; color: #3c2957;
-}
-.guide-card p:last-child { margin-bottom: 0; }
-.guide-card.power p { color: #472d00; }
-.guide-card code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12.5px; background: rgba(53, 16, 99, .1);
-  padding: 1px 6px; border-radius: 6px; color: #2b1050;
-}
-.guide-card b.tag-eps { color: var(--eps-ink); }
-.guide-card b.tag-sxm { color: var(--sxm-ink); }
-
 /* ---------- Footer ---------- */
 .site-footer {
-  position: relative; margin-top: 68px;
+  position: relative; margin-top: 0;
   background: linear-gradient(var(--lime-hi) 0%, var(--lime) 48%, var(--lime-deep) 100%);
   color: var(--lime-ink);
   border-top: 4px solid var(--purple-rim);
@@ -1217,25 +994,12 @@ table.compare .cmp-empty td {
   }
   .row-price.is-ask { font-size: 11px; padding: 2px 8px; }
   .row .plus { grid-area: plus; width: 42px; height: 42px; }
-  .guides-grid { grid-template-columns: 1fr; }
   .footer-in { grid-template-columns: 1fr 1fr; gap: 26px; }
   .eq { height: 44px; padding: 0 12px 6px; gap: 5px; }
 }
-@media (max-width: 860px) {
-  .scroll-hint { display: block; }
-}
 @media (max-width: 640px) {
-  .wrap, .footer-in { width: calc(100% - 28px); }
-  .section { padding: 48px 0 16px; }
-  .sec-head { margin-bottom: 18px; gap: 12px; }
-  .sec-head p { font-size: 15px; }
-  .sec-note { max-width: none; width: 100%; font-size: 13px; }
-  .panel { padding: 18px 14px 16px; border-radius: 22px; }
-  .guide-card { padding: 18px 18px; border-radius: 20px; }
-  .guide-card h3 { font-size: 20px; }
-  .footer-in { grid-template-columns: 1fr; gap: 22px; padding: 30px 0 24px; }
+  .footer-in { width: calc(100% - 28px); grid-template-columns: 1fr; gap: 22px; padding: 30px 0 24px; }
   .footer-legal { flex-direction: column; gap: 6px; }
-  .site-footer { margin-top: 48px; }
 }
 @media (max-width: 420px) {
   .topbar-in { gap: 8px 8px; }
@@ -1269,7 +1033,7 @@ table.compare .cmp-empty td {
 </style>
 </head>
 <body>
-<a class="skip-link" href="#compare">Skip to spec comparison</a>
+<a class="skip-link" href="#rows">Skip to GPU tracklist</a>
 
 <header class="topbar">
   <div class="topbar-in">
@@ -1298,7 +1062,7 @@ table.compare .cmp-empty td {
       <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" hidden>
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
       </button>
-      <button class="search-go" type="submit" aria-label="Search and jump to comparison table">
+      <button class="search-go" type="submit" aria-label="Search GPU tracklist">
         <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </button>
     </form>
@@ -1505,262 +1269,6 @@ table.compare .cmp-empty td {
   </div>
 </div>
 
-<div class="store" id="store">
-  <section class="section" id="compare" aria-labelledby="compareTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 id="compareTitle">Compare the <mark>rack.</mark></h2>
-          <p>The numbers that matter before you pick a track: consumer die match, memory, compute, power draw, and what each card costs in USD and INR.</p>
-        </div>
-        <div class="sec-note" id="highlightedNote" aria-live="polite">
-          <b>Selected card:</b> <span id="highlightedName">Tesla P40</span>
-          <div><button class="sec-note-btn" id="jumpToPlatter" type="button">View on the platter ↑</button></div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-top">
-          <div>
-            <h3>20 items, one table</h3>
-            <p>INR price = USD × ₹96 × 1.18 (18% GST) + ₹1,000 delivery.</p>
-          </div>
-          <div class="legend" aria-hidden="true">
-            <span><i></i> 150–300 W card</span>
-            <span><i class="alt"></i> 70–90 W card</span>
-          </div>
-        </div>
-
-        <p class="scroll-hint" aria-hidden="true">Swipe sideways to see all specs &amp; prices →</p>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="GPU comparison table, scroll sideways if needed">
-          <table class="compare">
-            <caption>Comparison of data-center GPUs, SXM2 adapters, and power cables at store@prakashian: die, memory, CUDA cores, power draw, USD reference price, and INR landed price</caption>
-            <thead>
-              <tr>
-                <th scope="col">Card</th>
-                <th scope="col">Die · Consumer eq.</th>
-                <th scope="col">Memory</th>
-                <th scope="col">CUDA cores</th>
-                <th scope="col">Power draw</th>
-                <th scope="col">USD price</th>
-                <th scope="col">INR price</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-row="k40">
-                <th scope="row"><button class="row-pick" type="button" data-pick="k40"><span class="pick-name">Tesla K40</span></button></th>
-                <td class="use">GK110 · GTX 780 Ti / Titan Black</td>
-                <td class="num">12 GB GDDR5</td>
-                <td class="num">2880</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:82%"></i></span>245 W</span></td>
-                <td class="pric">$300</td>
-                <td class="pric inr">₹34,984</td>
-              </tr>
-              <tr data-row="m60" data-power="eps">
-                <th scope="row"><button class="row-pick" type="button" data-pick="m60"><span class="pick-name">Tesla M60</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
-                <td class="use">2× GM204 · Dual GTX 980</td>
-                <td class="num">16 GB GDDR5 <small>(2× 8 GB)</small></td>
-                <td class="num">4096</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:100%"></i></span>300 W</span></td>
-                <td class="pric">$110</td>
-                <td class="pric inr">₹13,460.80</td>
-              </tr>
-              <tr data-row="k80" data-power="eps">
-                <th scope="row"><button class="row-pick" type="button" data-pick="k80"><span class="pick-name">Tesla K80</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
-                <td class="use">2× GK210 · Dual Titan Z class</td>
-                <td class="num">24 GB GDDR5 <small>(2× 12 GB)</small></td>
-                <td class="num">4992</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:100%"></i></span>300 W</span></td>
-                <td class="pric">$200</td>
-                <td class="pric inr">₹23,656</td>
-              </tr>
-              <tr data-row="p4">
-                <th scope="row"><button class="row-pick" type="button" data-pick="p4"><span class="pick-name">Tesla P4</span></button></th>
-                <td class="use">GP104 · GTX 1070 / 1080</td>
-                <td class="num">8 GB GDDR5</td>
-                <td class="num">2560</td>
-                <td><span class="power-cell"><span class="power-bar" aria-hidden="true"><i style="--w:25%"></i></span>75 W</span></td>
-                <td class="pric">$120</td>
-                <td class="pric inr">₹14,593.60</td>
-              </tr>
-              <tr data-row="p100_sxm" data-power="sxm">
-                <th scope="row"><button class="row-pick" type="button" data-pick="p100_sxm"><span class="pick-name">Tesla P100 SXM2 16GB</span><span class="pick-badges"><span class="req-badge sxm">SXM2</span></span></button></th>
-                <td class="use">GP100 · No consumer eq. (HBM2)</td>
-                <td class="num">16 GB HBM2</td>
-                <td class="num">3584</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:100%"></i></span>300 W</span></td>
-                <td class="pric"><span class="is-onreq">On request</span></td>
-                <td class="pric"><span class="is-onreq">Ask price</span></td>
-              </tr>
-              <tr data-row="p6">
-                <th scope="row"><button class="row-pick" type="button" data-pick="p6"><span class="pick-name">Tesla P6</span></button></th>
-                <td class="use">GP104 · GTX 1070 / 1080 Max-Q</td>
-                <td class="num">16 GB GDDR5</td>
-                <td class="num">2048</td>
-                <td><span class="power-cell"><span class="power-bar" aria-hidden="true"><i style="--w:30%"></i></span>90 W</span></td>
-                <td class="pric">$400</td>
-                <td class="pric inr">₹46,312</td>
-              </tr>
-              <tr data-row="v100_sxm16" data-power="sxm">
-                <th scope="row"><button class="row-pick" type="button" data-pick="v100_sxm16"><span class="pick-name">Tesla V100 SXM2 16GB</span><span class="pick-badges"><span class="req-badge sxm">SXM2</span></span></button></th>
-                <td class="use">GV100 · Titan V</td>
-                <td class="num">16 GB HBM2</td>
-                <td class="num">5120</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:100%"></i></span>300 W</span></td>
-                <td class="pric"><span class="is-onreq">On request</span></td>
-                <td class="pric"><span class="is-onreq">Ask price</span></td>
-              </tr>
-              <tr data-row="m40" data-power="eps">
-                <th scope="row"><button class="row-pick" type="button" data-pick="m40"><span class="pick-name">Tesla M40 24GB</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
-                <td class="use">GM200 · GTX 980 Ti / Titan X</td>
-                <td class="num">24 GB GDDR5</td>
-                <td class="num">3072</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:83%"></i></span>250 W</span></td>
-                <td class="pric">$120</td>
-                <td class="pric inr">₹14,593.60</td>
-              </tr>
-              <tr data-row="p100" data-power="eps">
-                <th scope="row"><button class="row-pick" type="button" data-pick="p100"><span class="pick-name">Tesla P100</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
-                <td class="use">GP100 · No consumer eq. (HBM2)</td>
-                <td class="num">16 GB HBM2</td>
-                <td class="num">3584</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:83%"></i></span>250 W</span></td>
-                <td class="pric">$350</td>
-                <td class="pric inr">₹40,648</td>
-              </tr>
-              <tr class="hl" data-row="p40" data-power="eps">
-                <th scope="row"><button class="row-pick" type="button" data-pick="p40"><span class="pick-name">Tesla P40</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
-                <td class="use">GP102 · GTX 1080 Ti / Titan X</td>
-                <td class="num">24 GB GDDR5</td>
-                <td class="num">3840</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:83%"></i></span>250 W</span></td>
-                <td class="pric">$500</td>
-                <td class="pric inr">₹57,640</td>
-              </tr>
-              <tr data-row="v100_16" data-power="eps">
-                <th scope="row"><button class="row-pick" type="button" data-pick="v100_16"><span class="pick-name">Tesla V100 16GB</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
-                <td class="use">GV100 · Titan V</td>
-                <td class="num">16 GB HBM2</td>
-                <td class="num">5120</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:83%"></i></span>250 W</span></td>
-                <td class="pric">$500</td>
-                <td class="pric inr">₹57,640</td>
-              </tr>
-              <tr data-row="t4">
-                <th scope="row"><button class="row-pick" type="button" data-pick="t4"><span class="pick-name">Tesla T4</span></button></th>
-                <td class="use">TU104 · RTX 2070 Super / 2080</td>
-                <td class="num">16 GB GDDR6</td>
-                <td class="num">2560</td>
-                <td><span class="power-cell"><span class="power-bar" aria-hidden="true"><i style="--w:23%"></i></span>70 W</span></td>
-                <td class="pric">$700</td>
-                <td class="pric inr">₹80,296</td>
-              </tr>
-              <tr data-row="v100_sxm32" data-power="sxm">
-                <th scope="row"><button class="row-pick" type="button" data-pick="v100_sxm32"><span class="pick-name">Tesla V100 SXM2 32GB</span><span class="pick-badges"><span class="req-badge sxm">SXM2</span></span></button></th>
-                <td class="use">GV100 · Titan V</td>
-                <td class="num">32 GB HBM2</td>
-                <td class="num">5120</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:100%"></i></span>300 W</span></td>
-                <td class="pric"><span class="is-onreq">On request</span></td>
-                <td class="pric"><span class="is-onreq">Ask price</span></td>
-              </tr>
-              <tr data-row="v100_32" data-power="eps">
-                <th scope="row"><button class="row-pick" type="button" data-pick="v100_32"><span class="pick-name">Tesla V100 32GB</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
-                <td class="use">GV100 · Titan V</td>
-                <td class="num">32 GB HBM2</td>
-                <td class="num">5120</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:83%"></i></span>250 W</span></td>
-                <td class="pric">$1,400</td>
-                <td class="pric inr">₹1,59,592</td>
-              </tr>
-              <tr data-row="l4">
-                <th scope="row"><button class="row-pick" type="button" data-pick="l4"><span class="pick-name">NVIDIA L4</span></button></th>
-                <td class="use">AD104 · RTX 4070 / 4070 Ti</td>
-                <td class="num">24 GB GDDR6</td>
-                <td class="num">7424</td>
-                <td><span class="power-cell"><span class="power-bar" aria-hidden="true"><i style="--w:24%"></i></span>72 W</span></td>
-                <td class="pric">$7,000</td>
-                <td class="pric inr">₹7,93,960</td>
-              </tr>
-              <tr data-row="a10">
-                <th scope="row"><button class="row-pick" type="button" data-pick="a10"><span class="pick-name">NVIDIA A10</span></button></th>
-                <td class="use">GA102 · RTX 3080 / 3090</td>
-                <td class="num">24 GB GDDR6</td>
-                <td class="num">9216</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:50%"></i></span>150 W</span></td>
-                <td class="pric">$5,000</td>
-                <td class="pric inr">₹5,67,400</td>
-              </tr>
-              <tr data-row="a40" data-power="eps">
-                <th scope="row"><button class="row-pick" type="button" data-pick="a40"><span class="pick-name">NVIDIA A40</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
-                <td class="use">GA102 · RTX 3090 / 3090 Ti</td>
-                <td class="num">48 GB GDDR6</td>
-                <td class="num">10752</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:100%"></i></span>300 W</span></td>
-                <td class="pric">$7,500</td>
-                <td class="pric inr">₹8,50,600</td>
-              </tr>
-              <tr data-row="a100" data-power="eps">
-                <th scope="row"><button class="row-pick" type="button" data-pick="a100"><span class="pick-name">NVIDIA A100 40GB</span><span class="pick-badges"><span class="req-badge eps">EPS&#8209;12V</span></span></button></th>
-                <td class="use">GA100 · No consumer eq. (HBM2)</td>
-                <td class="num">40 GB HBM2</td>
-                <td class="num">6912</td>
-                <td><span class="power-cell"><span class="power-bar hot" aria-hidden="true"><i style="--w:83%"></i></span>250 W</span></td>
-                <td class="pric">$5,500</td>
-                <td class="pric inr">₹6,24,040</td>
-              </tr>
-              <tr data-row="sxm_pcie">
-                <th scope="row"><button class="row-pick" type="button" data-pick="sxm_pcie"><span class="pick-name">SXM2 to PCIe Adapter</span></button></th>
-                <td class="use">— (SXM2→PCIe board)</td>
-                <td class="num">Adapter Kit</td>
-                <td class="num">—</td>
-                <td><span class="num">Passive</span></td>
-                <td class="pric">$180</td>
-                <td class="pric inr">₹21,390.40</td>
-              </tr>
-              <tr data-row="ycable">
-                <th scope="row"><button class="row-pick" type="button" data-pick="ycable"><span class="pick-name">NVIDIA EPS Y-Cable</span></button></th>
-                <td class="use">— (Power cable)</td>
-                <td class="num">Power Cable</td>
-                <td class="num">—</td>
-                <td><span class="num">Dual 8-pin</span></td>
-                <td class="pric">$20</td>
-                <td class="pric inr">₹3,265.60</td>
-              </tr>
-              <tr class="cmp-empty" id="cmpEmpty" hidden>
-                <td colspan="7">No matching items. <button class="sec-note-btn" type="button" style="color:var(--purple-title);margin:0 0 0 6px" data-clear-search>Clear search</button></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-foot">INR prices include 18% GST and ₹1,000 delivery. SXM2 module pricing is confirmed on WhatsApp.</p>
-      </div>
-
-      <div class="guides-grid">
-        <article class="guide-card modes">
-          <h3>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg>
-            Graphics mode vs. Compute mode
-          </h3>
-          <p><b>Graphics mode</b> enables WDDM / vGPU / display &amp; rendering APIs (OpenGL, Vulkan, DirectX) — best for virtual workstations, gaming, and video encoding (M60, P4, T4, A10, A40, L4).</p>
-          <p><b>Compute mode</b> (TCC) focuses on CUDA/HPC throughput without display overhead — standard for AI training &amp; inference (K40, K80, M40, P40, P100, V100, A100).</p>
-          <p><b>Can switch</b> (<code>gpumodeswitch</code>): M60, M40, P40, P100, P6. <b>Cannot switch:</b> K40 &amp; K80 (compute-only TCC), V100 &amp; A100 (compute-focused HBM2, no display graphics mode), and P4, T4, L4, A10, A40 (fixed unified graphics/compute drivers).</p>
-        </article>
-
-        <article class="guide-card power">
-          <h3>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            Power &amp; adapter guide
-          </h3>
-          <p><b class="tag-eps">Needs EPS&#8209;12V cable:</b> M60, K80, M40 24GB, P40, P100, V100 16GB, V100 32GB, A40, A100 40GB — each uses an 8-pin CPU/EPS socket (dual 8-pin PCIe → EPS Y-cable).</p>
-          <p><b class="tag-sxm">Needs SXM2 adapter:</b> P100 SXM2 16GB, V100 SXM2 16GB, V100 SXM2 32GB — require the SXM2-to-PCIe carrier board (powered by 2× standard 8-pin PCIe).</p>
-          <p><b>Plug &amp; play:</b> P4, T4, L4 (PCIe slot-powered, no cable); K40 (1× 6-pin + 1× 8-pin PCIe) &amp; A10 (1× 8-pin PCIe) use standard PSU PCIe cables. <em>Note:</em> P6 is an MXM 3.1 blade module (no power cable; needs a blade slot or MXM-to-PCIe adapter).</p>
-        </article>
-      </div>
-    </div>
-  </section>
-</div>
-
 <footer class="site-footer">
   <div class="footer-in">
     <div>
@@ -1784,7 +1292,6 @@ table.compare .cmp-empty td {
     <div>
       <h3>Find your track</h3>
       <nav class="footer-links" aria-label="Footer">
-        <a href="#compare">Compare specs</a>
         <a href="#top">Back to the platter</a>
         <a href="tel:+917061792767">Call: +91 7061792767</a>
         <a href="https://wa.me/917061792767" target="_blank" rel="noopener noreferrer">WhatsApp: +91 7061792767</a>
@@ -1896,8 +1403,7 @@ table.compare .cmp-empty td {
     drawerClose: $('#drawerClose'), checkoutBtn: $('#checkoutBtn'), clearCartBtn: $('#clearCartBtn'),
     toast: $('#toast'),
     searchInput: $('#searchInput'), searchClear: $('#searchClear'), searchForm: $('#searchForm'),
-    compareRows: $$('table.compare tbody tr[data-row]'), cmpEmpty: $('#cmpEmpty'),
-    homeBtn: $('#homeBtn'), highlightedName: $('#highlightedName'), jumpToPlatter: $('#jumpToPlatter')
+    homeBtn: $('#homeBtn')
   };
 
   var lastFocus = null;
@@ -2009,14 +1515,6 @@ table.compare .cmp-empty td {
       }
     });
 
-    els.compareRows.forEach(function (tr) {
-      var on = tr.getAttribute('data-row') === id;
-      tr.classList.toggle('hl', on);
-      var btn = tr.querySelector('.row-pick');
-      if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-
-    if (els.highlightedName) els.highlightedName.textContent = p.name;
     els.ticketName.textContent = p.name;
     els.ticketSpec.textContent = p.ticketSpec;
 
@@ -2203,15 +1701,6 @@ table.compare .cmp-empty td {
       if (show) visibleCount += 1;
     });
 
-    els.compareRows.forEach(function (tr) {
-      var id = tr.getAttribute('data-row');
-      var p = PRODUCTS[id];
-      if (!p) return;
-      var haystack = (p.name + ' ' + p.short + ' ' + p.ticketSpec + ' ' + p.fit + ' ' + tr.textContent).toLowerCase();
-      var show = !words.length || words.every(function (w) { return haystack.indexOf(w) !== -1; });
-      tr.style.display = show ? '' : 'none';
-    });
-
     els.searchClear.hidden = !q;
     els.tlCount.textContent = q
       ? (visibleCount + ' of ' + TOTAL_ITEMS + ' shown')
@@ -2219,7 +1708,6 @@ table.compare .cmp-empty td {
 
     els.rowsEmpty.hidden = visibleCount > 0;
     if (els.rowsEmptyQuery) els.rowsEmptyQuery.textContent = '“' + query.trim() + '”';
-    els.cmpEmpty.hidden = visibleCount > 0;
     updateScrollFade();
     return visibleCount;
   }
@@ -2252,11 +1740,6 @@ table.compare .cmp-empty td {
       row.querySelector('.no').textContent = String(idx + 1);
       els.rowsContainer.insertBefore(row, els.rowsEmpty);
     });
-    var tbody = els.compareRows[0] && els.compareRows[0].parentNode;
-    if (tbody) {
-      els.compareRows.sort(function (a, b) { return compareByPrice(a, b, 'data-row'); });
-      els.compareRows.forEach(function (row) { tbody.insertBefore(row, els.cmpEmpty); });
-    }
   }
 
   /* Events */
@@ -2321,15 +1804,6 @@ table.compare .cmp-empty td {
       closeBasket();
       return;
     }
-    var pickBtn = ev.target.closest('[data-pick]');
-    if (pickBtn) {
-      selectProduct(pickBtn.getAttribute('data-pick'), { announce: true, scrollRow: true });
-      return;
-    }
-    var crow = ev.target.closest('table.compare tbody tr[data-row]');
-    if (crow && !ev.target.closest('a, button')) {
-      selectProduct(crow.getAttribute('data-row'), { announce: true, scrollRow: true });
-    }
   });
 
   els.searchInput.addEventListener('input', function () {
@@ -2342,7 +1816,11 @@ table.compare .cmp-empty td {
     query = els.searchInput.value;
     var count = applyFilters();
     if (count > 0) {
-      document.getElementById('compare').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      els.rowsContainer.scrollTop = 0;
+      var tl = $('.tracklist');
+      if (tl && window.matchMedia && window.matchMedia('(max-width: 960px)').matches) {
+        tl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     } else {
       toast('No cards match “' + query.trim() + '”.');
     }
@@ -2356,9 +1834,6 @@ table.compare .cmp-empty td {
     clearCart();
     var backBtn = $('[data-close-drawer]') || els.drawerClose;
     if (backBtn) backBtn.focus();
-  });
-  els.jumpToPlatter.addEventListener('click', function () {
-    document.getElementById('top').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   els.homeBtn.addEventListener('click', function () {
     resetAll();
