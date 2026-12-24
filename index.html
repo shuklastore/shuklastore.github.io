@@ -444,6 +444,17 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   margin: 0 0 8px; font-weight: 800; font-size: 12.5px;
   line-height: 1.3; color: #1f3a05;
 }
+.ticket .guarantee-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin: 0 0 8px; padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  border: 1.5px solid #2e6a05;
+  color: #163d02;
+  font-size: 10.5px; font-weight: 900; line-height: 1.25;
+  max-width: 100%;
+}
+.ticket .guarantee-badge svg { flex: none; color: #256e06; }
 .ticket .price {
   text-align: left;
   font-family: var(--font-display); font-weight: 800;
@@ -574,6 +585,32 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
 .meta span {
   display: block; font-weight: 800; font-size: 11.5px;
   line-height: 1.25; color: #614e3a; margin-top: 2px;
+}
+.row .meta span.guarantee-tag,
+.row[data-power="eps"] .meta span.guarantee-tag,
+.row[data-power="sxm"] .meta span.guarantee-tag,
+.cart-info span.guarantee-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  width: fit-content; max-width: 100%;
+  margin-top: 4px; padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px; font-weight: 900; line-height: 1.25;
+  letter-spacing: .01em;
+  color: #184a04;
+  background: #e7f8da;
+  border: 1.5px solid #5fa833;
+}
+.row.on .meta span.guarantee-tag,
+.row.on[data-power="eps"] .meta span.guarantee-tag,
+.row.on[data-power="sxm"] .meta span.guarantee-tag {
+  color: #184a04;
+  background: #f5ffe8;
+  border-color: #2f7009;
+}
+.guarantee-tag::before {
+  content: "✓";
+  font-weight: 900;
+  color: #256e06;
 }
 .row-price {
   text-align: right; font-family: var(--font-display);
@@ -1019,6 +1056,7 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
   .row .no { display: none; }
   .tl-plate-wrap, .tl-plate { width: 48px; height: 32px; }
   .meta b { font-size: 15.5px; }
+  .row .meta span.guarantee-tag { font-size: 9.5px; padding: 1.5px 6px; }
   .row .plus { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1094,6 +1132,10 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
           <small>Now on the platter</small>
           <strong id="ticketName">Tesla P40</strong>
           <p id="ticketSpec">24 GB GDDR5 · 3840 CUDA cores</p>
+          <div class="guarantee-badge">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            75% money-back guarantee · 1 year
+          </div>
           <div class="price" id="ticketPrice">₹57,640</div>
           <button class="add" id="ticketAdd" type="button" data-add="p40">Add to basket</button>
         </div>
@@ -1104,147 +1146,147 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
       <div class="tracklist">
         <div class="tl-head">
           <h2>The GPU tracklist</h2>
-          <span id="tlCount">20 items · INR</span>
+          <span id="tlCount" hidden></span>
         </div>
         <div class="rows-wrap" id="rowsWrap">
           <div class="rows" id="rows">
             <div class="row" data-id="k40" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla K40, 12 GB GDDR5, 245 W, ₹34,984">
               <span class="no">1</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-k40.png" width="68" height="42" alt=""></span>
-              <div class="meta"><b>Tesla K40</b><span>12 GB GDDR5 · 245 W</span></div>
+              <div class="meta"><b>Tesla K40</b><span>12 GB GDDR5 · 245 W</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹34,984</div>
               <button class="plus" type="button" data-add="k40" aria-label="Add Tesla K40 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="m60" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla M60, 16 GB GDDR5, 300 W, EPS&#8209;12V cable, ₹13,460.80">
               <span class="no">2</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-m60.png" width="68" height="42" alt=""></span>
-              <div class="meta"><b>Tesla M60</b><span>16 GB GDDR5 · 300 W · EPS&#8209;12V</span></div>
+              <div class="meta"><b>Tesla M60</b><span>16 GB GDDR5 · 300 W · EPS&#8209;12V</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹13,460.80</div>
               <button class="plus" type="button" data-add="m60" aria-label="Add Tesla M60 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="k80" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla K80, 24 GB GDDR5, 300 W, EPS&#8209;12V cable, ₹23,656">
               <span class="no">3</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-k80.png" width="68" height="42" alt=""></span>
-              <div class="meta"><b>Tesla K80</b><span>24 GB GDDR5 · 300 W · EPS&#8209;12V</span></div>
+              <div class="meta"><b>Tesla K80</b><span>24 GB GDDR5 · 300 W · EPS&#8209;12V</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹23,656</div>
               <button class="plus" type="button" data-add="k80" aria-label="Add Tesla K80 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="p4" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P4, 8 GB GDDR5, 75 W, ₹14,593.60">
               <span class="no">4</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p4.png" width="68" height="42" alt=""></span>
-              <div class="meta"><b>Tesla P4</b><span>8 GB GDDR5 · 75 W</span></div>
+              <div class="meta"><b>Tesla P4</b><span>8 GB GDDR5 · 75 W</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹14,593.60</div>
               <button class="plus" type="button" data-add="p4" aria-label="Add Tesla P4 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="p100_sxm" data-power="sxm" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P100 SXM2 16GB, SXM2, 16 GB HBM2, 300 W, price on request">
               <span class="no">5</span>
-              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p100.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>Tesla P100 SXM2 16GB</b><span>SXM2 · 16 GB HBM2 · 300 W</span></div>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p100_sxm.png" width="68" height="42" alt="" loading="lazy"></span>
+              <div class="meta"><b>Tesla P100 SXM2 16GB</b><span>SXM2 · 16 GB HBM2 · 300 W</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price is-ask">Ask price</div>
               <button class="plus is-ask" type="button" data-ask="p100_sxm" aria-label="Ask price for Tesla P100 SXM2 16GB on WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
             </div>
             <div class="row" data-id="p6" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P6, 16 GB GDDR5, 90 W, MXM 3.1, ₹46,312">
               <span class="no">6</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p6.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>Tesla P6</b><span>16 GB GDDR5 · 90 W · MXM 3.1</span></div>
+              <div class="meta"><b>Tesla P6</b><span>16 GB GDDR5 · 90 W · MXM 3.1</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹46,312</div>
               <button class="plus" type="button" data-add="p6" aria-label="Add Tesla P6 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="v100_sxm16" data-power="sxm" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla V100 SXM2 16GB, SXM2, 16 GB HBM2, 300 W, price on request">
               <span class="no">7</span>
-              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-v100.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>Tesla V100 SXM2 16GB</b><span>SXM2 · 16 GB HBM2 · 300 W</span></div>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-v100_sxm.png" width="68" height="42" alt="" loading="lazy"></span>
+              <div class="meta"><b>Tesla V100 SXM2 16GB</b><span>SXM2 · 16 GB HBM2 · 300 W</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price is-ask">Ask price</div>
               <button class="plus is-ask" type="button" data-ask="v100_sxm16" aria-label="Ask price for Tesla V100 SXM2 16GB on WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
             </div>
             <div class="row" data-id="m40" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla M40 24GB, 24 GB GDDR5, 250 W, EPS&#8209;12V cable, ₹14,593.60">
               <span class="no">8</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-m40.png" width="68" height="42" alt=""></span>
-              <div class="meta"><b>Tesla M40 24GB</b><span>24 GB GDDR5 · 250 W · EPS&#8209;12V</span></div>
+              <div class="meta"><b>Tesla M40 24GB</b><span>24 GB GDDR5 · 250 W · EPS&#8209;12V</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹14,593.60</div>
               <button class="plus" type="button" data-add="m40" aria-label="Add Tesla M40 24GB to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="p100" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla P100, 16 GB HBM2, 250 W, EPS&#8209;12V cable, ₹40,648">
               <span class="no">9</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p100.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>Tesla P100</b><span>16 GB HBM2 · 250 W · EPS&#8209;12V</span></div>
+              <div class="meta"><b>Tesla P100</b><span>16 GB HBM2 · 250 W · EPS&#8209;12V</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹40,648</div>
               <button class="plus" type="button" data-add="p100" aria-label="Add Tesla P100 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row on" data-id="p40" data-power="eps" role="button" tabindex="0" aria-pressed="true" aria-label="Tesla P40, 24 GB GDDR5, 250 W, EPS&#8209;12V cable, ₹57,640 — selected">
               <span class="no">10</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-p40.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>Tesla P40</b><span>24 GB GDDR5 · 250 W · EPS&#8209;12V</span></div>
+              <div class="meta"><b>Tesla P40</b><span>24 GB GDDR5 · 250 W · EPS&#8209;12V</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹57,640</div>
               <button class="plus" type="button" data-add="p40" aria-label="Add Tesla P40 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="v100_16" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla V100 16GB, 16 GB HBM2, 250 W, EPS&#8209;12V cable, ₹57,640">
               <span class="no">11</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-v100.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>Tesla V100 16GB</b><span>16 GB HBM2 · 250 W · EPS&#8209;12V</span></div>
+              <div class="meta"><b>Tesla V100 16GB</b><span>16 GB HBM2 · 250 W · EPS&#8209;12V</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹57,640</div>
               <button class="plus" type="button" data-add="v100_16" aria-label="Add Tesla V100 16GB to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="t4" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla T4, 16 GB GDDR6, 70 W, ₹80,296">
               <span class="no">12</span>
               <span class="tl-plate-wrap is-studio" data-bg="dark"><img class="tl-plate" src="assets/plates/thumb-t4.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>Tesla T4</b><span>16 GB GDDR6 · 70 W</span></div>
+              <div class="meta"><b>Tesla T4</b><span>16 GB GDDR6 · 70 W</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹80,296</div>
               <button class="plus" type="button" data-add="t4" aria-label="Add Tesla T4 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="v100_sxm32" data-power="sxm" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla V100 SXM2 32GB, SXM2, 32 GB HBM2, 300 W, price on request">
               <span class="no">13</span>
-              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-v100.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>Tesla V100 SXM2 32GB</b><span>SXM2 · 32 GB HBM2 · 300 W</span></div>
+              <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-v100_sxm.png" width="68" height="42" alt="" loading="lazy"></span>
+              <div class="meta"><b>Tesla V100 SXM2 32GB</b><span>SXM2 · 32 GB HBM2 · 300 W</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price is-ask">Ask price</div>
               <button class="plus is-ask" type="button" data-ask="v100_sxm32" aria-label="Ask price for Tesla V100 SXM2 32GB on WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
             </div>
             <div class="row" data-id="v100_32" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="Tesla V100 32GB, 32 GB HBM2, 250 W, EPS&#8209;12V cable, ₹1,59,592">
               <span class="no">14</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-v100.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>Tesla V100 32GB</b><span>32 GB HBM2 · 250 W · EPS&#8209;12V</span></div>
+              <div class="meta"><b>Tesla V100 32GB</b><span>32 GB HBM2 · 250 W · EPS&#8209;12V</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹1,59,592</div>
               <button class="plus" type="button" data-add="v100_32" aria-label="Add Tesla V100 32GB to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="l4" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA L4, 24 GB GDDR6, 72 W, ₹7,93,960">
               <span class="no">15</span>
               <span class="tl-plate-wrap is-studio" data-bg="dark"><img class="tl-plate" src="assets/plates/thumb-l4.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>NVIDIA L4</b><span>24 GB GDDR6 · 72 W</span></div>
+              <div class="meta"><b>NVIDIA L4</b><span>24 GB GDDR6 · 72 W</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹7,93,960</div>
               <button class="plus" type="button" data-add="l4" aria-label="Add NVIDIA L4 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="a10" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA A10, 24 GB GDDR6, 150 W, ₹5,67,400">
               <span class="no">16</span>
               <span class="tl-plate-wrap is-studio"><img class="tl-plate" src="assets/plates/thumb-a10.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>NVIDIA A10</b><span>24 GB GDDR6 · 150 W</span></div>
+              <div class="meta"><b>NVIDIA A10</b><span>24 GB GDDR6 · 150 W</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹5,67,400</div>
               <button class="plus" type="button" data-add="a10" aria-label="Add NVIDIA A10 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="a40" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA A40, 48 GB GDDR6, 300 W, EPS&#8209;12V cable, ₹8,50,600">
               <span class="no">17</span>
               <span class="tl-plate-wrap is-studio"><img class="tl-plate" src="assets/plates/thumb-a40.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>NVIDIA A40</b><span>48 GB GDDR6 · 300 W · EPS&#8209;12V</span></div>
+              <div class="meta"><b>NVIDIA A40</b><span>48 GB GDDR6 · 300 W · EPS&#8209;12V</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹8,50,600</div>
               <button class="plus" type="button" data-add="a40" aria-label="Add NVIDIA A40 to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="a100" data-power="eps" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA A100 40GB, 40 GB HBM2, 250 W, EPS&#8209;12V cable, ₹6,24,040">
               <span class="no">18</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-a100.png" width="68" height="42" alt="" loading="lazy"></span>
-              <div class="meta"><b>NVIDIA A100 40GB</b><span>40 GB HBM2 · 250 W · EPS&#8209;12V</span></div>
+              <div class="meta"><b>NVIDIA A100 40GB</b><span>40 GB HBM2 · 250 W · EPS&#8209;12V</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹6,24,040</div>
               <button class="plus" type="button" data-add="a100" aria-label="Add NVIDIA A100 40GB to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="sxm_pcie" role="button" tabindex="0" aria-pressed="false" aria-label="SXM2 to PCIe Adapter Kit, ₹21,390.40">
               <span class="no">19</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-sxm_pcie.png" width="68" height="42" alt=""></span>
-              <div class="meta"><b>SXM2 to PCIe Adapter</b><span>Carrier board + heatsink kit</span></div>
+              <div class="meta"><b>SXM2 to PCIe Adapter</b><span>Carrier board + heatsink kit</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹21,390.40</div>
               <button class="plus" type="button" data-add="sxm_pcie" aria-label="Add SXM2 to PCIe Adapter to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
             <div class="row" data-id="ycable" role="button" tabindex="0" aria-pressed="false" aria-label="NVIDIA EPS Y-Cable, SKU 0300-0571-0000, ₹3,265.60">
               <span class="no">20</span>
               <span class="tl-plate-wrap"><img class="tl-plate" src="assets/plates/thumb-ycable.png" width="68" height="42" alt=""></span>
-              <div class="meta"><b>NVIDIA EPS Y-Cable</b><span>SKU 0300-0571-0000</span></div>
+              <div class="meta"><b>NVIDIA EPS Y-Cable</b><span>SKU 0300-0571-0000</span><span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span></div>
               <div class="row-price">₹3,265.60</div>
               <button class="plus" type="button" data-add="ycable" aria-label="Add NVIDIA EPS Y-Cable to basket"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
             </div>
@@ -1372,9 +1414,9 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
     l4:         { id: 'l4',         name: 'NVIDIA L4',            ebayUsd: 7000, price: 793960,   short: '24 GB GDDR6 · 72 W',   ticketSpec: '24 GB GDDR6 · 7424 CUDA cores',           img: 'assets/plates/real-l4.png',       alt: 'Photo of an NVIDIA L4 low-profile data-center GPU', fit: 'ada lovelace 24 gb low power low-profile ai video', studio: 'dark' },
     a40:        { id: 'a40',        name: 'NVIDIA A40',           ebayUsd: 7500, price: 850600,   short: '48 GB GDDR6 · 300 W',  ticketSpec: '48 GB GDDR6 · 10752 CUDA cores · EPS‑12V',img: 'assets/plates/real-a40.png',      alt: 'Photo of an NVIDIA A40 48GB data-center GPU', fit: 'ampere 48 gb rendering simulation llm ai eps', studio: 'light' },
     a100:       { id: 'a100',       name: 'NVIDIA A100 40GB',     ebayUsd: 5500, price: 624040,   short: '40 GB HBM2 · 250 W',   ticketSpec: '40 GB HBM2 · 6912 CUDA cores · EPS‑12V',  img: 'assets/plates/real-a100.png',     alt: 'NVIDIA A100 40GB HBM2 data-center GPU', fit: 'ampere hbm2 40 gb enterprise ai training hpc eps' },
-    p100_sxm:   { id: 'p100_sxm',   name: 'Tesla P100 SXM2 16GB', ebayUsd: null, price: null,     short: 'SXM2 · 16 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 16 GB HBM2 · 3584 CUDA cores', img: 'assets/plates/real-p100.png', alt: 'Tesla P100 SXM2 16GB data-center GPU', fit: 'sxm2 p100 hbm2 adapter' },
-    v100_sxm16: { id: 'v100_sxm16', name: 'Tesla V100 SXM2 16GB', ebayUsd: null, price: null,     short: 'SXM2 · 16 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 16 GB HBM2 · 5120 CUDA cores', img: 'assets/plates/real-v100.png', alt: 'Tesla V100 SXM2 16GB data-center GPU', fit: 'sxm2 v100 volta hbm2 adapter' },
-    v100_sxm32: { id: 'v100_sxm32', name: 'Tesla V100 SXM2 32GB', ebayUsd: null, price: null,     short: 'SXM2 · 32 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 32 GB HBM2 · 5120 CUDA cores', img: 'assets/plates/real-v100.png', alt: 'Tesla V100 SXM2 32GB data-center GPU', fit: 'sxm2 v100 volta 32gb hbm2 llm adapter' },
+    p100_sxm:   { id: 'p100_sxm',   name: 'Tesla P100 SXM2 16GB', ebayUsd: null, price: null,     short: 'SXM2 · 16 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 16 GB HBM2 · 3584 CUDA cores', img: 'assets/plates/real-p100_sxm.png', alt: 'NVIDIA Tesla P100 SXM2 16GB mezzanine GPU module', fit: 'sxm2 p100 hbm2 adapter' },
+    v100_sxm16: { id: 'v100_sxm16', name: 'Tesla V100 SXM2 16GB', ebayUsd: null, price: null,     short: 'SXM2 · 16 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 16 GB HBM2 · 5120 CUDA cores', img: 'assets/plates/real-v100_sxm.png', alt: 'NVIDIA Tesla V100 SXM2 16GB mezzanine GPU module', fit: 'sxm2 v100 volta hbm2 adapter' },
+    v100_sxm32: { id: 'v100_sxm32', name: 'Tesla V100 SXM2 32GB', ebayUsd: null, price: null,     short: 'SXM2 · 32 GB HBM2 · 300 W', ticketSpec: 'SXM2 · 32 GB HBM2 · 5120 CUDA cores', img: 'assets/plates/real-v100_sxm.png', alt: 'NVIDIA Tesla V100 SXM2 32GB mezzanine GPU module', fit: 'sxm2 v100 volta 32gb hbm2 llm adapter' },
     sxm_pcie:   { id: 'sxm_pcie',   name: 'SXM2 to PCIe Adapter', ebayUsd: 180,  price: 21390.4,  short: 'Carrier board + heatsink kit', ticketSpec: 'Converts SXM2 P100/V100 to PCIe x16', img: 'assets/plates/real-sxm_pcie.png', alt: 'SXM2 to PCIe adapter board kit', fit: 'sxm2 pcie adapter converter board kit' },
     ycable:     { id: 'ycable',     name: 'NVIDIA EPS Y-Cable',   ebayUsd: 20,   price: 3265.6,   short: 'SKU 0300-0571-0000',   ticketSpec: 'Dual 8-pin PCIe → single 8-pin EPS',     img: 'assets/plates/real-ycable.png',   alt: 'NVIDIA dual PCIe to single EPS Y-cable', fit: 'nvidia y cable eps pcie power adapter dual 8-pin' }
   };
@@ -1592,6 +1634,7 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
           '<div class="cart-info">' +
             '<b>' + escapeAttr(p.name) + '</b>' +
             '<span>' + escapeAttr(p.short) + '</span>' +
+            '<span class="guarantee-tag" title="75% money-back guarantee for a year">75% money-back · 1 yr guarantee</span>' +
             '<strong>' + linePrice + unitNote + '</strong>' +
             '<div class="qty">' +
               '<button type="button" data-qty="-1" data-id="' + escapeAttr(id) + '" aria-label="Decrease ' + escapeAttr(p.name) + ' quantity">−</button>' +
@@ -1702,9 +1745,10 @@ h1.headline em { font-style: normal; display: block; color: #fff; }
     });
 
     els.searchClear.hidden = !q;
+    els.tlCount.hidden = !q;
     els.tlCount.textContent = q
       ? (visibleCount + ' of ' + TOTAL_ITEMS + ' shown')
-      : (TOTAL_ITEMS + ' items · INR');
+      : '';
 
     els.rowsEmpty.hidden = visibleCount > 0;
     if (els.rowsEmptyQuery) els.rowsEmptyQuery.textContent = '“' + query.trim() + '”';
